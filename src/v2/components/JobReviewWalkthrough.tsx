@@ -8,14 +8,14 @@ const examples = [
     signal: 'The machine is ready. The next tool is still being prepared.',
     records: 'Match the last good part and first good part times to the setter rota. Check whether two cells needed the setter at once.',
     action: 'Stage the next tool during the previous run. Compare similar jobs and check whether paid overtime falls.',
-    value: '£6,000', basis: '4 paid overtime hours avoided × £30 per hour × 50 weeks',
+    value: '£28,800', basis: '20 paid overtime hours avoided per week × £30 per hour × 48 weeks',
   },
   {
     label: 'Startup scrap',
     signal: 'The line makes scrap before the first saleable part.',
     records: 'Match weighed startup scrap to the resin grade, setup sheet and first-part checks on comparable runs.',
     action: 'Trial the setup used on a comparable lower-scrap run. Compare startup waste per changeover.',
-    value: '£9,600', basis: '8 kg avoided × £3 net cost per kg × 400 changeovers',
+    value: '£24,000', basis: '20 kg avoided × £3 net cost per kg × 400 changeovers',
   },
   {
     label: 'Inspection queue',

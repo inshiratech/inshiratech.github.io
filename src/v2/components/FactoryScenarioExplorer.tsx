@@ -115,7 +115,7 @@ export default function FactoryScenarioExplorer({ compact = false }: { compact?:
           viewBox="0 0 430 250"
           aria-hidden="true"
           focusable="false"
-          className="h-auto w-full"
+          className="mx-auto block h-auto w-full max-w-[34rem]"
         >
           <polygon
             points="14,116 128,62 414,178 296,236"
