@@ -4,9 +4,9 @@ export default function CaseEvidence() {
     <p className="max-w-3xl text-lg text-slate-200">We followed the work through production. The review identified a possible efficiency gain.</p>
     <dl className="grid gap-5 sm:grid-cols-3">
       {[
-        ['Production step', '[Confirm the step reviewed]'],
-        ['Finding', '[Confirm where the work slowed down]'],
-        ['Possible value', '[Confirm the measure and estimated gain]'],
+        ['Production step', 'Details withheld'],
+        ['Finding', 'A possible efficiency gain was identified'],
+        ['Possible value', 'No value published'],
       ].map(([label, value]) => <div key={label} className="border-l-2 border-teal-400 pl-4">
         <dt className="font-semibold text-teal-200">{label}</dt>
         <dd className="mt-1 text-slate-300">{value}</dd>

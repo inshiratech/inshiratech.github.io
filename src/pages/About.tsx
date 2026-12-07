@@ -518,6 +518,10 @@ export default function AboutPage() {
         </div>
       </section>
       {/* Chapter 5: Meet the Team (Reused & Enhanced from inshira.co.uk) */}
+      <figure className="relative flex flex-wrap items-center gap-5 rounded-2xl border border-emerald-400/40 bg-[#081526] p-6 text-white">
+        <img src="/assets/FLARE%202026%20051.JPG" alt="Portrait of Dr Mohammad Harris" loading="lazy" className="size-24 rounded-xl object-cover object-top" />
+        <figcaption><strong className="text-xl">Dr Mohammad Harris</strong><br />Founder and Managing Director, industrial AI and operational efficiency</figcaption>
+      </figure>
       <section id="about-team-roster" className="max-w-7xl mx-auto px-4 relative z-10">
         <div className="text-center sm:text-left mb-10 space-y-2">
           <span className="font-mono text-[12px] text-teal-400 uppercase tracking-widest block font-bold">
