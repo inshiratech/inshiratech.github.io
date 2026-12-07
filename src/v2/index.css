@@ -76,7 +76,7 @@
 
 /* Keep the copy flat and readable while the product panel sits above the surface. */
 .v2-landing-hero {
-  background: radial-gradient(ellipse at 93% 23%, #badbcc, transparent 56%), linear-gradient(125deg, #f8f5e9, #e0ece2);
+  background: #fffdf6;
   box-shadow: 0 24px 64px -48px #173c2c;
 }
 .v2-hero-visual {
@@ -94,3 +94,19 @@
   .v2-hero-visual > section { transform: rotateY(-5deg) rotateX(2deg); transition: transform .3s ease; }
   .v2-hero-visual:hover > section, .v2-hero-visual:focus-within > section { transform: none; }
 }
+
+/* The hero is a bright reading surface next to a dark product stage. */
+.v2-landing-hero { border-color: #acbdb0; }
+.v2-hero-visual > section {
+  background: #103e34;
+  border-color: #2e6757;
+  color: #f3fff9;
+  box-shadow: 0 22px 40px -18px #103e34a8, 0 6px 0 #082b24;
+}
+.v2-hero-visual > section :is(.text-ink, .text-muted) { color: #f3fff9; }
+.v2-hero-visual > section .text-forest { color: #a3f3ca; }
+.v2-hero-visual > section .bg-paper {
+  background: radial-gradient(ellipse at 55% 56%, #215b4b, #082b24 78%);
+  border-color: #4d8070;
+}
+.v2-hero-visual > section button:focus-visible { outline-color: #a3f3ca; }
