@@ -73,7 +73,7 @@ export default function FactoryScenarioExplorer({ compact = false }: { compact?:
 
   return (
     <div
-      className={`rounded-3xl border border-line bg-mint ${
+      className={`v2-factory-panel rounded-3xl border border-line bg-mint ${
         compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8'
       }`}
     >
