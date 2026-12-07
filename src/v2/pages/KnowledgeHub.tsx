@@ -62,6 +62,17 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
   return parts;
 }
 
+function AuthorPhotos({ post }: { post: BlogPost }) {
+  return (
+    <span className="inline-flex shrink-0 items-center -space-x-2">
+      {[post.author, ...(post.coAuthors ?? [])].map(author => (
+        <img key={author.name} src={author.avatar} alt="" width={28} height={28}
+          loading="lazy" className="size-7 rounded-full border-2 border-paper object-cover object-top" />
+      ))}
+    </span>
+  );
+}
+
 function MarkdownBody({ content }: { content: string }) {
   const blocks = content.trim().split(/\n\s*\n/);
 
@@ -230,7 +241,7 @@ export default function KnowledgeHubPage({ activeSlug, onNavigate }: KnowledgeHu
           </h1>
           <p className="text-lg leading-relaxed text-muted">{selectedPost.excerpt}</p>
           <p className="border-t border-line pt-4 text-sm text-muted">
-            Written by <strong className="text-ink">{authorLine}</strong>
+            <AuthorPhotos post={selectedPost} /> Written by <strong className="text-ink">{authorLine}</strong>
             {selectedPost.author.credentials ? ` · ${selectedPost.author.credentials}` : ''}
           </p>
         </header>
@@ -350,13 +361,14 @@ export default function KnowledgeHubPage({ activeSlug, onNavigate }: KnowledgeHu
                   </div>
 
                   <div className="mt-6 space-y-3 border-t border-line pt-4">
-                    <p className="text-xs text-muted">
-                      {post.author.name}
+                    <div className="flex items-center gap-2 text-xs text-muted">
+                      <AuthorPhotos post={post} />
+                      <span>{post.author.name}
                       {post.coAuthors?.length
                         ? ` & ${post.coAuthors.map((c) => c.name).join(' & ')}`
                         : ''}{' '}
-                      · {post.publishDate}
-                    </p>
+                      · {post.publishDate}</span>
+                    </div>
                     <div className="flex items-center justify-between gap-2">
                       <a
                         href={`/resources/${post.slug}/`}

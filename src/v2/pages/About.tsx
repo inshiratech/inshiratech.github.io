@@ -87,7 +87,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     passion: 'Making stage-level loss diagnostics accessible to manufacturers without enterprise budgets.',
     story:
       'Inshira grew out of peer-reviewed research into circular manufacturing and machine learning for production systems, applied to the SMEs that rarely get access to it.',
-    photo: '/team/mohammad-harris.jpg',
+    photo: '/assets/FLARE%202026%20051.JPG',
     initials: 'MH',
     linkedin: HARRIS_LINKEDIN,
   },
@@ -100,7 +100,7 @@ const TEAM_MEMBERS: TeamMember[] = [
       'PhD, BEng (Hons). Applied AI and optimisation across defence, aerospace, and enterprise software.',
     passion: 'Optimisation methods that hold up against messy real-world industrial data.',
     story: 'Advises on the causal and optimisation methods behind Inshira’s diagnostics.',
-    photo: '/team/saed.jpeg',
+    photo: '/assets/saed.jpeg',
     initials: 'SH',
   },
   {
@@ -111,7 +111,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     experience: 'MSc, BSc. Coordinates day-to-day operations and delivery across the business.',
     passion: 'Keeping delivery organised so engineering work reaches manufacturers on time.',
     story: 'Holds the operational thread across projects, partners, and programmes.',
-    photo: '/team/fatema.jpeg',
+    photo: '/assets/fatema.jpeg',
     initials: 'FJ',
   },
   {
@@ -123,7 +123,7 @@ const TEAM_MEMBERS: TeamMember[] = [
       'MSc, BSc. Builds manufacturer relationships and market presence across Vietnam and the wider region.',
     passion: 'Bringing loss diagnostics to fast-growing manufacturing bases in South East Asia.',
     story: 'Connects Inshira’s diagnostics work to manufacturers operating in high-growth export markets.',
-    photo: '/team/van.jpeg',
+    photo: '/assets/van.jpeg',
     initials: 'VN',
   },
   {
@@ -135,7 +135,7 @@ const TEAM_MEMBERS: TeamMember[] = [
       'FIMechE, FRAeS, FEI. Research leadership in thermal engineering, energy systems, and sustainable manufacturing.',
     passion: 'Grounding industrial software in validated engineering science.',
     story: 'Co-author on the SHIF Framework work underpinning Inshira’s approach to circular manufacturing.',
-    photo: '/team/hwu.jpg',
+    photo: '/assets/hwu.jpg',
     initials: 'HW',
   },
   {
@@ -147,7 +147,7 @@ const TEAM_MEMBERS: TeamMember[] = [
       'FIMechE, CEng, MEng. Product engineering leadership across aerospace and advanced manufacturing.',
     passion: 'Turning engineering prototypes into products that scale.',
     story: 'Advises on productisation and the engineering discipline needed to scale reliably.',
-    photo: '/team/puja.jpg',
+    photo: '/assets/Puja.jpg',
     initials: 'PH',
   },
 ];

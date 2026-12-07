@@ -8,10 +8,10 @@ interface IndustriesPageProps {
 const INDUSTRIES = [
   {
     id: 'machining',
-    name: 'Machining and metalworking',
-    question: 'Compare setup sheets for repeat jobs. Where do setters wait for tooling?',
-    records: 'CNC job cards, setup sheets, coolant/tool wear logs, and shift notes.',
-    firstCheck: 'Trace recurring "general mechanical fault" micro-stops against batch and tooling swaps.',
+    name: 'Engineering parts',
+    question: 'Where do bespoke parts wait for a shared fixture, a setter or first-part approval?',
+    records: 'Job cards, fixture booking sheets, setup logs and first-part checks.',
+    firstCheck: 'Match fixture handovers to actual job starts. Check whether staging the fixture earlier cuts repeat waits.',
   },
   {
     id: 'plastics-packaging',
@@ -28,11 +28,11 @@ const INDUSTRIES = [
     firstCheck: 'Separate time waiting in the inspection queue from actual test duration before buying equipment.',
   },
   {
-    id: 'process-food',
-    name: 'Food, beverage & process lines',
-    question: 'Check fill weights and line speed settings across shifts. Where does giveaway hide?',
-    records: 'Filling line counts, check-weigher exports, and ERP batch schedules.',
-    firstCheck: 'Match over-fill and short stops against line speed changes and shift handovers.',
+    id: 'textile-engineering',
+    name: 'Textile engineering',
+    question: 'Where do shade changes hold up finishing, and which batches need another pass?',
+    records: 'Batch cards, shade approval times, wash-down records and rework logs.',
+    firstCheck: 'Compare similar fabric and shade changes. Check whether the wait starts at approval, wash-down or rework.',
   },
 ];
 
