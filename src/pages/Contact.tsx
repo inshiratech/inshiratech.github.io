@@ -68,10 +68,7 @@ export default function ContactPage() {
     <div id="contact-page-root" className="space-y-16 pt-10 pb-16">
       
       {/* Header */}
-      <section id="contact-header" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left space-y-4">
-        <span className="font-mono text-xs font-bold text-teal-400 bg-teal-500/10 px-3 py-1 rounded-full border border-teal-500/20 uppercase tracking-widest">
-          Book a Discovery Call
-        </span>
+      <section id="contact-header" className="inshira-hero inshira-hero-art space-y-4">
         <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight max-w-3xl">
           Book a diagnostic
         </h1>
@@ -88,7 +85,7 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-slate-900/30 p-6 rounded-2xl border border-slate-800 space-y-6">
               <span className="font-mono text-[12px] text-teal-400 font-bold uppercase tracking-wider block">Corporate Office</span>
-              <h3 className="font-display text-base font-bold text-white uppercase tracking-wider">Inshira Intelligence Ltd</h3>
+              <h3 className="font-display text-base font-bold text-white uppercase tracking-wider">Inshira Technologies Ltd</h3>
               
               <div className="space-y-4 font-sans text-xs text-slate-400">
                 <div className="flex items-start gap-3">

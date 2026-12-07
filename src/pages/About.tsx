@@ -242,7 +242,7 @@ export default function AboutPage() {
       </div>
 
       {/* Cinematic Hero Header */}
-      <section id="about-hero" className="max-w-7xl mx-auto px-4 text-center space-y-6 relative z-10 pt-4">
+      <section id="about-hero" className="inshira-hero inshira-hero-art relative space-y-6">
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
@@ -257,10 +257,10 @@ export default function AboutPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.1 }}
-          className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight max-w-4xl mx-auto uppercase leading-tight"
+          className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight max-w-4xl leading-tight"
         >
           The people and story behind <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-indigo-400 to-teal-300">
+          <span className="text-[#226353]">
             Inshira
           </span>
         </motion.h1>
@@ -269,7 +269,7 @@ export default function AboutPage() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.2 }}
-          className="font-sans text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed"
+          className="font-sans text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed"
         >
           We build operational intelligence software for manufacturers. It brings the records you already keep together with what your shift team knows.
         </motion.p>
