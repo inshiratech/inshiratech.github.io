@@ -146,7 +146,7 @@ export default function DimensionalFactorySequence() {
       </div>
 
       {/* Dimensional isometric SVG stage */}
-      <div className="mt-6 overflow-hidden rounded-2xl border border-slate-800/90 bg-[#060E1A] p-4 sm:p-6">
+      <div className="v2-factory-deck mt-6 overflow-hidden rounded-2xl border border-slate-800/90 bg-[#060E1A] p-4 sm:p-6">
         <svg
           viewBox="0 0 760 285"
           className="h-auto w-full select-none"
@@ -230,21 +230,21 @@ export default function DimensionalFactorySequence() {
                 {/* Left extruded face */}
                 <polygon
                   points={`-${w},0 0,${d} 0,${d - h} -${w},-${h}`}
-                  fill={isSelected ? 'url(#activeLeft)' : isPassed ? '#133252' : '#0D1E35'}
+                  fill={isSelected ? 'url(#activeLeft)' : isPassed ? '#215c4b' : '#0D1E35'}
                   stroke={isSelected ? '#86EFAC' : '#264468'}
                   strokeWidth="1"
                 />
                 {/* Right extruded face */}
                 <polygon
                   points={`0,${d} ${w},0 ${w},-${h} 0,${d - h}`}
-                  fill={isSelected ? 'url(#activeRight)' : isPassed ? '#0F2742' : '#091628'}
+                  fill={isSelected ? 'url(#activeRight)' : isPassed ? '#154336' : '#091628'}
                   stroke={isSelected ? '#4ADE80' : '#1E3858'}
                   strokeWidth="1"
                 />
                 {/* Top isometric face */}
                 <polygon
                   points={`-${w},-${h} 0,-${h + d} ${w},-${h} 0,${d - h}`}
-                  fill={isSelected ? 'url(#activeTop)' : isPassed ? '#1B436E' : '#132844'}
+                  fill={isSelected ? 'url(#activeTop)' : isPassed ? '#327961' : '#285a4d'}
                   stroke={isSelected ? '#DCFCE7' : '#325680'}
                   strokeWidth="1.2"
                 />

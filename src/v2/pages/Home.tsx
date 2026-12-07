@@ -44,16 +44,16 @@ export default function HomePage({ onNavigate }: HomePageProps) {
   return (
     <article className="mx-auto max-w-7xl space-y-16 px-4 py-8 sm:space-y-24 sm:px-6 lg:px-8 lg:py-12">
       {/* Preserved Homepage Opening */}
-      <header className="grid items-center gap-10 rounded-[2rem] border border-line bg-gradient-to-br from-paper to-mint-raised p-6 sm:p-12 lg:grid-cols-[1.15fr_1fr] lg:p-12">
+      <header className="v2-landing-hero grid items-center gap-8 rounded-[2rem] border border-line bg-gradient-to-br from-paper to-mint-raised p-6 sm:p-12 lg:grid-cols-[1.15fr_1fr] lg:p-12">
         <div className="space-y-6">
           <p className="font-mono text-sm font-semibold text-forest">
             Operational intelligence for SME manufacturers
           </p>
-          <h1 className="font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.065em] text-ink sm:text-6xl xl:text-7xl">
+          <h1 className="font-display text-[clamp(2.5rem,5.2vw,4.75rem)] font-extrabold leading-[1.02] tracking-[-0.06em] text-ink">
             Find where your factory loses time and money.
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-muted">
-            Start with records you already keep. Inshira shows your team what to fix first. Keep your current systems and start without new sensors.
+            Use the records you already keep to see what to fix first. Keep your current systems and start without new sensors.
           </p>
           <p className="text-base font-semibold text-ink">
             Improve operational efficiency. Cut waste. Boost profits.
@@ -62,7 +62,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             <a
               href="/contact/"
               onClick={(e) => go(e, '/contact/')}
-              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-[#22C55E] px-6 py-3 text-base font-bold text-[#041019] hover:bg-[#4ADE80] transition-colors whitespace-nowrap"
+              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-forest px-6 py-3 text-base font-bold text-white hover:bg-[#0b412d] transition-colors whitespace-nowrap"
             >
               Book a diagnostic
               <ArrowUpRight aria-hidden="true" size={18} />
@@ -77,7 +77,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
 
-        <FactoryScenarioExplorer compact />
+        <div className="v2-hero-visual"><FactoryScenarioExplorer compact /></div>
       </header>
 
       {/* Cinematic Interactive Journey: Diagnostic -> Paid pilot -> Annual subscription */}
