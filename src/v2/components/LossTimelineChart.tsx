@@ -4,6 +4,13 @@ const PRESETS = [15, 30, 45, 60];
 
 export default function LossTimelineChart() {
   const [minutesPerDay, setMinutesPerDay] = useState(30);
+  const [avoidableShare, setAvoidableShare] = useState('100');
+  const [overtimeRate, setOvertimeRate] = useState('');
+  const annualHours = minutesPerDay * 250 / 60;
+  const share = Number(avoidableShare);
+  const rate = Number(overtimeRate);
+  const annualCost = annualHours * share / 100 * rate;
+  const hasEstimate = overtimeRate !== '' && avoidableShare !== '' && share >= 0 && share <= 100 && rate >= 0 && Number.isFinite(annualCost);
 
   const periods = [
     { label: 'Day', days: 1, note: 'Single shift delay' },
@@ -148,12 +155,27 @@ export default function LossTimelineChart() {
             <span className="font-mono font-semibold text-forest tabular-nums">
               {formatHours((minutesPerDay * 250) / 60)} hours
             </span>{' '}
-            over 250 working days—more than{' '}
+            over 250 working days, equivalent to{' '}
             <span className="font-mono font-semibold text-ink tabular-nums">
               {formatHours(((minutesPerDay * 250) / 60) / 8)}
             </span>{' '}
             full 8-hour shifts on one line alone.
           </div>
+          <fieldset className="space-y-3 rounded-xl border border-line bg-mint p-4">
+            <legend className="px-1 font-semibold text-ink">What could those hours cost?</legend>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="grid gap-1 text-sm font-semibold">Share that could avoid paid overtime (%)
+                <input type="number" min="0" max="100" value={avoidableShare} onChange={event => setAvoidableShare(event.target.value)} className="w-full rounded-lg border border-line bg-paper px-3 py-2" />
+              </label>
+              <label className="grid gap-1 text-sm font-semibold">Overtime cost (£ per hour)
+                <input type="number" min="0" step="0.01" value={overtimeRate} onChange={event => setOvertimeRate(event.target.value)} className="w-full rounded-lg border border-line bg-paper px-3 py-2" />
+              </label>
+            </div>
+            <p aria-live="polite" className="font-semibold text-forest">
+              {hasEstimate ? annualCost.toLocaleString('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 2 }) + ' potential annual overtime cost avoided' : 'Enter your overtime rate to see the annual estimate.'}
+            </p>
+            <p className="text-sm text-muted">Use the share of lost time you can realistically turn into less paid overtime. The estimate is before the cost of making the change.</p>
+          </fieldset>
         </div>
       </div>
     </section>

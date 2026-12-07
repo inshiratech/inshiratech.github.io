@@ -15,20 +15,20 @@ const LOSS_AREAS = [
   {
     id: 'between-jobs',
     title: 'Between jobs',
-    summary: 'The machine is ready but the next tool is still being set up.',
-    evidence: 'Compare job finish timestamps with first good part records and shift setup notes.',
+    summary: 'The next tool is still in the toolroom. To ship on Friday, you pay for a Saturday shift.',
+    evidence: 'Compare when the last good part came off and when the next one passed. Check payroll to see how much overtime a shorter setup could avoid.',
   },
   {
     id: 'at-startup',
     title: 'At startup',
-    summary: 'Material goes through the line before the first saleable part comes out.',
-    evidence: 'Compare startup scrap per changeover across comparable grades and crews.',
+    summary: 'The job hits its target by the end of the run, but you’ve already scrapped material getting it started.',
+    evidence: 'Compare startup scrap on similar runs. Multiply the avoidable kilos by what you pay per kilo after scrap recovery.',
   },
   {
     id: 'before-dispatch',
     title: 'Before dispatch',
-    summary: 'Finished orders wait for a test slot while the next shift works overtime.',
-    evidence: 'Separate time waiting in the inspection queue from actual time under test.',
+    summary: 'The order is built but misses the courier while it waits for inspection. Now you’re paying for a special delivery.',
+    evidence: 'Compare queue time with test time and check what you actually spent on extra freight or overtime.',
   },
 ];
 
@@ -53,7 +53,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             Find where your factory loses time and money.
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-muted">
-            Use the records you already keep to see what to fix first. Keep your current systems and start without new sensors.
+            Paying overtime to catch up? Scrapping material every time you change jobs? Use the records you already keep to find what’s costing you money and what to fix first. Start without new sensors.
           </p>
           <p className="text-base font-semibold text-ink">
             Improve operational efficiency. Cut waste. Boost profits.

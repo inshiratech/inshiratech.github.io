@@ -89,7 +89,7 @@ export default function PlatformPage({ onNavigate }: PlatformPageProps) {
               <dt className="font-mono text-xs font-semibold text-forest">What it could cost</dt>
               <dd className="text-lg font-bold text-ink">Line time and possible overtime</dd>
               <dd className="text-sm leading-relaxed text-muted">
-                Estimate annual setup hours from repeat jobs. Use payroll records to check whether the wait drives paid overtime.
+                Check which repeat setups push work into paid overtime. Use the payroll rate and the hours you could actually avoid to estimate the annual cost.
               </dd>
             </div>
           </dl>
@@ -137,7 +137,7 @@ export default function PlatformPage({ onNavigate }: PlatformPageProps) {
           <dl className="divide-y divide-slate-800">
             {[
               ['Biggest losses', 'Where time or material goes, ranked in plain English.'],
-              ['Estimated annual impact', 'Hours or material lost over a year from your records, showing all assumptions clearly.'],
+              ['Estimated annual impact', 'Put a £ figure on avoidable overtime, scrap or rush freight where your records support it. See the assumptions behind each estimate.'],
               ['What to fix first', 'The first change worth testing. We agree a review date once we have checked sample records.'],
             ].map(([dt, dd]) => (
               <div key={dt} className="py-4">
