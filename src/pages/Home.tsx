@@ -1,3 +1,4 @@
+import { JobFlow, LossIcons, LossTimeline } from '../components/FactoryGraphics';
 import FactoryScenario from '../components/FactoryScenario';
 import CaseEvidence from '../components/CaseEvidence';
 import { BLOG_POSTS } from '../data';
@@ -32,13 +33,14 @@ export default function HomePage() {
         <a href="/platform/" className="inline-block text-teal-300 underline">Explore the platform</a>
       </div>
       <figure className="rounded-2xl border border-dashed border-teal-400/60 bg-slate-900 p-6">
-        <figcaption className="mb-5 font-semibold text-teal-200">Product screenshot placeholder: job review</figcaption>
+        <figcaption className="mb-5 font-semibold text-teal-200">Illustrative example, not a customer result · Job review</figcaption>
         <dl className="divide-y divide-slate-700">
           {[['Job record', 'Start delayed'], ['Shift note', 'Material awaiting inspection'], ['Trial to check', 'Inspect before setup']].map(([label, value]) =>
             <div key={label} className="flex flex-wrap justify-between gap-2 py-3"><dt>{label}</dt><dd className="text-slate-300">{value}</dd></div>)}
         </dl>
       </figure>
     </section>
+    <JobFlow />
     <Explorer title="Where factories lose time and money" items={[
       ['Between jobs', 'The machine is ready but the next tool is still being set up.'],
       ['At startup', 'Material goes through the line before the first saleable part comes out.'],
@@ -50,6 +52,8 @@ export default function HomePage() {
       <h3 className="text-xl font-semibold">When is it a poor fit?</h3>
       <p className="max-w-3xl text-lg">If you need software to schedule orders or control machines, your production planning or machine control system is the place to start.</p>
     </section>
+    <LossIcons />
+    <LossTimeline />
     <CaseEvidence />
     <a className="block text-teal-300 underline" href="/case-studies/">View case studies</a>
     <section className="space-y-5 rounded-3xl bg-[#e9f3ee] p-6 text-[#102c28] sm:p-10">

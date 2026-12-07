@@ -1,3 +1,4 @@
+import { JobFlow, DiagnosticGraphic, ProcessGraphic } from '../components/FactoryGraphics';
 import FactoryScenario from '../components/FactoryScenario';
 import EfficiencyEstimate from '../components/EfficiencyEstimate';
 import FactoryPage, { Cards } from '../components/FactoryPage';
@@ -14,7 +15,7 @@ export default function PlatformPage() {
       <figure className="overflow-hidden rounded-3xl border border-teal-500/40 bg-slate-900">
         <figcaption className="flex flex-wrap justify-between gap-2 border-b border-teal-500/30 bg-teal-950 px-6 py-4">
           <span className="font-semibold">Inshira Technologies · Job review</span>
-          <span className="text-sm text-teal-200">Illustrative product view</span>
+          <span className="text-sm text-teal-200">Illustrative example, not a customer result</span>
         </figcaption>
         <dl className="grid gap-6 p-6 sm:grid-cols-3 sm:p-8">
           <div><dt className="text-sm text-teal-200">Where work waits</dt><dd className="mt-2 font-semibold">Between jobs</dd><dd>Setup is still underway after the last good part leaves the line.</dd></div>
@@ -23,6 +24,8 @@ export default function PlatformPage() {
         </dl>
       </figure>
     </section>
+    <JobFlow />
+    <ProcessGraphic />
     <Cards title="What data we need" items={[
       ['Job records', 'Production records, job finish times and first good part records.'],
       ['Shift records', 'Shift notes, setup sheets and paper logs.'],
@@ -33,6 +36,7 @@ export default function PlatformPage() {
       ['Estimated annual cost', 'What each loss could cost over a year, using your records and showing the assumptions.'],
       ['What to fix first', 'The first change worth testing. We agree a report date once we have reviewed the sample records.'],
     ]} />
+    <DiagnosticGraphic />
     <section className="space-y-4"><h2 className="text-3xl font-semibold">A changeover example</h2><FactoryScenario /></section>
     <EfficiencyEstimate />
     <section className="grid gap-8 sm:grid-cols-2">
