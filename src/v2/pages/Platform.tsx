@@ -40,19 +40,19 @@ export default function PlatformPage({ onNavigate }: PlatformPageProps) {
 
       <section aria-labelledby="how-inshira-helps" className="space-y-5 rounded-3xl border border-line bg-mint p-6 sm:p-10">
         <h2 id="how-inshira-helps" className="font-display text-2xl font-bold text-ink sm:text-3xl">How Inshira helps on the line</h2>
-        <p className="max-w-3xl text-base leading-relaxed text-muted">A CNC job card says the job is running. The first-part check says cutting started late. Here’s how Inshira helps the team work out what happened.</p>
+        <p className="max-w-3xl text-base leading-relaxed text-muted">Two bespoke orders are marked in progress, but one crew is waiting for a shared assembly jig. Here’s how Inshira helps the team work out what happened.</p>
         <dl className="grid gap-5 md:grid-cols-3">
           <div className="space-y-2 border-t border-line pt-4">
             <dt className="font-semibold text-forest">Find where time went</dt>
-            <dd className="text-sm leading-relaxed text-muted">Put job cards, first-part checks and the setter rota on the same timeline. Flag shifts where two cells needed the setter at once.</dd>
+            <dd className="text-sm leading-relaxed text-muted">Put job cards, jig handovers and actual assembly starts on one timeline. Flag where two orders were booked onto the same jig.</dd>
           </div>
           <div className="space-y-2 border-t border-line pt-4">
             <dt className="font-semibold text-forest">Choose a change with the shift team</dt>
-            <dd className="text-sm leading-relaxed text-muted">Ask the setter what happened. If both setups needed cover at once, trial staggering the first jobs without changing the production targets.</dd>
+            <dd className="text-sm leading-relaxed text-muted">Check the overlap with the assembly team. Trial reserving the jig by job and staging the parts before handover.</dd>
           </div>
           <div className="space-y-2 border-t border-line pt-4">
             <dt className="font-semibold text-forest">Check what changed in pounds</dt>
-            <dd className="text-sm leading-relaxed text-muted">Compare similar shifts before and after. Count fewer paid overtime hours at the actual rate. Report spindle time freed separately.</dd>
+            <dd className="text-sm leading-relaxed text-muted">Compare similar shifts before and after. Count fewer paid overtime hours at the actual rate. Report assembly time freed separately.</dd>
           </div>
         </dl>
       </section>

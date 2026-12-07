@@ -102,20 +102,20 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             How it works
           </p>
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Why a CNC cell loses its first hour
+            Why a custom order starts late
           </h2>
           <ol className="space-y-3 text-base leading-relaxed text-muted">
             <li className="flex gap-3">
               <span className="font-mono text-sm font-bold text-forest tabular-nums">01.</span>
-              <span>The first job is ready to cut, but the setter is covering another cell. The spindle sits idle while both jobs are marked as in progress.</span>
+              <span>Two custom orders are marked as in progress. Both crews need the same assembly jig, so one is waiting while the schedule shows both moving.</span>
             </li>
             <li className="flex gap-3">
               <span className="font-mono text-sm font-bold text-forest tabular-nums">02.</span>
-              <span>Match job-card start times to first-part checks and the setter rota. Look for repeat waits when both cells need a setter at once.</span>
+              <span>Compare job cards with the jig handover log and the time each crew actually starts assembly. Look for orders booked onto the same jig.</span>
             </li>
             <li className="flex gap-3">
               <span className="font-mono text-sm font-bold text-forest tabular-nums">03.</span>
-              <span>Stagger the first setups on similar shifts. Check whether the cell starts cutting sooner and whether Friday overtime falls.</span>
+              <span>Trial reserving the jig by job and staging parts before handover. Check whether the next orders start sooner and paid overtime falls.</span>
             </li>
           </ol>
           <a
@@ -131,13 +131,13 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         <figure className="rounded-3xl border border-line bg-mint p-6 sm:p-8 lg:col-span-6">
           <figcaption className="mb-5 flex items-center justify-between border-b border-line pb-4 font-display text-base font-bold text-ink">
             <span>Job review walkthrough</span>
-            <span className="font-mono text-xs font-medium text-forest">CNC cell</span>
+            <span className="font-mono text-xs font-medium text-forest">Bespoke assembly</span>
           </figcaption>
           <dl className="divide-y divide-slate-800">
             {[
               ['What the job card shows', 'Job in progress'],
-              ['What the rota explains', 'Setter covering another cell'],
-              ['Change to test', 'Stagger first setups'],
+              ['What the handover log shows', 'Shared jig still in use'],
+              ['Change to test', 'Reserve the jig and stage parts'],
               ['Cost to check', 'Paid overtime on the same work'],
             ].map(([label, value]) => (
               <div key={label} className="flex flex-wrap items-baseline justify-between gap-2 py-4">
