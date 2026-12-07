@@ -329,3 +329,19 @@
 .factory-scene dl { display: grid; gap: .75rem; padding-top: 1rem; }
 .factory-scene dt { font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .factory-unit { transition: none; } }
+
+/* Light editorial surfaces for the public website. The factory scene and
+   footer keep their own colour palettes. */
+body, #root > div.min-h-screen {
+  background: #faf9f4;
+}
+#main-content { color: #152d25; }
+#main-content :is(.text-white, .text-slate-100, .text-slate-200):not(.factory-scene *, [class*="bg-[#103f35]"]) { color: #152d25; }
+#main-content :is(.text-slate-300, .text-slate-400, .text-slate-500):not(.factory-scene *) { color: #3d5a4e; }
+#main-content :is(.text-teal-200, .text-teal-300, .text-teal-400, .text-emerald-300):not(.factory-scene *) { color: #176142; }
+#main-content :is(.bg-slate-950, .bg-slate-900, .bg-slate-800, .bg-slate-900\/30, .bg-slate-900\/40):not(.factory-scene *) { background-color: #edf5ef; }
+#main-content :is(.border-slate-700, .border-slate-800, .border-slate-850):not(.factory-scene *) { border-color: #b7cdc0; }
+#main-content .factory-scene { color: #eff9f5; }
+#main-content .inshira-action { color: white; }
+#main-content :focus-visible { outline: 2px solid #177951; outline-offset: 3px; }
+#main-content .factory-scene :focus-visible { outline-color: white; }
