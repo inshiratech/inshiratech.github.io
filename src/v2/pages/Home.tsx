@@ -30,6 +30,18 @@ const LOSS_AREAS = [
     summary: 'The order is built but misses the courier while it waits for inspection. Now you’re paying for a special delivery.',
     evidence: 'Compare queue time with test time and check what you actually spent on extra freight or overtime.',
   },
+  {
+    id: 'missing-parts',
+    title: 'Missing parts',
+    summary: 'Assembly stops halfway through an order because the kit is missing a bought-in fitting. The crew has to pick up the job again later.',
+    evidence: 'Match shortage notes to work orders and the restart time. Check whether shortages drive paid overtime or emergency supplier charges.',
+  },
+  {
+    id: 'energy-idle',
+    title: 'Energy while idle',
+    summary: 'The oven stays hot through a gap in the production schedule. The line makes nothing during the gap, but electricity is still being used.',
+    evidence: 'Match oven idle periods to meter readings and your tariff. Test a lower standby setting within the approved process limits and check the electricity used across the full restart.',
+  },
 ];
 
 export default function HomePage({ onNavigate }: HomePageProps) {
@@ -90,20 +102,20 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             How it works
           </p>
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Follow one late job
+            Why a CNC cell loses its first hour
           </h2>
           <ol className="space-y-3 text-base leading-relaxed text-muted">
             <li className="flex gap-3">
               <span className="font-mono text-sm font-bold text-forest tabular-nums">01.</span>
-              <span>Compare the planned start with the time the job actually began.</span>
+              <span>The first job is ready to cut, but the setter is covering another cell. The spindle sits idle while both jobs are marked as in progress.</span>
             </li>
             <li className="flex gap-3">
               <span className="font-mono text-sm font-bold text-forest tabular-nums">02.</span>
-              <span>Read the shift note. In this walkthrough, material was waiting for inspection.</span>
+              <span>Match job-card start times to first-part checks and the setter rota. Look for repeat waits when both cells need a setter at once.</span>
             </li>
             <li className="flex gap-3">
               <span className="font-mono text-sm font-bold text-forest tabular-nums">03.</span>
-              <span>Try checking the material earlier. Compare the next similar job to see if it starts on time.</span>
+              <span>Stagger the first setups on similar shifts. Check whether the cell starts cutting sooner and whether Friday overtime falls.</span>
             </li>
           </ol>
           <a
@@ -119,13 +131,14 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         <figure className="rounded-3xl border border-line bg-mint p-6 sm:p-8 lg:col-span-6">
           <figcaption className="mb-5 flex items-center justify-between border-b border-line pb-4 font-display text-base font-bold text-ink">
             <span>Job review walkthrough</span>
-            <span className="font-mono text-xs font-medium text-forest">Single-line check</span>
+            <span className="font-mono text-xs font-medium text-forest">CNC cell</span>
           </figcaption>
           <dl className="divide-y divide-slate-800">
             {[
-              ['Job record', 'Start delayed'],
-              ['Shift note', 'Material awaiting inspection'],
-              ['Trial to check', 'Inspect before setup'],
+              ['What the job card shows', 'Job in progress'],
+              ['What the rota explains', 'Setter covering another cell'],
+              ['Change to test', 'Stagger first setups'],
+              ['Cost to check', 'Paid overtime on the same work'],
             ].map(([label, value]) => (
               <div key={label} className="flex flex-wrap items-baseline justify-between gap-2 py-4">
                 <dt className="text-sm font-semibold text-muted">{label}</dt>
@@ -156,7 +169,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               Where factories lose time and money
             </h2>
             <p className="text-sm leading-relaxed text-muted">
-              Inspect where delays quietly accumulate across existing job sheets, setup logs, and test records.
+              Choose a factory problem to see what it costs and which records can tell you whether it’s worth fixing.
             </p>
           </div>
 
