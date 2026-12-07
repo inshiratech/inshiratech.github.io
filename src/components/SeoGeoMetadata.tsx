@@ -76,6 +76,9 @@ const PAGE_META: Record<PageId, { title: string; description: string }> = {
     description:
       'See how job records and shift notes help your team choose and test a change.',
   },
+  'solutions/plant-managers': { title: 'Plant managers | Inshira Technologies', description: 'What can we change next shift?' },
+  'solutions/ci-engineers': { title: 'CI engineers | Inshira Technologies', description: 'Did the change actually help?' },
+  'solutions/operations-directors': { title: 'Operations directors | Inshira Technologies', description: 'Which improvement is worth funding?' },
   solutions: {
     title: 'Factory Problems | Inshira',
     description:

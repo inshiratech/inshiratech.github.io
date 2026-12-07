@@ -20,6 +20,7 @@ export default function FactoryPage({ title, intro, tagline, children, action = 
       <h1 className="font-display max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl">{title}</h1>
       {tagline && <p className="text-2xl font-semibold text-teal-300">{tagline}</p>}
       <p className="max-w-3xl text-xl leading-relaxed text-slate-200">{intro}</p>
+      {tagline && <a href="/contact/" className="inline-flex rounded-xl bg-teal-300 px-6 py-3 font-bold text-slate-950 hover:bg-teal-200">{action}</a>}
     </header>
     {children}
     <a href="/contact/" className="inline-flex rounded-xl bg-teal-300 px-6 py-3 font-bold text-slate-950 hover:bg-teal-200">{action}</a>

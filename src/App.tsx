@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import SeoGeoMetadata from './components/SeoGeoMetadata';
 import HomePage from './pages/Home';
 import PlatformPage from './pages/Platform';
+import RolePage from './pages/Role';
 import SolutionsPage from './pages/Solutions';
 import IndustriesPage from './pages/Industries';
 import CaseStudiesPage from './pages/CaseStudies';
@@ -37,6 +38,9 @@ export default function App() {
     'home',
     'platform',
     'solutions',
+    'solutions/plant-managers',
+    'solutions/ci-engineers',
+    'solutions/operations-directors',
     'industries',
     'case-studies',
     'resources',
@@ -133,6 +137,10 @@ export default function App() {
         return <HomePage />;
       case 'platform':
         return <PlatformPage />;
+      case 'solutions/plant-managers':
+      case 'solutions/ci-engineers':
+      case 'solutions/operations-directors':
+        return <RolePage role={currentPage} />;
       case 'solutions':
         return <SolutionsPage />;
       case 'industries':

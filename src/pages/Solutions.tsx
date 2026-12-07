@@ -12,6 +12,11 @@ export default function SolutionsPage() {
       ["Continuous improvement engineer","Did the trial work? Compare similar runs and check whether staffing or batch size changed."],
       ["Operations director","Is it worth backing? Separate time freed up from overtime avoided or extra orders filled."],
     ]} />
+    <nav aria-label="Solutions by role" className="flex flex-wrap gap-6 font-semibold text-teal-300 underline">
+      <a href="/solutions/plant-managers/">Plant managers</a>
+      <a href="/solutions/ci-engineers/">CI engineers</a>
+      <a href="/solutions/operations-directors/">Operations directors</a>
+    </nav>
     <a className="block text-lg text-teal-300 underline" href="/industries/">See examples by industry</a>
   </FactoryPage>;
 }

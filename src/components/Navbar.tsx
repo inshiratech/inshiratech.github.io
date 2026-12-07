@@ -39,7 +39,8 @@ export default function Navbar({ currentPage, setCurrentPage, onSearchOpen }: Na
 
   const navItems: { id: PageId; label: string }[] = [
     { id: 'platform', label: 'Platform' },
-    { id: 'solutions', label: 'Factory problems' },
+    { id: 'solutions', label: 'Solutions' },
+    { id: 'industries', label: 'Industries' },
     { id: 'case-studies', label: 'Case Studies' },
     { id: 'resources', label: 'Knowledge Hub' },
     { id: 'about', label: 'About' },
@@ -115,8 +116,19 @@ export default function Navbar({ currentPage, setCurrentPage, onSearchOpen }: Na
           {/* Desktop Nav Links - Apple Segmented Style */}
           <div id="desktop-nav-menu" className="hidden lg:flex items-center gap-1 bg-white/[0.04] p-1 rounded-full border border-white/[0.06] backdrop-blur-md">
             {navItems.map((item) => {
-              const isActive = currentPage === item.id;
-              return (
+              const isActive = (currentPage === item.id || (item.id === 'solutions' && currentPage.startsWith('solutions/')));
+              if (item.id === 'solutions') {
+                  return <details key={item.id} className="relative text-sm text-slate-100">
+                    <summary className="cursor-pointer rounded-xl px-3 py-2 font-semibold">Solutions</summary>
+                    <div className="z-50 grid min-w-52 gap-1 rounded-xl border border-slate-700 bg-slate-950 p-2 shadow-xl lg:absolute lg:top-full">
+                      <a href="/solutions/" className="rounded px-3 py-2 hover:bg-slate-800">All solutions</a>
+                      <a href="/solutions/plant-managers/" className="rounded px-3 py-2 hover:bg-slate-800">Plant managers</a>
+                      <a href="/solutions/ci-engineers/" className="rounded px-3 py-2 hover:bg-slate-800">CI engineers</a>
+                      <a href="/solutions/operations-directors/" className="rounded px-3 py-2 hover:bg-slate-800">Operations directors</a>
+                    </div>
+                  </details>;
+                }
+                return (
                 <button
                   key={item.id}
                   id={`nav-link-${item.id}`}
@@ -194,7 +206,18 @@ export default function Navbar({ currentPage, setCurrentPage, onSearchOpen }: Na
           <div id="mobile-nav-panel" className="lg:hidden mt-3 pt-3 border-t border-white/10 space-y-2 pb-2">
             <div className="flex flex-col gap-1">
               {navItems.map((item) => {
-                const isActive = currentPage === item.id;
+                const isActive = (currentPage === item.id || (item.id === 'solutions' && currentPage.startsWith('solutions/')));
+                if (item.id === 'solutions') {
+                  return <details key={item.id} className="relative text-sm text-slate-100">
+                    <summary className="cursor-pointer rounded-xl px-3 py-2 font-semibold">Solutions</summary>
+                    <div className="z-50 grid min-w-52 gap-1 rounded-xl border border-slate-700 bg-slate-950 p-2 shadow-xl lg:absolute lg:top-full">
+                      <a href="/solutions/" className="rounded px-3 py-2 hover:bg-slate-800">All solutions</a>
+                      <a href="/solutions/plant-managers/" className="rounded px-3 py-2 hover:bg-slate-800">Plant managers</a>
+                      <a href="/solutions/ci-engineers/" className="rounded px-3 py-2 hover:bg-slate-800">CI engineers</a>
+                      <a href="/solutions/operations-directors/" className="rounded px-3 py-2 hover:bg-slate-800">Operations directors</a>
+                    </div>
+                  </details>;
+                }
                 return (
                   <button
                     key={item.id}
