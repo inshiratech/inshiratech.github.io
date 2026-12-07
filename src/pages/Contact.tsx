@@ -24,14 +24,14 @@ export default function ContactPage() {
 
   /* Live Formspree endpoint carried over from the previous site. The AI Studio
      draft only flipped local state on submit, so enquiries were never actually
-     sent anywhere. Do not change this ID — it routes to the existing inbox. */
+     sent anywhere. Do not change this ID, it routes to the existing inbox. */
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xzzwerva';
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
     if (!name || !email || !company || !selectedSlot) {
-      setSubmitError('Please fill out all required fields and select a consultation slot.');
+      setSubmitError('Please fill out all required fields and select a call time.');
       return;
     }
 
@@ -49,7 +49,7 @@ export default function ContactPage() {
           headcount,
           interest: bottleneck,
           preferredSlot: selectedSlot,
-          _subject: `Diagnostic request — ${company}`,
+          _subject: `Diagnostic request, ${company}`,
         }),
       });
 
@@ -73,10 +73,10 @@ export default function ContactPage() {
           Book a Discovery Call
         </span>
         <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight max-w-3xl">
-          Schedule Your Complementary Operational Diagnostic
+          Book a diagnostic
         </h1>
         <p className="font-sans text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
-          Secure a 30-minute diagnostic session with our industrial practice lead. We will review your line configuration, identify potential leakage ratios, and model savings.
+          Tell us which line or job you want to review. We’ll agree what records to bring.
         </p>
       </section>
 
@@ -105,7 +105,7 @@ export default function ContactPage() {
                   <Mail className="w-5 h-5 text-teal-400 shrink-0" />
                   <div>
                     <span className="text-white font-semibold block">Email</span>
-                    {/* Corrected from solutions@ — that mailbox does not exist,
+                    {/* Corrected from solutions@, that mailbox does not exist,
                         so these enquiries would have bounced. */}
                     <a href="mailto:info@inshira.co.uk" className="text-teal-400 hover:underline block mt-0.5">
                       info@inshira.co.uk
@@ -113,21 +113,10 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                {/* Telephone block removed — the number in the AI Studio draft
+                {/* Telephone block removed, the number in the AI Studio draft
                     (+44 113 555 0190) was a placeholder. Re-add here with a real
                     number if you want a phone contact shown. */}
               </div>
-            </div>
-
-            {/* Guarantees Box */}
-            <div className="bg-slate-950 p-6 rounded-2xl border border-slate-850 space-y-4">
-              <div className="flex items-center gap-2">
-                <Shield className="w-5 h-5 text-teal-400" />
-                <span className="font-display text-xs font-bold text-white uppercase tracking-wider">Our Pilot Guarantee</span>
-              </div>
-              <p className="font-sans text-xs text-slate-500 leading-relaxed">
-                If our decision support engine does not identify at least <strong className="font-semibold text-white">3x the platform pilot cost</strong> in hidden operational losses within 60 days of connection, we will refund 100% of the platform license fee. No administrative friction.
-              </p>
             </div>
           </div>
 
@@ -140,8 +129,8 @@ export default function ContactPage() {
                 </div>
                 
                 <div className="space-y-2">
-                  <span className="font-mono text-xs font-bold text-emerald-400 uppercase tracking-widest">Consultation Reserved</span>
-                  <h4 className="font-display text-lg sm:text-2xl font-bold text-white tracking-tight">Your Diagnostic Call is Confirmed</h4>
+                  <span className="font-mono text-xs font-bold text-emerald-400 uppercase tracking-widest">Request received</span>
+                  <h4 className="font-display text-lg sm:text-2xl font-bold text-white tracking-tight">Thank you for your diagnostic request</h4>
                   <p className="font-sans text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
                     Thank you, {name}. We have received your request and will confirm{' '}
                     <strong className="font-semibold text-white">{email}</strong> for:
@@ -172,9 +161,9 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-1">
                   <span className="font-mono text-[12px] text-teal-400 uppercase tracking-wider font-bold block">Inshira Scheduler</span>
-                  <h3 className="font-display text-base font-bold text-white uppercase tracking-wider">Operational Audit Request</h3>
+                  <h3 className="font-display text-base font-bold text-white uppercase tracking-wider">Diagnostic request</h3>
                   <p className="font-sans text-xs text-slate-400 leading-relaxed">
-                    Provide your details and select an available consultation slot below to schedule your call.
+                    Provide your details and select an available call time below to schedule your call.
                   </p>
                 </div>
 
@@ -247,7 +236,7 @@ export default function ContactPage() {
                 {/* Slot Selector */}
                 <div className="space-y-2">
                   <label className="font-sans text-[12px] text-slate-300 font-semibold block">
-                    Select Available Consultation Slot *
+                    Select Available call time *
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {timeSlots.map((slot) => (
@@ -283,7 +272,7 @@ export default function ContactPage() {
                   disabled={submitting}
                   className="w-full py-3 rounded-xl bg-teal-500 hover:bg-teal-400 disabled:opacity-60 disabled:cursor-not-allowed text-slate-950 font-sans text-xs font-bold tracking-wide transition-all shadow-lg shadow-teal-500/10 flex items-center justify-center gap-2"
                 >
-                  {submitting ? 'Sending…' : 'Reserve My Consult Slot'}
+                  {submitting ? 'Sending…' : 'Request my diagnostic'}
                   {!submitting && <ArrowRight className="w-4 h-4 stroke-[2.5]" />}
                 </button>
               </form>

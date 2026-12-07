@@ -19,10 +19,10 @@ const DIST = 'dist';
 const ORIGIN = 'https://www.inshira.co.uk';
 
 const ROUTES = [
-  { path: 'platform',     title: 'Platform | Inshira Operational Intelligence Suite',        description: 'Explore Inshira’s core capabilities: continuous causal mapping, real-time downtime diagnostics, material waste tracking, and what-if scenario modelling.' },
-  { path: 'solutions',    title: 'Solutions for Plant Managers and CI Engineers | Inshira',  description: 'Automated root cause analysis, real-time KPI tracking, and weekly optimisation actions for operations directors, continuous improvement leads, and plant engineers.' },
-  { path: 'industries',   title: 'Manufacturing Sectors We Serve | Inshira',                 description: 'Tailored operational intelligence for precision engineering, food and beverage processing, paper and plastic packaging, and machinery assembly.' },
-  { path: 'case-studies', title: 'Manufacturing Diagnostic Playbooks by Sector | Inshira',   description: 'The specific loss patterns Inshira isolates in precision machining, packaging conversion and food and beverage processing, and the data used to trace each one.' },
+  { path: 'platform',     title: 'How Inshira Works | Operational Intelligence',        description: 'See how job records and shift notes help your team choose and test a change.' },
+  { path: 'solutions',    title: 'Factory Problems | Inshira',  description: 'Find a starting point for recurring delays, wasted material and late orders.' },
+  { path: 'industries',   title: 'Manufacturing Industry Examples | Inshira',                 description: 'See where to look for lost time in machining, plastics and assembly.' },
+  { path: 'case-studies', title: 'Manufacturing Case Studies | Inshira',   description: 'See how a production review identified a possible gain at a UK electrical manufacturer.' },
   { path: 'resources',    title: 'Knowledge Hub | Guides, Articles and FAQs | Inshira',      description: 'Educational resources on operational intelligence, reducing downtime, and cutting material scrap in SME manufacturing.' },
   { path: 'about',        title: 'About Inshira | Our People, Research and Mission',         description: 'Inshira Technologies is a UK specialist AI platform for manufacturing diagnostics, built by industrial engineers with aerospace, automotive and defence delivery experience.' },
   { path: 'contact',      title: 'Request a Diagnostic | Contact Inshira',                   description: 'Tell us about your process and we will show you what to fix. Book an operational diagnostic session with the Inshira team.' },

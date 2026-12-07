@@ -63,9 +63,8 @@ const SITE_KEYWORDS =
     ? document.querySelector('meta[name="keywords"]')?.getAttribute('content') ?? ''
     : '';
 
-const BASE_TITLE = 'Inshira – Find and Fix Manufacturing Losses, Stage by Stage';
-const BASE_DESCRIPTION =
-  'Inshira helps SME manufacturers identify where production delays, material waste, and cost overruns are happening stage by stage using their existing operational data. No new sensors required.';
+const BASE_TITLE = 'Operational Intelligence for SME Manufacturers | Inshira';
+const BASE_DESCRIPTION = 'Find where your factory loses time and money using records you already keep. Keep your core systems and start without new sensors.';
 
 const PAGE_META: Record<PageId, { title: string; description: string }> = {
   home: {
@@ -73,24 +72,24 @@ const PAGE_META: Record<PageId, { title: string; description: string }> = {
     description: BASE_DESCRIPTION,
   },
   platform: {
-    title: 'Platform | Inshira Operational Intelligence Suite',
+    title: 'How Inshira Works | Operational Intelligence',
     description:
-      'Explore Inshira’s core capabilities: continuous causal mapping, real-time downtime diagnostics, material waste tracking, and what-if scenario modelling.',
+      'See how job records and shift notes help your team choose and test a change.',
   },
   solutions: {
-    title: 'Solutions for Plant Managers and CI Engineers | Inshira',
+    title: 'Factory Problems | Inshira',
     description:
-      'Automated root cause analysis, real-time KPI tracking, and weekly optimisation actions for operations directors, continuous improvement leads, and plant engineers.',
+      'Find a starting point for recurring delays, wasted material and late orders.',
   },
   industries: {
-    title: 'Manufacturing Sectors We Serve | Inshira',
+    title: 'Manufacturing Industry Examples | Inshira',
     description:
-      'Tailored operational intelligence for precision engineering, food and beverage processing, paper and plastic packaging, and machinery assembly.',
+      'See where to look for lost time in machining, plastics and assembly.',
   },
   'case-studies': {
-    title: 'Manufacturing Case Studies and ROI | Inshira',
+    title: 'Manufacturing Case Studies | Inshira',
     description:
-      'Worked examples showing how stage-level diagnostics reduce downtime and recover material value in SME manufacturing environments.',
+      'See how a production review identified a possible gain at a UK electrical manufacturer.',
   },
   resources: {
     title: 'Knowledge Hub | Guides, Articles and FAQs | Inshira',

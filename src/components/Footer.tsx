@@ -12,16 +12,10 @@ export default function Footer({ setCurrentPage }: FooterProps) {
   };
 
   const sitemap = {
-    platform: [
-      { label: 'Overview', page: 'platform' as PageId },
-      { label: 'Downtime diagnostics', page: 'platform' as PageId },
-      { label: 'Causal engine', page: 'platform' as PageId },
-      { label: 'Decision Twin modeling', page: 'platform' as PageId }
-    ],
+    platform: [{ label: 'How it works', page: 'platform' as PageId }],
     solutions: [
-      { label: 'For Plant Managers', page: 'solutions' as PageId },
-      { label: 'For CI Engineers', page: 'solutions' as PageId },
-      { label: 'For Operations Directors', page: 'solutions' as PageId }
+      { label: 'Factory problems', page: 'solutions' as PageId },
+      { label: 'Industry examples', page: 'industries' as PageId }
     ],
     resources: [
       { label: 'Guides Library', page: 'resources' as PageId },
@@ -32,7 +26,7 @@ export default function Footer({ setCurrentPage }: FooterProps) {
 
   /* Legal pages stay as real static files (privacy.html / terms.html) rather
      than in-app routes. Both URLs are already indexed and listed in
-     sitemap.xml — routing them through the hash router would 404 them. */
+     sitemap.xml, routing them through the hash router would 404 them. */
   const legalLinks = [
     { label: 'Privacy Policy', href: '/privacy.html' },
     { label: 'Terms of Service', href: '/terms.html' }
@@ -43,7 +37,7 @@ export default function Footer({ setCurrentPage }: FooterProps) {
     { name: 'University of Hertfordshire', img: '/assets/uh-logo.png', href: 'https://www.herts.ac.uk/' },
     { name: 'NatWest Accelerator', img: '/assets/natwest.png', href: 'https://www.natwest.com/' },
     { name: 'Barclays Eagle Labs', img: '/assets/barclays.png', href: 'https://www.barclays.co.uk/' },
-    { name: 'MSDUK — Minority Supplier Development UK', img: '/assets/MSDUK.jpg', href: 'https://www.msduk.org.uk/' },
+    { name: 'MSDUK, Minority Supplier Development UK', img: '/assets/MSDUK.jpg', href: 'https://www.msduk.org.uk/' },
     { name: 'Sustainable Ventures', img: '/assets/SV.png', href: 'https://www.sustainableventures.co.uk/' },
     { name: 'Carbon13', img: '/assets/C13.jpg', href: 'https://carbonthirteen.com/' }
   ];
@@ -74,11 +68,11 @@ export default function Footer({ setCurrentPage }: FooterProps) {
             </div>
             
             <p className="font-sans text-[13px] text-slate-400 leading-relaxed">
-              We provide the leading Operational Intelligence and Decision Support layer for manufacturing SMEs (20-500 employees). Aggregate existing PLCs and ERP logs to uncover hidden capacity losses without physical downtime or capital expense.
+              Operational intelligence for SME manufacturers. Find lost time and money using the factory records you already keep.
             </p>
 
             {/* Factual badges only. "ISO 27001 Aligned" and "GDPR Secure" were
-                removed — Inshira holds no ISO certification, and "GDPR Secure"
+                removed, Inshira holds no ISO certification, and "GDPR Secure"
                 is not a recognised status. These describe what is actually
                 true: how the connection works and where the company is. */}
             <div className="pt-2 flex flex-wrap gap-2">
@@ -113,7 +107,7 @@ export default function Footer({ setCurrentPage }: FooterProps) {
           </div>
 
           <div>
-            <span className="font-mono text-[12px] text-slate-500 uppercase tracking-widest block mb-4 font-bold">CI Solutions</span>
+            <span className="font-mono text-[12px] text-slate-500 uppercase tracking-widest block mb-4 font-bold">On the factory floor</span>
             <ul className="space-y-2.5">
               {sitemap.solutions.map((link, idx) => (
                 <li key={idx}>
@@ -163,7 +157,7 @@ export default function Footer({ setCurrentPage }: FooterProps) {
 
         </div>
 
-        {/* Supporter / programme logos — carried over from the previous site */}
+        {/* Supporter / programme logos, carried over from the previous site */}
         <div className="mt-14 pt-10 border-t border-slate-900">
           <p className="font-mono text-[12px] text-slate-500 uppercase tracking-widest font-bold text-center mb-6">
             Supported through research, community, accelerator, and enterprise growth programmes
