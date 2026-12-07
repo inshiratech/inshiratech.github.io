@@ -33,8 +33,8 @@ const stations = [
 export default function FactoryScenario() {
   const [selected, setSelected] = useState(0);
   const scenario = scenarios[selected];
-  return <section className="factory-scene" aria-label="Illustrative factory decisions">
-    <p className="factory-scene-caption">Illustrative production line</p>
+  return <section className="factory-scene" aria-label="Factory decisions">
+    <p className="factory-scene-caption">Explore the production line</p>
     <svg viewBox="0 0 390 250" aria-hidden="true" focusable="false" className="factory-model">
       <path d="M12 112 114 66 378 178 276 230Z" fill="#123c39" stroke="#438478"/>
       <path d="m12 112 264 118 102-52v8l-102 53L12 120Z" fill="#071c1c"/>
