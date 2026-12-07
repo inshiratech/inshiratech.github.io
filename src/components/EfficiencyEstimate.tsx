@@ -45,6 +45,6 @@ export default function EfficiencyEstimate() {
     <div role="group" aria-label="Select a scenario" className="flex flex-wrap gap-3">
       {examples.map(({label}, index) => <button type="button" key={label} aria-pressed={index === selected} className="rounded-full border px-4 py-2 aria-pressed:bg-teal-200 aria-pressed:text-slate-950" onClick={() => setSelected(index)}>{label}</button>)}
     </div>
-    <Scenario key={selected} example={examples[selected]} />
+    <div key={selected}><Scenario example={examples[selected]} /></div>
   </section>;
 }
