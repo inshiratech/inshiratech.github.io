@@ -1,0 +1,285 @@
+import React, { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import CinematicJourney from '../components/CinematicJourney';
+import DimensionalFactorySequence from '../components/DimensionalFactorySequence';
+import LossTimelineChart from '../components/LossTimelineChart';
+import FactoryScenarioExplorer from '../components/FactoryScenarioExplorer';
+import CaseEvidence from '../components/CaseEvidence';
+import { BLOG_POSTS } from '../data/inshiraData';
+
+interface HomePageProps {
+  onNavigate: (path: string) => void;
+}
+
+const LOSS_AREAS = [
+  {
+    id: 'between-jobs',
+    title: 'Between jobs',
+    summary: 'The machine is ready but the next tool is still being set up.',
+    evidence: 'Compare job finish timestamps with first good part records and shift setup notes.',
+  },
+  {
+    id: 'at-startup',
+    title: 'At startup',
+    summary: 'Material goes through the line before the first saleable part comes out.',
+    evidence: 'Compare startup scrap per changeover across comparable grades and crews.',
+  },
+  {
+    id: 'before-dispatch',
+    title: 'Before dispatch',
+    summary: 'Finished orders wait for a test slot while the next shift works overtime.',
+    evidence: 'Separate time waiting in the inspection queue from actual time under test.',
+  },
+];
+
+export default function HomePage({ onNavigate }: HomePageProps) {
+  const [selectedLossArea, setSelectedLossArea] = useState(0);
+
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onNavigate(href);
+  };
+
+  return (
+    <article className="mx-auto max-w-7xl space-y-16 px-4 py-8 sm:space-y-24 sm:px-6 lg:px-8 lg:py-12">
+      {/* Preserved Homepage Opening */}
+      <header className="grid items-center gap-10 rounded-[2rem] border border-line bg-gradient-to-br from-paper to-mint-raised p-6 sm:p-12 lg:grid-cols-[1.15fr_1fr] lg:p-12">
+        <div className="space-y-6">
+          <p className="font-mono text-sm font-semibold text-forest">
+            Operational intelligence for SME manufacturers
+          </p>
+          <h1 className="font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.065em] text-ink sm:text-6xl xl:text-7xl">
+            Find where your factory loses time and money.
+          </h1>
+          <p className="max-w-xl text-lg leading-relaxed text-muted">
+            Start with records you already keep. Inshira shows your team what to fix first. Keep your current systems and start without new sensors.
+          </p>
+          <p className="text-base font-semibold text-ink">
+            Improve operational efficiency. Cut waste. Boost profits.
+          </p>
+          <div className="flex flex-wrap items-center gap-4 pt-1">
+            <a
+              href="/contact/"
+              onClick={(e) => go(e, '/contact/')}
+              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-[#22C55E] px-6 py-3 text-base font-bold text-[#041019] hover:bg-[#4ADE80] transition-colors whitespace-nowrap"
+            >
+              Book a diagnostic
+              <ArrowUpRight aria-hidden="true" size={18} />
+            </a>
+            <a
+              href="/platform/"
+              onClick={(e) => go(e, '/platform/')}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-line px-5 py-3 text-sm font-semibold text-muted hover:border-line hover:text-ink transition-colors whitespace-nowrap"
+            >
+              Explore the platform
+            </a>
+          </div>
+        </div>
+
+        <FactoryScenarioExplorer compact />
+      </header>
+
+      {/* Cinematic Interactive Journey: Diagnostic -> Paid pilot -> Annual subscription */}
+      <CinematicJourney onNavigate={onNavigate} />
+
+      {/* Follow One Late Job + Job review walkthrough */}
+      <section className="grid items-center gap-8 lg:grid-cols-12">
+        <div className="space-y-5 lg:col-span-6">
+          <p className="font-mono text-xs font-semibold text-forest">
+            How it works
+          </p>
+          <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            Follow one late job
+          </h2>
+          <ol className="space-y-3 text-base leading-relaxed text-muted">
+            <li className="flex gap-3">
+              <span className="font-mono text-sm font-bold text-forest tabular-nums">01.</span>
+              <span>Compare the planned start with the time the job actually began.</span>
+            </li>
+            <li className="flex gap-3">
+              <span className="font-mono text-sm font-bold text-forest tabular-nums">02.</span>
+              <span>Read the shift note. In this walkthrough, material was waiting for inspection.</span>
+            </li>
+            <li className="flex gap-3">
+              <span className="font-mono text-sm font-bold text-forest tabular-nums">03.</span>
+              <span>Try checking the material earlier. Compare the next similar job to see if it starts on time.</span>
+            </li>
+          </ol>
+          <a
+            href="/platform/"
+            onClick={(e) => go(e, '/platform/')}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:underline"
+          >
+            See full platform scenarios
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+
+        <figure className="rounded-3xl border border-line bg-mint p-6 sm:p-8 lg:col-span-6">
+          <figcaption className="mb-5 flex items-center justify-between border-b border-line pb-4 font-display text-base font-bold text-ink">
+            <span>Job review walkthrough</span>
+            <span className="font-mono text-xs font-medium text-forest">Single-line check</span>
+          </figcaption>
+          <dl className="divide-y divide-slate-800">
+            {[
+              ['Job record', 'Start delayed'],
+              ['Shift note', 'Material awaiting inspection'],
+              ['Trial to check', 'Inspect before setup'],
+            ].map(([label, value]) => (
+              <div key={label} className="flex flex-wrap items-baseline justify-between gap-2 py-4">
+                <dt className="text-sm font-semibold text-muted">{label}</dt>
+                <dd className="font-mono text-sm text-ink">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </figure>
+      </section>
+
+      {/* Dimensional Animated Factory Sequence */}
+      <DimensionalFactorySequence />
+
+      {/* Interactive Explorer: Where factories lose time and money */}
+      <section
+        aria-labelledby="loss-areas-heading"
+        className="rounded-3xl border border-line bg-mint p-6 sm:p-10"
+      >
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-3 lg:col-span-5">
+            <p className="font-mono text-xs font-semibold text-forest">
+              Common factory patterns
+            </p>
+            <h2
+              id="loss-areas-heading"
+              className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+            >
+              Where factories lose time and money
+            </h2>
+            <p className="text-sm leading-relaxed text-muted">
+              Inspect where delays quietly accumulate across existing job sheets, setup logs, and test records.
+            </p>
+          </div>
+
+          <div className="space-y-4 lg:col-span-7">
+            <div role="tablist" aria-label="Common factory loss areas" className="flex flex-wrap gap-2">
+              {LOSS_AREAS.map((area, idx) => (
+                <button
+                  key={area.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedLossArea === idx}
+                  onClick={() => setSelectedLossArea(idx)}
+                  className={`min-h-[42px] rounded-xl border px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap ${
+                    selectedLossArea === idx
+                      ? 'border-[#22C55E] bg-[#22C55E] text-[#041019]'
+                      : 'border-line bg-paper text-muted hover:border-line hover:text-ink'
+                  }`}
+                >
+                  {area.title}
+                </button>
+              ))}
+            </div>
+
+            <div aria-live="polite" className="rounded-2xl border border-line bg-paper p-6">
+              <p className="text-lg font-semibold text-ink">
+                {LOSS_AREAS[selectedLossArea].summary}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {LOSS_AREAS[selectedLossArea].evidence}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Who is it for / When is it a poor fit */}
+      <section className="grid gap-6 rounded-3xl border border-line bg-mint p-6 sm:grid-cols-2 sm:p-10">
+        <div className="space-y-3">
+          <p className="font-mono text-xs font-semibold text-forest">Good fit</p>
+          <h2 className="font-display text-2xl font-bold text-ink">Who is it for?</h2>
+          <p className="text-base leading-relaxed text-muted">
+            SME manufacturers who want to improve a working line using job logs, shift notes, or spreadsheets they already keep—alongside existing systems and without new sensors.
+          </p>
+        </div>
+        <div className="space-y-3 border-t border-line pt-6 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
+          <p className="font-mono text-xs font-semibold text-muted">Clear boundary</p>
+          <h2 className="font-display text-2xl font-bold text-ink">When is it a poor fit?</h2>
+          <p className="text-base leading-relaxed text-muted">
+            If you need software to schedule orders or control machines directly, your production planning or machine control system is the place to start.
+          </p>
+        </div>
+      </section>
+
+      {/* Interactive Day/Week/Year Loss Chart */}
+      <LossTimelineChart />
+
+      {/* Field Evidence */}
+      <div className="space-y-5">
+        <CaseEvidence />
+        <div className="flex flex-wrap items-center justify-between gap-4 px-1">
+          <a
+            href="/case-studies/"
+            onClick={(e) => go(e, '/case-studies/')}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:underline"
+          >
+            View case studies & diagnostic patterns
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+          <a
+            href="/industries/"
+            onClick={(e) => go(e, '/industries/')}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink hover:underline"
+          >
+            Explore by industry
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      {/* Knowledge Hub Contrast Band */}
+      <section className="rounded-3xl bg-[#E9F3EE] p-6 text-[#071A14] sm:p-10">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="space-y-2">
+            <p className="font-mono text-xs font-bold text-[#0F6E43]">Engineering Library</p>
+            <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              Knowledge Hub
+            </h2>
+            <p className="max-w-2xl text-base text-[#1B3A2F]">
+              Looking into downtime, changeovers, legacy PLC integration, or material waste? Read a guide written for your line.
+            </p>
+          </div>
+          <a
+            href="/resources/"
+            onClick={(e) => go(e, '/resources/')}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#071A14] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F3529] transition-colors whitespace-nowrap shrink-0"
+          >
+            Browse all guides
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+
+        <ul className="mt-8 divide-y divide-[#B8D4C7] border-y border-[#B8D4C7]">
+          {BLOG_POSTS.slice(0, 3).map((post) => (
+            <li key={post.slug}>
+              <a
+                href={`/resources/${post.slug}/`}
+                onClick={(e) => go(e, `/resources/${post.slug}/`)}
+                className="group flex items-center justify-between gap-5 py-5 transition-colors hover:text-[#0F6E43]"
+              >
+                <div className="space-y-1">
+                  <span className="block font-display text-lg font-bold leading-snug group-hover:underline">
+                    {post.title}
+                  </span>
+                  <span className="block text-xs text-[#2B5445]">
+                    {post.category} · {post.publishDate} · {post.readingTime}
+                  </span>
+                </div>
+                <ArrowUpRight aria-hidden="true" className="shrink-0" size={20} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </article>
+  );
+}

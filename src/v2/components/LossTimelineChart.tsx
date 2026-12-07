@@ -1,0 +1,161 @@
+import { useState } from 'react';
+
+const PRESETS = [15, 30, 45, 60];
+
+export default function LossTimelineChart() {
+  const [minutesPerDay, setMinutesPerDay] = useState(30);
+
+  const periods = [
+    { label: 'Day', days: 1, note: 'Single shift delay' },
+    { label: 'Five-day week', days: 5, note: 'Standard production week' },
+    { label: 'Year (250 working days)', days: 250, note: 'Full operating year' },
+  ];
+
+  const maxYearHours = (120 * 250) / 60; // 500 h max scale
+
+  const formatHours = (hours: number) =>
+    hours.toLocaleString('en-GB', {
+      minimumFractionDigits: hours % 1 === 0 ? 0 : 1,
+      maximumFractionDigits: 2,
+    });
+
+  return (
+    <section
+      aria-labelledby="loss-chart-heading"
+      className="rounded-3xl border border-line bg-mint p-6 sm:p-10"
+    >
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="space-y-5 lg:col-span-5">
+          <div className="space-y-2">
+            <p className="font-mono text-xs font-semibold tracking-wide text-forest">
+              Compounding delay calculator
+            </p>
+            <h2
+              id="loss-chart-heading"
+              className="font-display text-2xl font-bold tracking-tight text-ink sm:text-4xl"
+            >
+              Small losses add up fast
+            </h2>
+            <p className="text-sm leading-relaxed text-muted">
+              Adjust the daily delay below to see how an ordinary wait at changeover or inspection compounds across a week and a 250-day working year.
+            </p>
+          </div>
+
+          <div className="space-y-4 rounded-2xl border border-line bg-paper p-5">
+            <div className="flex items-baseline justify-between gap-4">
+              <label htmlFor="daily-minutes-slider" className="text-sm font-semibold text-ink">
+                Minutes lost per day
+              </label>
+              <span className="font-mono text-2xl font-bold text-forest tabular-nums">
+                {minutesPerDay} min
+              </span>
+            </div>
+
+            <input
+              id="daily-minutes-slider"
+              type="range"
+              min={0}
+              max={120}
+              step={5}
+              value={minutesPerDay}
+              onChange={(e) => setMinutesPerDay(Number(e.target.value))}
+              aria-valuemin={0}
+              aria-valuemax={120}
+              aria-valuenow={minutesPerDay}
+              className="h-2.5 w-full cursor-pointer appearance-none rounded-lg bg-mint-raised accent-[#22C55E]"
+            />
+
+            <div className="flex justify-between font-mono text-xs text-muted tabular-nums">
+              <span>0 min</span>
+              <span>30 min (default)</span>
+              <span>60 min</span>
+              <span>120 min</span>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-2" role="group" aria-label="Preset daily delay values">
+              {PRESETS.map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setMinutesPerDay(preset)}
+                  aria-pressed={minutesPerDay === preset}
+                  className={`min-h-[38px] rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold tabular-nums transition-colors ${
+                    minutesPerDay === preset
+                      ? 'border-[#22C55E] bg-[#22C55E] text-[#041019]'
+                      : 'border-line bg-mint text-muted hover:border-line hover:text-ink'
+                  }`}
+                >
+                  {preset} min/day
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive Chart Bars */}
+        <div
+          aria-live="polite"
+          className="space-y-5 rounded-2xl border border-line bg-paper p-6 lg:col-span-7"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line/80 pb-4">
+            <h3 className="font-display text-base font-bold text-ink">
+              Cumulative time lost across operating horizons
+            </h3>
+            <span className="font-mono text-xs text-muted tabular-nums">
+              Based on 250 working days / year
+            </span>
+          </div>
+
+          <div className="space-y-6">
+            {periods.map((period, idx) => {
+              const hours = (minutesPerDay * period.days) / 60;
+              // Scale bar cleanly against each period's sensible ceiling or relative annual scale
+              const barPct =
+                idx === 2
+                  ? Math.min(100, (hours / maxYearHours) * 100)
+                  : idx === 1
+                  ? Math.min(100, (hours / 10) * 100)
+                  : Math.min(100, (hours / 2) * 100);
+
+              return (
+                <div key={period.label} className="space-y-2">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <div>
+                      <span className="text-sm font-semibold text-ink">{period.label}</span>
+                      <span className="ml-2 text-xs text-muted">{period.note}</span>
+                    </div>
+                    <strong className="font-mono text-lg font-bold text-forest tabular-nums sm:text-xl">
+                      {formatHours(hours)} h
+                    </strong>
+                  </div>
+
+                  <div
+                    aria-hidden="true"
+                    className="h-4 w-full overflow-hidden rounded-lg bg-mint-raised"
+                  >
+                    <div
+                      className="h-full rounded-lg bg-[#22C55E] transition-[width] duration-200 ease-out"
+                      style={{ width: `${Math.max(hours > 0 ? 2 : 0, barPct)}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="rounded-xl border border-line bg-mint p-4 text-sm text-muted">
+            At <span className="font-mono font-semibold text-ink tabular-nums">{minutesPerDay} minutes</span> lost per day, that equals{' '}
+            <span className="font-mono font-semibold text-forest tabular-nums">
+              {formatHours((minutesPerDay * 250) / 60)} hours
+            </span>{' '}
+            over 250 working days—more than{' '}
+            <span className="font-mono font-semibold text-ink tabular-nums">
+              {formatHours(((minutesPerDay * 250) / 60) / 8)}
+            </span>{' '}
+            full 8-hour shifts on one line alone.
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
