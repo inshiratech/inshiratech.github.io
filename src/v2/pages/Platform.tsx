@@ -114,7 +114,7 @@ export default function PlatformPage({ onNavigate }: PlatformPageProps) {
 
       <EfficiencyEstimate />
 
-      {/* What data we need & What the diagnostic delivers */}
+      {/* Ways to get started & What the diagnostic delivers */}
       <section className="grid gap-8 lg:grid-cols-2">
         <div className="space-y-5 rounded-3xl border border-line bg-mint p-6 sm:p-8">
           <h2 className="font-display text-2xl font-bold text-ink">What data we need</h2>
@@ -122,7 +122,8 @@ export default function PlatformPage({ onNavigate }: PlatformPageProps) {
             {[
               ['Job records', 'Production records, job finish times, and first good part records.'],
               ['Shift records', 'Shift notes, setup sheets, and paper logs.'],
-              ['Files you already have', 'Spreadsheets and exports from existing systems. Start without new sensors or connecting live control logic.'],
+              ['System exports', 'Use ERP or MES exports and spreadsheets. Start without new sensors or a live connection to machine controls.'],
+              ['No usable records yet', 'Walk one line with your team and record start, finish and wait times for a few typical jobs. Use that as the baseline.'],
             ].map(([dt, dd]) => (
               <div key={dt} className="py-4">
                 <dt className="font-semibold text-forest">{dt}</dt>
