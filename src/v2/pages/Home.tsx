@@ -44,7 +44,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
   return (
     <article className="mx-auto max-w-7xl space-y-16 px-4 py-8 sm:space-y-24 sm:px-6 lg:px-8 lg:py-12">
       {/* Preserved Homepage Opening */}
-      <header className="v2-landing-hero grid items-center gap-8 rounded-[2rem] border border-line bg-gradient-to-br from-paper to-mint-raised p-6 sm:p-12 lg:grid-cols-[1.15fr_1fr] lg:p-12">
+      <header className="v2-landing-hero grid items-center gap-8 rounded-[2rem] border border-line bg-gradient-to-br from-paper to-mint-raised p-6 sm:p-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:p-12">
         <div className="space-y-6">
           <p className="font-mono text-sm font-semibold text-forest">
             Operational intelligence for SME manufacturers
