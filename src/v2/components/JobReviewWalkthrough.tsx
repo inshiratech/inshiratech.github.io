@@ -4,10 +4,10 @@ import { ArrowRight, ClipboardCheck, Timer } from 'lucide-react';
 
 const examples = [
   {
-    label: 'CNC changeover',
-    signal: 'The machine is ready. The next tool is still being prepared.',
-    records: 'Match the last good part and first good part times to the setter rota. Check whether two cells needed the setter at once.',
-    action: 'Stage the next tool during the previous run. Compare similar jobs and check whether paid overtime falls.',
+    label: 'Bespoke assembly',
+    signal: 'One custom order is ready to assemble. Another crew is still using the shared jig.',
+    records: 'Match job cards to jig handover times and actual assembly starts. Check where two orders overlapped.',
+    action: 'Reserve the jig by job and stage parts before handover. Compare similar orders and check whether paid overtime falls.',
     value: '£28,800', basis: '20 paid overtime hours avoided per week × £30 per hour × 48 weeks',
   },
   {
