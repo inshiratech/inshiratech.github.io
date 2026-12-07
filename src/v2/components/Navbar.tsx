@@ -41,8 +41,8 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-paper/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6 lg:px-8">
+    <header className="v2-navigation sticky top-0 z-50 border-b border-line/80 bg-paper/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Zone 1: Single-element brand wordmark */}
         <a
           href="/"
@@ -53,7 +53,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
         </a>
 
         {/* Zone 2: 5 clean single-line navigation links */}
-        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-7">
           {PRIMARY_LINKS.map((link) => {
             const active = isActive(link.href);
             return (
@@ -93,7 +93,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-mint text-muted hover:border-line hover:text-ink md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-mint text-muted hover:border-line hover:text-ink lg:hidden"
           >
             {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
@@ -105,7 +105,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="border-t border-line bg-paper px-4 py-4 md:hidden"
+          className="border-t border-line bg-paper px-4 py-4 lg:hidden"
         >
           <ul className="space-y-1">
             {[...PRIMARY_LINKS, ...MOBILE_EXTRAS].map((link) => {
