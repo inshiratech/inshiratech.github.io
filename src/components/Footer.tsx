@@ -12,14 +12,17 @@ export default function Footer({ setCurrentPage }: FooterProps) {
   };
 
   const sitemap = {
-    platform: [{ label: 'How it works', page: 'platform' as PageId }],
+    platform: [{ label: 'Platform', page: 'platform' as PageId }],
     solutions: [
-      { label: 'Factory problems', page: 'solutions' as PageId },
-      { label: 'Industry examples', page: 'industries' as PageId }
+      { label: 'Solutions', page: 'solutions' as PageId },
+      { label: 'Industries', page: 'industries' as PageId },
+      { label: 'Plant managers', page: 'solutions/plant-managers' as PageId },
+      { label: 'CI engineers', page: 'solutions/ci-engineers' as PageId },
+      { label: 'Operations directors', page: 'solutions/operations-directors' as PageId },
     ],
     resources: [
-      { label: 'Guides Library', page: 'resources' as PageId },
-      { label: 'FAQs Accordion', page: 'resources' as PageId },
+      { label: 'Knowledge Hub', page: 'resources' as PageId },
+      { label: 'About', page: 'about' as PageId },
       { label: 'Case Studies', page: 'case-studies' as PageId }
     ],
   };
@@ -71,6 +74,11 @@ export default function Footer({ setCurrentPage }: FooterProps) {
               Operational intelligence for SME manufacturers. Find lost time and money using the factory records you already keep.
             </p>
 
+            <address className="space-y-1 text-sm not-italic text-slate-200">
+              <a className="block underline" href="/contact/">Contact Inshira Technologies</a>
+              <a className="block underline" href="mailto:info@inshira.co.uk">info@inshira.co.uk</a>
+            </address>
+
             {/* Factual badges only. "ISO 27001 Aligned" and "GDPR Secure" were
                 removed, Inshira holds no ISO certification, and "GDPR Secure"
                 is not a recognised status. These describe what is actually
@@ -91,16 +99,16 @@ export default function Footer({ setCurrentPage }: FooterProps) {
 
           {/* Sitemap links */}
           <div>
-            <span className="font-mono text-[12px] text-slate-500 uppercase tracking-widest block mb-4 font-bold">Platform Suite</span>
+            <span className="font-mono text-[12px] text-slate-500 uppercase tracking-widest block mb-4 font-bold">Product</span>
             <ul className="space-y-2.5">
               {sitemap.platform.map((link, idx) => (
                 <li key={idx}>
-                  <button
-                    onClick={() => handleNav(link.page)}
+                  <a
+                    href={'/' + link.page + '/'}
                     className="font-sans text-[13px] text-slate-400 hover:text-white transition-colors block text-left"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -111,28 +119,28 @@ export default function Footer({ setCurrentPage }: FooterProps) {
             <ul className="space-y-2.5">
               {sitemap.solutions.map((link, idx) => (
                 <li key={idx}>
-                  <button
-                    onClick={() => handleNav(link.page)}
+                  <a
+                    href={'/' + link.page + '/'}
                     className="font-sans text-[13px] text-slate-400 hover:text-white transition-colors block text-left"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <span className="font-mono text-[12px] text-slate-500 uppercase tracking-widest block mb-4 font-bold">Authority Hub</span>
+            <span className="font-mono text-[12px] text-slate-500 uppercase tracking-widest block mb-4 font-bold">Resources</span>
             <ul className="space-y-2.5">
               {sitemap.resources.map((link, idx) => (
                 <li key={idx}>
-                  <button
-                    onClick={() => handleNav(link.page)}
+                  <a
+                    href={'/' + link.page + '/'}
                     className="font-sans text-[13px] text-slate-400 hover:text-white transition-colors block text-left"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             <li><a href="/news-media/" className="font-sans text-[13px] text-slate-400 hover:text-white transition-colors">News &amp; Media</a></li>

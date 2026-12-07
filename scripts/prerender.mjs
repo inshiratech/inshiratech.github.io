@@ -19,6 +19,9 @@ const DIST = 'dist';
 const ORIGIN = 'https://www.inshira.co.uk';
 
 const ROUTES = [
+  { path: 'solutions/plant-managers', title: 'Plant managers | Inshira Technologies', description: 'What can we change next shift?' },
+  { path: 'solutions/ci-engineers', title: 'CI engineers | Inshira Technologies', description: 'Did the change actually help?' },
+  { path: 'solutions/operations-directors', title: 'Operations directors | Inshira Technologies', description: 'Which improvement is worth funding?' },
   { path: 'platform',     title: 'How Inshira Works | Operational Intelligence',        description: 'See how job records and shift notes help your team choose and test a change.' },
   { path: 'solutions',    title: 'Factory Problems | Inshira',  description: 'Find a starting point for recurring delays, wasted material and late orders.' },
   { path: 'industries',   title: 'Manufacturing Industry Examples | Inshira',                 description: 'See where to look for lost time in machining, plastics and assembly.' },
@@ -151,6 +154,9 @@ for (const article of ARTICLES) {
    deploy is a false signal and crawlers learn to ignore it.
    -------------------------------------------------------------------------- */
 const SITEMAP_META = {
+  'solutions/plant-managers': { lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.7' },
+  'solutions/ci-engineers': { lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.7' },
+  'solutions/operations-directors': { lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.7' },
   '':             { lastmod: '2026-08-05', changefreq: 'weekly',  priority: '1.0' },
   'platform':     { lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.9' },
   'solutions':    { lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.9' },
