@@ -300,7 +300,7 @@ export default function KnowledgeHub({ onSelectArticle, openSlug }: KnowledgeHub
     <div id="knowledge-hub-wrapper" className="space-y-12">
       
       {/* Top Knowledge Hub Interface Header */}
-      <div id="knowledge-hub-header-section" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-slate-900/40 p-6 rounded-2xl border border-slate-800">
+      <div id="knowledge-hub-header-section" className="inshira-hero grid items-center gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7 space-y-3">
           <h1 className="font-display text-2xl font-bold text-white tracking-tight">Manufacturing Knowledge Hub</h1>
           <p className="font-sans text-xs text-slate-400 leading-relaxed">
@@ -329,7 +329,7 @@ export default function KnowledgeHub({ onSelectArticle, openSlug }: KnowledgeHub
       {/* Main Area: Guide View or Cards List */}
       {readingPost ? (
         /* Expanded Article View with elegant markdown styling */
-        <article id="expanded-article" className="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
+        <article id="expanded-article" className="inshira-reading bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={handleBackToGrid}

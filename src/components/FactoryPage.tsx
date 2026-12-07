@@ -4,9 +4,9 @@ export function Cards({ title, items }: { title: string; items: [string, string]
   return <section className="space-y-5">
     <h2 className="text-2xl font-semibold">{title}</h2>
     <ul className="grid gap-4 md:grid-cols-3">
-      {items.map(([label, detail]) => <li key={label} className="relative overflow-hidden rounded-2xl border border-teal-400/25 border-t-2 border-t-teal-400 bg-gradient-to-br from-slate-800 to-slate-950 p-6 text-slate-100 shadow-lg">
+      {items.map(([label, detail]) => <li key={label} className="inshira-panel">
         <h3 className="mb-3 text-xl font-semibold">{label}</h3>
-        <p className="text-lg leading-relaxed text-slate-300">{detail}</p>
+        <p className="text-lg leading-relaxed text-[#36564c]">{detail}</p>
       </li>)}
     </ul>
   </section>;
@@ -15,15 +15,15 @@ export function Cards({ title, items }: { title: string; items: [string, string]
 export default function FactoryPage({ title, intro, tagline, children, action = 'Book a diagnostic' }: {
   title: string; intro: string; tagline?: string; children: ReactNode; action?: string;
 }) {
-  return <article className="mx-auto max-w-6xl space-y-12 py-8 sm:py-14">
-    <header className="relative isolate overflow-hidden rounded-3xl border border-teal-300/20 bg-gradient-to-br from-slate-900 via-slate-900 to-teal-950 px-6 py-10 sm:px-12 sm:py-16 space-y-5">
+  return <article className="mx-auto max-w-7xl space-y-12 pb-12 sm:space-y-20">
+    <header className="inshira-hero inshira-hero-art space-y-5">
       <h1 className="font-display max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl">{title}</h1>
       {tagline && <p className="text-2xl font-semibold text-teal-300">{tagline}</p>}
       <p className="max-w-3xl text-xl leading-relaxed text-slate-200">{intro}</p>
-      {tagline && <a href="/contact/" className="inline-flex rounded-xl bg-teal-300 px-6 py-3 font-bold text-slate-950 hover:bg-teal-200">{action}</a>}
+      <a href="/contact/" className="inshira-action">{action}</a>
     </header>
     {children}
-    <a href="/contact/" className="inline-flex rounded-xl bg-teal-300 px-6 py-3 font-bold text-slate-950 hover:bg-teal-200">{action}</a>
+    <a href="/contact/" className="inshira-action">{action}</a>
   </article>;
 }
 
@@ -31,7 +31,7 @@ export function Explorer({ title, items }: { title: string; items: [string, stri
   const [selected, setSelected] = useState(0);
   return <section className="space-y-5">
     <h2 className="font-display text-3xl font-semibold">{title}</h2>
-    <div className="grid overflow-hidden rounded-2xl border border-teal-300/25 bg-slate-900 md:grid-cols-5">
+    <div className="grid overflow-hidden rounded-3xl border border-[#48736a] bg-[#103f35] md:grid-cols-5">
       <div role="group" aria-label={title} className="flex flex-col gap-2 bg-slate-950/60 p-4 md:col-span-2">
         {items.map(([label], index) => <button type="button" key={label}
           aria-pressed={selected === index} onClick={() => setSelected(index)}

@@ -251,3 +251,55 @@
   color: #020617;
   font-weight: 700;
 }
+
+/* Shared product-page mastheads and editorial surfaces */
+.inshira-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.65rem, 5vw, 4.5rem);
+  border-radius: 1.5rem;
+  background: #e9f3ee;
+  color: #102c28;
+}
+.inshira-hero h1 {
+  max-width: 18ch;
+  color: #102c28;
+  font-size: clamp(2.5rem, 5.7vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: 1.03;
+}
+.inshira-hero p { color: #284a40; font-size: clamp(1rem, 1.6vw, 1.22rem); }
+.inshira-hero a:not(.inshira-action) { color: #145a47; }
+.inshira-hero-art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 0 0 72%;
+  background: repeating-radial-gradient(ellipse at 120% 130%, transparent 0 22px, #9ac4b5 23px 25px, transparent 26px 43px);
+  mask-image: linear-gradient(to right, transparent, black 36%);
+}
+.inshira-panel {
+  border-radius: 1.25rem;
+  border-top: 3px solid #63af98;
+  background: #e9f3ee;
+  color: #102c28;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+}
+.inshira-action {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: #103f35;
+  padding: .85rem 1.5rem;
+  color: white;
+  font-weight: 700;
+}
+.inshira-action:hover { background: #175949; }
+.inshira-reading { max-width: 58rem; margin-inline: auto; }
+.inshira-reading p { line-height: 1.75; }
+@media (max-width: 720px) {
+  .inshira-hero-art::after { opacity: .32; inset-inline-start: 85%; }
+}
