@@ -53,7 +53,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             Find where your factory loses time and money.
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-muted">
-            Paying overtime to catch up? Scrapping material every time you change jobs? Use the records you already keep to find what’s costing you money and what to fix first. Start without new sensors.
+            Paying overtime to catch up? Scrapping material every time you change jobs? Use the records you already keep to find what’s costing you money and what to fix first. Start with the data you have, or build a baseline with your team.
           </p>
           <p className="text-base font-semibold text-ink">
             Improve operational efficiency. Cut waste. Boost profits.
@@ -195,17 +195,17 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       {/* Who is it for / When is it a poor fit */}
       <section className="grid gap-6 rounded-3xl border border-line bg-mint p-6 sm:grid-cols-2 sm:p-10">
         <div className="space-y-3">
-          <p className="font-mono text-xs font-semibold text-forest">Good fit</p>
-          <h2 className="font-display text-2xl font-bold text-ink">Who is it for?</h2>
+          <p className="font-mono text-xs font-semibold text-forest">Your starting point</p>
+          <h2 className="font-display text-2xl font-bold text-ink">Start with what you have</h2>
           <p className="text-base leading-relaxed text-muted">
-            SME manufacturers who want to improve a working line using job logs, shift notes, or spreadsheets they already keep—alongside existing systems and without new sensors.
+            Use exports from your ERP or MES, spreadsheets or paper shift notes. If you have no usable records, start by walking one line with your team and recording a few typical jobs. You can begin without new sensors.
           </p>
         </div>
         <div className="space-y-3 border-t border-line pt-6 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
-          <p className="font-mono text-xs font-semibold text-muted">Clear boundary</p>
-          <h2 className="font-display text-2xl font-bold text-ink">When is it a poor fit?</h2>
+          <p className="font-mono text-xs font-semibold text-muted">On the shop floor</p>
+          <h2 className="font-display text-2xl font-bold text-ink">Give your team a clearer view of the shift</h2>
           <p className="text-base leading-relaxed text-muted">
-            If you need software to schedule orders or control machines directly, your production planning or machine control system is the place to start.
+            Use AI to connect what operators see with what the records show. Spot where extra labour hours go, which machines or workstations sit idle, and where work piles up between teams. Staff check the findings and choose what to change.
           </p>
         </div>
       </section>
