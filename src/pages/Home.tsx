@@ -39,23 +39,6 @@ export default function HomePage() {
     </section>
     <CaseEvidence />
     <a className="block text-teal-300 underline" href="/case-studies/">View case studies</a>
-    <section className="grid items-center gap-8 rounded-3xl border border-slate-700 bg-slate-900 p-6 sm:p-8 md:grid-cols-2">
-      <div className="space-y-4">
-        <h2 className="font-display text-3xl font-bold">Meet the people behind Inshira</h2>
-        <p className="text-lg text-slate-300">Inshira is a software product built around existing factory data. Our team brings experience in manufacturing, energy research and product engineering. The idea began with a familiar sight: a shift supervisor piecing together a report after the chance to act had passed.</p>
-        <a href="/about/" className="inline-block font-semibold text-teal-300 underline">Meet the team and read our story</a>
-      </div>
-      <div className="grid grid-cols-3 gap-3">
-        {[
-          ['Dr Mohammad Harris', '/assets/FLARE 2026 051.JPG'],
-          ['Puja Hazlehurst', '/assets/Puja.jpg'],
-          ['Dr Saed Hussain', '/assets/saed.jpeg'],
-        ].map(([name, photo]) => <figure key={name}>
-          <img src={photo} alt="" loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover object-top" />
-          <figcaption className="mt-2 text-sm text-slate-200">{name}</figcaption>
-        </figure>)}
-      </div>
-    </section>
     <section className="space-y-3">
       <h2 className="font-display text-3xl font-bold">Knowledge Hub</h2>
       <p className="text-lg">Looking into downtime, changeovers or material waste? Find a guide for the problem on your line.</p>
