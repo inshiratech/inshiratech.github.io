@@ -112,7 +112,7 @@ export default function DimensionalFactorySequence() {
       <div
         role="tablist"
         aria-label="Factory sequence stations"
-        className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-5"
+        className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"
       >
         {STATIONS.map((station, idx) => {
           const isActive = idx === activeIndex;
@@ -126,7 +126,7 @@ export default function DimensionalFactorySequence() {
               aria-controls={`station-panel-${station.id}`}
               onClick={() => setActiveIndex(idx)}
               onKeyDown={(e) => handleKeyDown(e, idx)}
-              className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-sm font-semibold transition-colors whitespace-nowrap ${
+              className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-sm font-semibold transition-colors ${
                 isActive
                   ? 'border-[#22C55E] bg-[#22C55E] text-[#041019]'
                   : 'border-slate-800 bg-[#060E1A] text-slate-200 hover:border-slate-700 hover:text-white'

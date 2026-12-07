@@ -36,7 +36,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
+          <div className="grid grid-cols-1 gap-6 min-[420px]:grid-cols-2 sm:grid-cols-3 md:col-span-8">
             <div className="space-y-3">
               <h2 className="font-display text-xs font-semibold tracking-wide text-white">Product & Proof</h2>
               <ul className="space-y-2 text-sm">
