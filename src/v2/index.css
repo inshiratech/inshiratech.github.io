@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #faf9f4;
-  --color-mint: #edf5ef;
+  --color-paper: #f5f3eb;
+  --color-mint: #e5efe8;
   --color-mint-raised: #dcebe1;
-  --color-ink: #152d25;
-  --color-muted: #3d5a4e;
-  --color-forest: #176142;
+  --color-ink: #102720;
+  --color-muted: #29483c;
+  --color-forest: #12553a;
   --color-line: #b7cdc0;
 
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -72,4 +72,25 @@
   .animate-flow-dash {
     animation: none;
   }
+}
+
+/* Keep the copy flat and readable while the product panel sits above the surface. */
+.v2-landing-hero {
+  background: radial-gradient(ellipse at 93% 23%, #badbcc, transparent 56%), linear-gradient(125deg, #f8f5e9, #e0ece2);
+  box-shadow: 0 24px 64px -48px #173c2c;
+}
+.v2-hero-visual {
+  min-width: 0;
+  perspective: 1100px;
+}
+.v2-hero-visual > section {
+  box-shadow: 0 22px 36px -22px #103d32, 0 6px 0 #9dbbad;
+}
+.v2-factory-deck {
+  background: radial-gradient(ellipse at 50% 65%, #184539 0%, #102d26 51%, #0b211c 100%);
+  box-shadow: inset 0 1px 0 #54796a, inset 0 -16px 48px #081b16;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .v2-hero-visual > section { transform: rotateY(-5deg) rotateX(2deg); transition: transform .3s ease; }
+  .v2-hero-visual:hover > section, .v2-hero-visual:focus-within > section { transform: none; }
 }
