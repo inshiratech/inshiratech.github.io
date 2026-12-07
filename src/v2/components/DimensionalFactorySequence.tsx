@@ -69,21 +69,24 @@ export default function DimensionalFactorySequence() {
   const [activeIndex, setActiveIndex] = useState(0);
   const prefersReduced = useReducedMotion();
   const activeStation = STATIONS[activeIndex];
+  const cameraOffset = Math.max(0, Math.min(160, activeStation.x - 300));
+  const focusedView = `${cameraOffset} 0 600 285`;
 
-  const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-      e.preventDefault();
-      setActiveIndex((index + 1) % STATIONS.length);
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      setActiveIndex((index - 1 + STATIONS.length) % STATIONS.length);
-    } else if (e.key === 'Home') {
-      e.preventDefault();
-      setActiveIndex(0);
-    } else if (e.key === 'End') {
-      e.preventDefault();
-      setActiveIndex(STATIONS.length - 1);
-    }
+  const handleKeyDown = (event: React.KeyboardEvent, index: number) => {
+    const last = STATIONS.length - 1;
+    const targets: Record<string, number> = {
+      ArrowRight: (index + 1) % STATIONS.length,
+      ArrowDown: (index + 1) % STATIONS.length,
+      ArrowLeft: (index + last) % STATIONS.length,
+      ArrowUp: (index + last) % STATIONS.length,
+      Home: 0,
+      End: last,
+    };
+    const next = targets[event.key];
+    if (typeof next !== 'number') return;
+    event.preventDefault();
+    setActiveIndex(next);
+    document.getElementById(`station-tab-${STATIONS[next].id}`)?.focus();
   };
 
   return (
@@ -104,7 +107,7 @@ export default function DimensionalFactorySequence() {
           </h2>
         </div>
         <p className="max-w-md text-sm text-slate-300">
-          Select any station in the line—or use left and right arrow keys—to see how existing job sheets and shift notes turn into one practical fix.
+          Select any station in the line, or use the arrow keys, to see how existing job sheets and shift notes turn into one practical fix.
         </p>
       </div>
 
@@ -123,6 +126,7 @@ export default function DimensionalFactorySequence() {
               role="tab"
               id={`station-tab-${station.id}`}
               aria-selected={isActive}
+              tabIndex={isActive ? 0 : -1}
               aria-controls={`station-panel-${station.id}`}
               onClick={() => setActiveIndex(idx)}
               onKeyDown={(e) => handleKeyDown(e, idx)}
@@ -147,9 +151,12 @@ export default function DimensionalFactorySequence() {
 
       {/* Dimensional isometric SVG stage */}
       <div className="v2-factory-deck mt-6 overflow-hidden rounded-2xl border border-slate-800/90 bg-[#060E1A] p-4 sm:p-6">
-        <svg
+        <motion.svg
           viewBox="0 0 760 285"
-          className="h-auto w-full select-none"
+          initial={false}
+          animate={{ viewBox: prefersReduced ? "0 0 760 285" : focusedView }}
+          transition={{ duration: prefersReduced ? 0 : 0.42, ease: "easeInOut" }}
+          className="aspect-[600/285] w-full select-none"
           role="img"
           aria-label={`Dimensional factory diagram highlighting ${activeStation.label}`}
         >
@@ -227,6 +234,8 @@ export default function DimensionalFactorySequence() {
                   opacity="0.7"
                 />
 
+                <motion.g initial={false} animate={{ y: isSelected && !prefersReduced ? -9 : 0 }}
+                  transition={{ duration: prefersReduced ? 0 : 0.25 }}>
                 {/* Left extruded face */}
                 <polygon
                   points={`-${w},0 0,${d} 0,${d - h} -${w},-${h}`}
@@ -260,6 +269,7 @@ export default function DimensionalFactorySequence() {
                   0{idx + 1}
                 </text>
 
+                </motion.g>
                 {/* Base label */}
                 <text
                   x="0"
@@ -273,7 +283,7 @@ export default function DimensionalFactorySequence() {
               </g>
             );
           })}
-        </svg>
+        </motion.svg>
       </div>
 
       {/* Single practical insight panel */}
