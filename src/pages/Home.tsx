@@ -1,8 +1,34 @@
 import CaseEvidence from '../components/CaseEvidence';
-import FactoryPage, { Cards } from '../components/FactoryPage';
+import { BLOG_POSTS } from '../data';
+import { ArrowUpRight, ClipboardList, Timer, Wrench } from 'lucide-react';
+import { Cards, Explorer } from '../components/FactoryPage';
 
 export default function HomePage() {
-  return <FactoryPage title="Operational intelligence for SME manufacturers" intro="Inshira shows you where your factory loses time and money using records you already keep. See what to fix first. Keep your current systems and start without new sensors." tagline="Improve operational efficiency. Cut waste. Boost profits.">
+  return <article className="mx-auto max-w-7xl space-y-12 pb-12 sm:space-y-20">
+    <header className="grid items-center gap-8 overflow-hidden rounded-3xl bg-[#e9f3ee] p-6 text-[#102c28] sm:p-12 lg:grid-cols-[1.2fr_1fr]">
+      <div className="space-y-6">
+        <p className="font-semibold text-[#226353]">Operational intelligence for SME manufacturers</p>
+        <h1 className="font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl">Find where your factory loses time and money.</h1>
+        <p className="max-w-xl text-lg leading-relaxed">Start with records you already keep. Inshira shows your team what to fix first. Keep your current systems and start without new sensors.</p>
+        <p className="font-semibold">Improve operational efficiency. Cut waste. Boost profits.</p>
+        <a href="/contact/" className="inline-flex items-center gap-3 rounded-full bg-[#103f35] px-6 py-3 font-bold text-white hover:bg-[#175949]">Book a diagnostic <ArrowUpRight aria-hidden="true" size={18}/></a>
+      </div>
+      <figure className="relative isolate overflow-hidden rounded-3xl bg-[#082b28] p-6 text-white sm:p-9">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 -z-10 size-80 rounded-full border-[42px] border-teal-400/15" />
+        <figcaption className="mb-7 text-xl font-semibold">Inside a changeover</figcaption>
+        <ol className="relative space-y-5 before:absolute before:inset-y-5 before:left-5 before:w-px before:bg-teal-400/60">
+          {[
+            { icon: ClipboardList, stage: 'Job finishes', record: 'Last good part logged' },
+            { icon: Timer, stage: 'Line waits', record: 'Shift note: tools still being prepared' },
+            { icon: Wrench, stage: 'Next job starts', record: 'First good part logged' },
+          ].map(({ icon: Icon, stage, record }) => <li key={stage} className="relative flex items-center gap-4">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full border border-teal-300/50 bg-[#123d36]"><Icon aria-hidden="true" size={18}/></span>
+            <div><p className="font-semibold text-teal-100">{stage}</p><p className="text-sm text-slate-200">{record}</p></div>
+          </li>)}
+        </ol>
+        <p className="mt-7 border-t border-white/20 pt-4 text-sm text-teal-100">Illustrative production sequence</p>
+      </figure>
+    </header>
     <Cards title="How to get started" items={[
       ["Diagnostic","Bring one problem and a sample of your records. See where a change could pay off."],
       ["Paid pilot","Test a change on your line. Compare similar jobs to see what improved."],
@@ -26,7 +52,7 @@ export default function HomePage() {
         </dl>
       </figure>
     </section>
-    <Cards title="Where factories lose time and money" items={[
+    <Explorer title="Where factories lose time and money" items={[
       ['Between jobs', 'The machine is ready but the next tool is still being set up.'],
       ['At startup', 'Material goes through the line before the first saleable part comes out.'],
       ['Before dispatch', 'Finished orders wait for a test slot while the next shift works overtime.'],
@@ -39,10 +65,15 @@ export default function HomePage() {
     </section>
     <CaseEvidence />
     <a className="block text-teal-300 underline" href="/case-studies/">View case studies</a>
-    <section className="space-y-3">
-      <h2 className="font-display text-3xl font-bold">Knowledge Hub</h2>
+    <section className="space-y-5 rounded-3xl bg-[#e9f3ee] p-6 text-[#102c28] sm:p-10">
+      <h2 className="font-display text-4xl font-bold">Knowledge Hub</h2>
       <p className="text-lg">Looking into downtime, changeovers or material waste? Find a guide for the problem on your line.</p>
-      <a href="/resources/" className="inline-block text-teal-300 underline">Browse the manufacturing guides</a>
+      <ul className="divide-y divide-[#afc9bd] border-y border-[#afc9bd]">
+        {BLOG_POSTS.slice(0, 3).map(post => <li key={post.slug}><a className="group flex items-center justify-between gap-5 py-5 text-lg font-semibold hover:underline" href={'/resources/' + post.slug + '/'}>
+          {post.title}<ArrowUpRight aria-hidden="true" className="shrink-0" size={20}/>
+        </a></li>)}
+      </ul>
+      <a href="/resources/" className="inline-block font-semibold underline">Browse the manufacturing guides</a>
     </section>
-  </FactoryPage>;
+  </article>;
 }
