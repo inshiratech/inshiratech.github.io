@@ -1,3 +1,4 @@
+import JobReviewWalkthrough from '../components/JobReviewWalkthrough';
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import DimensionalFactorySequence from '../components/DimensionalFactorySequence';
@@ -75,45 +76,7 @@ export default function PlatformPage({ onNavigate }: PlatformPageProps) {
         </div>
       </section>
 
-      {/* Job review walkthrough (concise label, no repeated disclaimer) */}
-      <section className="space-y-5">
-        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
-          What you see
-        </h2>
-        <figure className="overflow-hidden rounded-3xl border border-line bg-mint">
-          <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-mint-raised px-6 py-4">
-            <span className="font-display text-base font-bold text-ink">
-              Job review walkthrough
-            </span>
-            <span className="font-mono text-xs text-forest">
-              Stage-level diagnostic view
-            </span>
-          </figcaption>
-          <dl className="grid gap-6 p-6 sm:grid-cols-3 sm:p-8">
-            <div className="space-y-2">
-              <dt className="font-mono text-xs font-semibold text-forest">Where work waits</dt>
-              <dd className="text-lg font-bold text-ink">Between jobs</dd>
-              <dd className="text-sm leading-relaxed text-muted">
-                Setup is still underway after the last good part leaves the line.
-              </dd>
-            </div>
-            <div className="space-y-2">
-              <dt className="font-mono text-xs font-semibold text-forest">Likely reason</dt>
-              <dd className="text-lg font-bold text-ink">Next tool still being prepared</dd>
-              <dd className="text-sm leading-relaxed text-muted">
-                The shift note points to a tooling wait. Check it with the operator.
-              </dd>
-            </div>
-            <div className="space-y-2">
-              <dt className="font-mono text-xs font-semibold text-forest">What it could cost</dt>
-              <dd className="text-lg font-bold text-ink">Line time and possible overtime</dd>
-              <dd className="text-sm leading-relaxed text-muted">
-                Check which repeat setups push work into paid overtime. Use the payroll rate and the hours you could actually avoid to estimate the annual cost.
-              </dd>
-            </div>
-          </dl>
-        </figure>
-      </section>
+      <JobReviewWalkthrough />
 
       {/* Dimensional Animated Factory Sequence */}
       <DimensionalFactorySequence />
