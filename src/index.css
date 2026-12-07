@@ -303,3 +303,29 @@
 @media (max-width: 720px) {
   .inshira-hero-art::after { opacity: .32; inset-inline-start: 85%; }
 }
+
+.factory-scene {
+  color: #eff9f5;
+  background: radial-gradient(ellipse at 75% 18%, #205c51, transparent 52%), #092b29;
+  border: 1px solid #42786d;
+  border-radius: 1.5rem;
+  padding: clamp(1.15rem, 3vw, 2.5rem);
+  box-shadow: 0 20px 50px -30px #001d19;
+  display: grid;
+  gap: 1rem;
+}
+.factory-scene-caption { color: #b1dbcf; font-size: .875rem; font-weight: 600; }
+.factory-model { width: 100%; height: clamp(9.5rem, 19vw, 16rem); }
+.factory-unit { --machine-front: #32665e; --machine-side: #20463f; --machine-top: #82afa1; transition: transform .3s ease-out; }
+.factory-unit-active { --machine-front: #42ac98; --machine-side: #277b6a; --machine-top: #b3f6d9; transform: translateY(-5px); }
+.factory-switch { display: flex; flex-wrap: wrap; gap: .4rem; }
+.factory-switch button { padding: .6rem .9rem; min-height: 44px; border: 1px solid #70a096; border-radius: 2rem; color: #eff9f5; }
+.factory-switch button[aria-pressed="true"] { color: #082f29; background: #aff1d5; }
+.factory-scene :is(button, summary):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.factory-decision h2 { font-size: clamp(1.35rem,2.4vw,2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.035em; }
+.factory-decision p, .factory-scene dd { color: #d0e3dc; line-height: 1.55; margin-top: .55rem; }
+.factory-scene details { border-top: 1px solid #50796e; padding-top: .85rem; }
+.factory-scene summary { cursor: pointer; color: #c2f4de; }
+.factory-scene dl { display: grid; gap: .75rem; padding-top: 1rem; }
+.factory-scene dt { font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .factory-unit { transition: none; } }

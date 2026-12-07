@@ -1,6 +1,7 @@
+import FactoryScenario from '../components/FactoryScenario';
 import CaseEvidence from '../components/CaseEvidence';
 import { BLOG_POSTS } from '../data';
-import { ArrowUpRight, ClipboardList, Timer, Wrench } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Cards, Explorer } from '../components/FactoryPage';
 
 export default function HomePage() {
@@ -13,21 +14,7 @@ export default function HomePage() {
         <p className="font-semibold">Improve operational efficiency. Cut waste. Boost profits.</p>
         <a href="/contact/" className="inline-flex items-center gap-3 rounded-full bg-[#103f35] px-6 py-3 font-bold text-white hover:bg-[#175949]">Book a diagnostic <ArrowUpRight aria-hidden="true" size={18}/></a>
       </div>
-      <figure className="relative isolate overflow-hidden rounded-3xl bg-[#082b28] p-6 text-white sm:p-9">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 -z-10 size-80 rounded-full border-[42px] border-teal-400/15" />
-        <figcaption className="mb-7 text-xl font-semibold">Inside a changeover</figcaption>
-        <ol className="relative space-y-5 before:absolute before:inset-y-5 before:left-5 before:w-px before:bg-teal-400/60">
-          {[
-            { icon: ClipboardList, stage: 'Job finishes', record: 'Last good part logged' },
-            { icon: Timer, stage: 'Line waits', record: 'Shift note: tools still being prepared' },
-            { icon: Wrench, stage: 'Next job starts', record: 'First good part logged' },
-          ].map(({ icon: Icon, stage, record }) => <li key={stage} className="relative flex items-center gap-4">
-            <span className="grid size-10 shrink-0 place-items-center rounded-full border border-teal-300/50 bg-[#123d36]"><Icon aria-hidden="true" size={18}/></span>
-            <div><p className="font-semibold text-teal-100">{stage}</p><p className="text-sm text-slate-200">{record}</p></div>
-          </li>)}
-        </ol>
-        <p className="mt-7 border-t border-white/20 pt-4 text-sm text-teal-100">Illustrative production sequence</p>
-      </figure>
+      <FactoryScenario />
     </header>
     <Cards title="How to get started" items={[
       ["Diagnostic","Bring one problem and a sample of your records. See where a change could pay off."],

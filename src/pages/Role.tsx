@@ -1,3 +1,4 @@
+import FactoryScenario from '../components/FactoryScenario';
 import FactoryPage, { Cards } from '../components/FactoryPage';
 
 const roles = {
@@ -27,6 +28,7 @@ export default function RolePage({ role }: { role: keyof typeof roles }) {
     <Cards title="A practical starting point" items={[
       ['Start here', start], ['Review the records', review], ['Check the change', trial],
     ]} />
+    {role === 'solutions/operations-directors' && <FactoryScenario />}
     <a href="/solutions/" className="block text-teal-300 underline">Explore all solutions</a>
   </FactoryPage>;
 }
