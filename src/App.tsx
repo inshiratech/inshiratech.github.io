@@ -126,22 +126,19 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleCtaClick = () => {
-    navigateToPage('contact');
-  };
 
   const renderPage = () => {
     switch (currentPage) {
       case 'home':
-        return <HomePage setCurrentPage={navigateToPage} />;
+        return <HomePage />;
       case 'platform':
-        return <PlatformPage onCtaClick={handleCtaClick} />;
+        return <PlatformPage />;
       case 'solutions':
-        return <SolutionsPage onCtaClick={handleCtaClick} />;
+        return <SolutionsPage />;
       case 'industries':
-        return <IndustriesPage onCtaClick={handleCtaClick} />;
+        return <IndustriesPage />;
       case 'case-studies':
-        return <CaseStudiesPage onCtaClick={handleCtaClick} />;
+        return <CaseStudiesPage />;
       case 'resources':
         return (
           <KnowledgeHub
@@ -158,7 +155,7 @@ export default function App() {
       case 'terms':
         return <LegalPage type="terms" />;
       default:
-        return <HomePage setCurrentPage={navigateToPage} />;
+        return <HomePage />;
     }
   };
 
@@ -265,7 +262,7 @@ export default function App() {
                       className="p-2.5 rounded-lg bg-slate-950 border border-slate-850 text-left font-sans text-xs text-slate-300 hover:text-white hover:border-slate-800 transition-all flex items-center gap-2"
                     >
                       <HelpCircle className="w-4 h-4 text-teal-400" />
-                      Role Solutions
+                      Factory problems
                     </button>
                     <button
                       onClick={() => {

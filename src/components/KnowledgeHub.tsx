@@ -221,6 +221,12 @@ function renderInline(text: string, keyPrefix: string) {
   return nodes;
 }
 
+const guideSummaries: Record<string, string> = {
+  'what-is-operational-intelligence': 'Learn how job records and shift notes can help you decide what to check when work runs late.',
+  'plc-erp-integration-architecture': 'Match records from older machines with the orders, batches and shifts in your planning system.',
+  'waste-to-energy-circular-manufacturing': 'Find where materials and energy go during production before investing in waste recovery.',
+};
+
 export default function KnowledgeHub({ onSelectArticle, openSlug }: KnowledgeHubProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -296,16 +302,11 @@ export default function KnowledgeHub({ onSelectArticle, openSlug }: KnowledgeHub
       {/* Top Knowledge Hub Interface Header */}
       <div id="knowledge-hub-header-section" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-slate-900/40 p-6 rounded-2xl border border-slate-800">
         <div className="lg:col-span-7 space-y-3">
-          <div className="flex items-center gap-1.5">
-            <BookOpen className="w-4 h-4 text-teal-400" />
-            <span className="font-mono text-[12px] text-teal-400 font-bold uppercase tracking-wider">Operational Academy</span>
-          </div>
-          <h3 className="font-display text-2xl font-bold text-white tracking-tight">
-            Industrial Decoupling & Decision Library
-          </h3>
+          <h1 className="font-display text-2xl font-bold text-white tracking-tight">Manufacturing Knowledge Hub</h1>
           <p className="font-sans text-xs text-slate-400 leading-relaxed">
-            We reject marketing hype. Access rigorous, engineering-led guides mapping data logistics, PLC interfaces, causal analytics, and OEE math for mid-market manufacturing lines.
+            Practical guides for people who run factories. Explore how to find delays, understand material waste and make better use of existing records.
           </p>
+          <a href="/contact/" className="inline-block text-teal-300 underline">Share data for a joint review</a>
         </div>
 
         {/* Real-time search */}
@@ -548,7 +549,7 @@ export default function KnowledgeHub({ onSelectArticle, openSlug }: KnowledgeHub
                     </h4>
 
                     <p className="font-sans text-[13px] text-slate-400 leading-relaxed line-clamp-3">
-                      {post.excerpt}
+                      {guideSummaries[post.slug] ?? post.excerpt}
                     </p>
                   </div>
 

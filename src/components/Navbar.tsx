@@ -39,8 +39,7 @@ export default function Navbar({ currentPage, setCurrentPage, onSearchOpen }: Na
 
   const navItems: { id: PageId; label: string }[] = [
     { id: 'platform', label: 'Platform' },
-    { id: 'solutions', label: 'Solutions' },
-    { id: 'industries', label: 'Industries' },
+    { id: 'solutions', label: 'Factory problems' },
     { id: 'case-studies', label: 'Case Studies' },
     { id: 'resources', label: 'Knowledge Hub' },
     { id: 'about', label: 'About' },
@@ -164,7 +163,7 @@ export default function Navbar({ currentPage, setCurrentPage, onSearchOpen }: Na
               onClick={() => handleNavClick('contact')}
               className="flex items-center gap-1.5 bg-gradient-to-r from-white via-slate-100 to-slate-200 hover:from-teal-300 hover:to-white text-black px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 hover:scale-[1.02] active:scale-95 shadow-md shadow-white/10 cursor-pointer"
             >
-              <span>Book Audit</span>
+              <span>Book a diagnostic</span>
               <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
             </button>
           </div>
@@ -227,7 +226,7 @@ export default function Navbar({ currentPage, setCurrentPage, onSearchOpen }: Na
                 onClick={() => handleNavClick('contact')}
                 className="w-full text-center py-2.5 rounded-full bg-white text-black font-sans text-xs font-bold tracking-wide transition-all hover:bg-slate-200 active:scale-95"
               >
-                Book Plant Audit
+                Book a diagnostic
               </button>
             </div>
           </div>
