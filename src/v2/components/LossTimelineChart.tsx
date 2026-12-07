@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 const PRESETS = [15, 30, 45, 60];
+const OVERTIME_EXAMPLE = { minutesPerDay: 90, avoidableShare: "80", overtimeRate: "80" };
 
 export default function LossTimelineChart() {
   const [minutesPerDay, setMinutesPerDay] = useState(30);
@@ -97,6 +98,24 @@ export default function LossTimelineChart() {
               ))}
             </div>
           </div>
+
+          <div className="space-y-3 rounded-2xl bg-[#102e27] p-5 text-[#f3fff9]">
+            <h3 className="font-display text-lg font-bold">What a late start can cost</h3>
+            <p className="text-sm leading-relaxed">A bespoke assembly crew waits for a shared jig. When the work runs late, two people stay behind to finish the order.</p>
+            <p className="font-display text-3xl font-bold text-[#a3f3ca]">£24,000 a year</p>
+            <p className="text-sm leading-relaxed">Worked example: 90 minutes lost per day × 250 days × 80% recoverable as paid overtime × £80 per crew-hour (two people at £40 each). Before the cost of making the change.</p>
+            <button
+              type="button"
+              className="min-h-[44px] rounded-xl bg-[#a3f3ca] px-4 py-2 text-sm font-bold text-[#102e27] hover:bg-white focus-visible:outline-white"
+              onClick={() => {
+                setMinutesPerDay(OVERTIME_EXAMPLE.minutesPerDay);
+                setAvoidableShare(OVERTIME_EXAMPLE.avoidableShare);
+                setOvertimeRate(OVERTIME_EXAMPLE.overtimeRate);
+              }}
+            >
+              Use these figures
+            </button>
+          </div>
         </div>
 
         {/* Interactive Chart Bars */}
@@ -167,7 +186,7 @@ export default function LossTimelineChart() {
               <label className="grid gap-1 text-sm font-semibold">Share that could avoid paid overtime (%)
                 <input type="number" min="0" max="100" value={avoidableShare} onChange={event => setAvoidableShare(event.target.value)} className="w-full rounded-lg border border-line bg-paper px-3 py-2" />
               </label>
-              <label className="grid gap-1 text-sm font-semibold">Overtime cost (£ per hour)
+              <label className="grid gap-1 text-sm font-semibold">Overtime cost (£ per hour for the team affected)
                 <input type="number" min="0" step="0.01" value={overtimeRate} onChange={event => setOvertimeRate(event.target.value)} className="w-full rounded-lg border border-line bg-paper px-3 py-2" />
               </label>
             </div>
