@@ -104,17 +104,6 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: 'SH',
   },
   {
-    name: 'Fatema Tuj Jahura',
-    role: 'Executive Assistant & Operations Support',
-    group: 'Operations & Growth',
-    tagline: 'Supports operations, coordination, and execution.',
-    experience: 'MSc, BSc. Coordinates day-to-day operations and delivery across the business.',
-    passion: 'Keeping delivery organised so engineering work reaches manufacturers on time.',
-    story: 'Holds the operational thread across projects, partners, and programmes.',
-    photo: '/assets/fatema.jpeg',
-    initials: 'FJ',
-  },
-  {
     name: 'Van Nguyen',
     role: 'Market Development Lead (Vietnam)',
     group: 'Operations & Growth',
