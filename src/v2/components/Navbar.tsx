@@ -47,13 +47,14 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
-          className="font-display text-lg font-extrabold tracking-tight text-ink whitespace-nowrap shrink-0 hover:text-forest transition-colors"
+          className="min-w-0 flex flex-col gap-1 text-ink transition-colors hover:text-forest"
         >
-          Inshira Technologies
+          <span className="font-display text-lg font-extrabold leading-tight tracking-tight">Inshira Technologies</span>
+          <span className="max-w-xs text-xs font-medium leading-snug text-[#bce2d1]">Making industrial AI practical for manufacturers</span>
         </a>
 
         {/* Zone 2: 5 clean single-line navigation links */}
-        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-4 xl:gap-7">
           {PRIMARY_LINKS.map((link) => {
             const active = isActive(link.href);
             return (
