@@ -17,6 +17,7 @@ export default function ShifMethod() {
 
   return (
     <section aria-labelledby="shif-heading" className="overflow-hidden rounded-3xl border border-[#427562] bg-[#102e27] p-5 text-[#f3fff9] sm:p-10">
+      <p className="mb-3 text-sm font-semibold text-[#a3f3ca]">Our secret sauce</p>
       <h2 id="shif-heading" className="max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-5xl">How Inshira decides what to fix first</h2>
       <p className="mt-4 max-w-3xl leading-relaxed text-[#def1e7]">Inshira’s industrial AI connects factory records with what operators see on the line. SHIF, our framework drawing on Lean, OPERI and SIRI, helps rank changes by the money they could save and the effort to test them. Your team checks the evidence and chooses what to trial.</p>
       <div className="mt-7 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
