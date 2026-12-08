@@ -67,7 +67,7 @@ function AuthorPhotos({ post }: { post: BlogPost }) {
     <span className="inline-flex shrink-0 items-center -space-x-2">
       {[post.author, ...(post.coAuthors ?? [])].map(author => (
         <img key={author.name} src={author.avatar} alt="" width={28} height={28}
-          loading="lazy" className="size-7 rounded-full border-2 border-paper object-cover object-top" />
+          decoding="async" className="size-7 rounded-full border-2 border-paper object-cover object-top" />
       ))}
     </span>
   );

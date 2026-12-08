@@ -73,7 +73,7 @@ export default function LossTimelineChart() {
               className="h-2.5 w-full cursor-pointer appearance-none rounded-lg bg-mint-raised accent-[#22C55E]"
             />
 
-            <div className="flex justify-between font-mono text-xs text-muted tabular-nums">
+            <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 font-mono text-xs text-muted tabular-nums">
               <span>0 min</span>
               <span>30 min (default)</span>
               <span>60 min</span>
