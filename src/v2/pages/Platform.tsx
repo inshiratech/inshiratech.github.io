@@ -26,7 +26,7 @@ export default function PlatformPage({ onNavigate }: PlatformPageProps) {
           See what held up the job
         </h1>
         <p className="max-w-3xl text-lg leading-relaxed text-muted">
-          Start with one line. Inshira brings job records and shift notes together so your team can see where work waits, test one practical fix, and verify the result.
+          Start with one line. Inshira uses industrial AI to connect job records and shift notes so your team can see where work waits, test one practical fix, and verify the result.
         </p>
         <a
           href="/contact/"
