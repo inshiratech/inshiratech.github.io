@@ -150,7 +150,7 @@ export default function DimensionalFactorySequence() {
       </div>
 
       {/* Dimensional isometric SVG stage */}
-      <div className="v2-factory-deck mt-6 overflow-hidden rounded-2xl border border-slate-800/90 bg-[#060E1A] p-4 sm:p-6">
+      <div className="v2-factory-deck mx-auto mt-5 w-full max-w-[44rem] overflow-hidden rounded-2xl border border-slate-800/90 bg-[#060E1A] p-2 sm:p-3">
         <motion.svg
           viewBox="0 0 760 285"
           initial={false}
