@@ -59,7 +59,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       <header className="v2-landing-hero grid items-center gap-8 rounded-[2rem] border border-line bg-gradient-to-br from-paper to-mint-raised p-6 sm:p-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:p-12">
         <div className="space-y-6">
           <p className="font-mono text-sm font-semibold text-forest">
-            Industrial AI for SME manufacturers
+            Operational Intelligence for SME Manufacturers
           </p>
           <h1 className="font-display text-[clamp(2.5rem,5.2vw,4.75rem)] font-extrabold leading-[1.02] tracking-[-0.06em] text-ink">
             Find where your factory loses time and money.
