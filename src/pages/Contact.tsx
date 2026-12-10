@@ -65,7 +65,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div id="contact-page-root" className="space-y-16 pt-10 pb-16">
+    <div id="contact-page-root" className="mx-auto max-w-7xl space-y-16 px-4 pt-10 pb-16 sm:px-6 lg:px-8">
       
       {/* Header */}
       <section id="contact-header" className="inshira-hero inshira-hero-art space-y-4">
@@ -78,7 +78,7 @@ export default function ContactPage() {
       </section>
 
       {/* Main Layout */}
-      <section id="contact-form-layout" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="contact-form-layout">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Side: Contact Information Cards (5 cols) */}
