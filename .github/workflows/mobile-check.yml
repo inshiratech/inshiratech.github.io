@@ -1,0 +1,59 @@
+name: Mobile layout verification
+on:
+  push:
+    branches: [qa/mobile-menu-dec13]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run build && cp -r assets dist/assets
+      - run: npm install --no-save --ignore-scripts playwright-core@1.51.1
+      - run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist &
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright-core';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch({channel:'chrome'});
+          const page=await browser.newPage({reducedMotion:'reduce',isMobile:true,hasTouch:true});
+          page.setDefaultTimeout(5000);
+          await page.route('**/*', r=>r.request().url().startsWith('http://127.0.0.1:4173/')?r.continue():r.abort());
+          const visit=async route=>{await page.goto('http://127.0.0.1:4173/'+route);await page.locator('h1').first().waitFor()};
+          await visit('');
+          const links=await page.locator('nav[aria-label="Main navigation"] a').allTextContents();
+          assert.equal(links.length,5);
+          let issues=[];
+          for(const [width,height] of [[320,568],[375,812],[390,844],[430,932],[768,1024],[667,375]]){
+            await page.setViewportSize({width,height});
+            for(const route of ['', 'platform/','solutions/','industries/','case-studies/','resources/','about/','contact/']){
+              await visit(route);
+              await page.getByLabel('Open navigation menu').click();
+              const nav=page.locator('#mobile-nav-drawer');
+              assert.deepEqual(await nav.locator('a:not([href="/contact/"])').allTextContents(),links);
+              assert.equal(await page.locator('header.v2-navigation a[href="/contact/"]:visible').count(),1);
+              await nav.getByText('About',{exact:true}).scrollIntoViewIfNeeded();
+              await page.getByLabel('Close navigation menu').click();
+              const check=async label=>{
+                const result=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,...Array.from(document.querySelectorAll('button, h1, h2, header a')).filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+2).map(el=>el.innerText.slice(0,32))]);
+                if(result[1]>width||result.length>2)issues.push([width,route,label,result]);
+              };
+              await check('page');
+              for(const button of await page.locator('[aria-label="Choose a factory problem"] button').all()){
+                await button.click();
+                await check(await button.innerText());
+              }
+            }
+            console.log('Checked',width,height,links);
+          }
+          console.log('Layout issues',JSON.stringify(issues));
+          await browser.close();
+          assert.equal(issues.length,0);
+          JS
