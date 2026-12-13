@@ -1,4 +1,5 @@
 import JobReviewWalkthrough from '../components/JobReviewWalkthrough';
+import TextileTraceability from '../components/TextileTraceability';
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import DimensionalFactorySequence from '../components/DimensionalFactorySequence';
@@ -80,6 +81,11 @@ export default function PlatformPage({ onNavigate }: PlatformPageProps) {
 
       {/* Dimensional Animated Factory Sequence */}
       <DimensionalFactorySequence />
+      <div className="rounded-2xl border border-line bg-paper p-6 text-ink">
+        <h2 className="font-display text-2xl font-bold">What happens after the trial?</h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-muted">The shift lead records what changed and which jobs it suits. Operations checks whether the improvement lasts. Finance checks whether released hours reduced overtime or helped fill extra orders, after allowing for extra costs.</p>
+        <a className="mt-4 inline-block font-semibold text-forest underline" href="/solutions/">Explore the six stages of continuous improvement</a>
+      </div>
 
       {/* Actionable Changeover, Startup Waste & Inspection Explorer + Calculator */}
       <section className="space-y-6">
@@ -88,10 +94,11 @@ export default function PlatformPage({ onNavigate }: PlatformPageProps) {
             Interactive line scenarios
           </p>
           <h2 className="font-display text-2xl font-bold text-ink sm:text-4xl">
-            Inspect changeover, startup waste, and inspection delays
+            Explore changeovers, waste, inspection delays and traceability
           </h2>
         </div>
         <FactoryScenarioExplorer />
+        <TextileTraceability />
       </section>
 
       <EfficiencyEstimate />

@@ -7,7 +7,8 @@ export default function ContactPage() {
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [headcount, setHeadcount] = useState('51-200');
-  const [bottleneck, setBottleneck] = useState('downtime');
+  const [bottleneck, setBottleneck] = useState(() => new URLSearchParams(window.location.search).get('focus') === 'traceability' ? 'traceability' : 'unsure');
+  const [records, setRecords] = useState('');
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
 
   const timeSlots = [
@@ -48,6 +49,7 @@ export default function ContactPage() {
           company,
           headcount,
           interest: bottleneck,
+          ...(records.trim() && { availableRecords: records.trim() }),
           preferredSlot: selectedSlot,
           _subject: `Diagnostic request, ${company}`,
         }),
@@ -73,7 +75,7 @@ export default function ContactPage() {
           Book a diagnostic
         </h1>
         <p className="font-sans text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
-          Tell us which line or job you want to review. We’ll agree what records to bring.
+          The first call is to discuss one recurring problem. We’ll agree the scope and fee before any paid diagnostic begins.
         </p>
       </section>
 
@@ -138,7 +140,7 @@ export default function ContactPage() {
                 </div>
 
                 <p className="font-sans text-[12px] text-slate-500 max-w-sm mx-auto leading-relaxed">
-                  Dr. Mohammad Harris will dial in at the scheduled time. Please have your rough historical downtime or PLC log exports ready.
+                  Please bring one example of a recurring issue. A description of the records you keep is enough for this call.
                 </p>
 
                 <button
@@ -160,7 +162,7 @@ export default function ContactPage() {
                   <span className="font-mono text-[12px] text-teal-400 uppercase tracking-wider font-bold block">Inshira Scheduler</span>
                   <h3 className="font-display text-base font-bold text-white uppercase tracking-wider">Diagnostic request</h3>
                   <p className="font-sans text-xs text-slate-400 leading-relaxed">
-                    Provide your details and select an available call time below to schedule your call.
+                    Choose a preferred time. We’ll confirm by email.
                   </p>
                 </div>
 
@@ -217,23 +219,33 @@ export default function ContactPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-bottleneck" className="font-sans text-[12px] text-slate-300 font-semibold block">Primary Machinery Bottleneck / Focus</label>
+                  <label htmlFor="contact-bottleneck" className="font-sans text-[12px] text-slate-300 font-semibold block">What would you most like to improve?</label>
                   <select id="contact-bottleneck"
                     value={bottleneck}
                     onChange={(e) => setBottleneck(e.target.value)}
                     className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 font-sans text-xs text-white focus:outline-none focus:border-teal-500"
                   >
-                    <option value="downtime">Unplanned Downtime & Micro-Stoppages</option>
-                    <option value="scrap">Material Scrap & Warm-up Waste</option>
-                    <option value="speed">Machine Speed & Capacity Losses</option>
-                    <option value="unsure">Uncoordinated silos / Multiple Factors</option>
+                    <option value="unsure">Unsure where to start</option>
+                    <option value="changeover">Changeover and setup time</option>
+                    <option value="queues">Job queues and late orders</option>
+                    <option value="scrap">Scrap and rework</option>
+                    <option value="downtime">Machine downtime</option>
+                    <option value="speed">Production speed and capacity</option>
+                    <option value="overtime">Overtime and labour costs</option>
+                    <option value="waste">Energy and material waste</option>
+                    <option value="knowledge">Retaining operator knowledge</option>
+                    <option value="traceability">Traceability and compliance evidence</option>
                   </select>
+                  <label htmlFor="contact-records" className="block pt-3 text-xs font-semibold text-slate-300">Which records do you keep? (optional)</label>
+                  <input id="contact-records" value={records} onChange={(e) => setRecords(e.target.value)} maxLength={200}
+                    placeholder="e.g. shift notes or batch cards"
+                    className="w-full rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-sm text-white" />
                 </div>
 
                 {/* Slot Selector */}
                 <div className="space-y-2">
                   <label className="font-sans text-[12px] text-slate-300 font-semibold block">
-                    Select Available call time *
+                    Preferred call time *
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {timeSlots.map((slot) => (
@@ -269,7 +281,7 @@ export default function ContactPage() {
                   disabled={submitting}
                   className="w-full py-3 rounded-xl bg-teal-500 hover:bg-teal-400 disabled:opacity-60 disabled:cursor-not-allowed text-slate-950 font-sans text-xs font-bold tracking-wide transition-all shadow-lg shadow-teal-500/10 flex items-center justify-center gap-2"
                 >
-                  {submitting ? 'Sending…' : 'Request my diagnostic'}
+                  {submitting ? 'Sending…' : 'Request a scoping call'}
                   {!submitting && <ArrowRight className="w-4 h-4 stroke-[2.5]" />}
                 </button>
               </form>

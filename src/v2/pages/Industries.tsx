@@ -1,3 +1,4 @@
+import TextileTraceability from '../components/TextileTraceability';
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -30,9 +31,9 @@ const INDUSTRIES = [
   {
     id: 'textile-engineering',
     name: 'Textile engineering',
-    question: 'Where do shade changes hold up finishing, and which batches need another pass?',
-    records: 'Batch cards, shade approval times, wash-down records and rework logs.',
-    firstCheck: 'Compare similar fabric and shade changes. Check whether the wait starts at approval, wash-down or rework.',
+    question: 'Can you trace a shade complaint from a shipped order to its fabric lot?',
+    records: 'Dispatch notes, cutting tickets, fabric batch cards, shade approvals and rework logs.',
+    firstCheck: 'Follow one order through finishing and inspection. Check whether every reworked batch has a recorded approval.',
   },
 ];
 
@@ -56,7 +57,7 @@ export default function IndustriesPage({ onNavigate }: IndustriesPageProps) {
           Where to look in your factory
         </h1>
         <p className="max-w-2xl text-lg leading-relaxed text-muted">
-          Choose the sector closest to the way your plant runs to see which existing records start the diagnostic.
+          Making engineering parts in short runs? Start with repeated setups and overtime. Choose your sector to see which records to bring.
         </p>
       </header>
 
@@ -117,6 +118,7 @@ export default function IndustriesPage({ onNavigate }: IndustriesPageProps) {
           See diagnostic patterns
         </a>
       </div>
+      {current.id === 'textile-engineering' && <TextileTraceability expanded />}
     </article>
   );
 }

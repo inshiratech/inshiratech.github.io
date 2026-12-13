@@ -1,5 +1,6 @@
 import ShifMethod from '../components/ShifMethod';
 import JobReviewWalkthrough from '../components/JobReviewWalkthrough';
+import TextileTraceability from '../components/TextileTraceability';
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -57,7 +58,7 @@ export default function SolutionsPage({ onNavigate }: SolutionsPageProps) {
       <section aria-labelledby="how-inshira-helps" className="space-y-5 rounded-3xl border border-line bg-mint p-6 sm:p-10">
         <h2 id="how-inshira-helps" className="font-display text-2xl font-bold text-ink sm:text-3xl">How Inshira helps your team</h2>
         <p className="max-w-3xl text-base leading-relaxed text-muted">Start with the factory problem you need to solve. See what each person can do with the same evidence.</p>
-        <dl className="grid gap-5 md:grid-cols-3">
+        <dl className="grid gap-5 sm:grid-cols-2">
           <div className="space-y-2 border-t border-line pt-4">
             <dt className="font-semibold text-forest">Plant managers</dt>
             <dd className="text-sm leading-relaxed text-muted">See which job is waiting, what it’s waiting for and who can clear it. Use that at the shift handover to move the next job forward.</dd>
@@ -70,10 +71,15 @@ export default function SolutionsPage({ onNavigate }: SolutionsPageProps) {
             <dt className="font-semibold text-forest">Operations directors</dt>
             <dd className="text-sm leading-relaxed text-muted">See where late work leads to paid overtime or a dedicated van. Use payroll or freight invoices to estimate what a pilot could save and decide whether to fund it.</dd>
           </div>
+          <div>
+            <dt className="font-semibold text-forest">Managing and finance directors</dt>
+            <dd className="mt-2 text-muted">Which gains can you verify? Check payroll and additional orders against trial costs before funding a wider rollout.</dd>
+          </div>
         </dl>
       </section>
 
       <ShifMethod />
+      <TextileTraceability />
 
       <JobReviewWalkthrough />
 
