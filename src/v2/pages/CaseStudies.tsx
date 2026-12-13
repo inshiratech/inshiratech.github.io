@@ -1,3 +1,4 @@
+import TextileTraceability from '../components/TextileTraceability';
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import CaseEvidence from '../components/CaseEvidence';
@@ -18,7 +19,7 @@ export default function CaseStudiesPage({ onNavigate }: CaseStudiesPageProps) {
     <article className="mx-auto max-w-7xl space-y-16 px-4 py-10 sm:px-6 lg:px-8">
       <header className="space-y-5 border-b border-line pb-10">
         <p className="font-mono text-xs font-semibold text-forest">
-          Case Studies · Evidence from existing records
+          Worked examples and illustrative factory scenarios
         </p>
         <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-6xl">
           What factory records can reveal
@@ -37,6 +38,7 @@ export default function CaseStudiesPage({ onNavigate }: CaseStudiesPageProps) {
       </header>
 
       <CaseEvidence />
+      <TextileTraceability expanded />
 
       <section className="space-y-6">
         <div className="space-y-2">

@@ -65,10 +65,10 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             Find where your factory loses time and money.
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-muted">
-            Paying overtime to catch up? Scrapping material every time you change jobs? Use the records you already keep to find what’s costing you money and what to fix first. Start with the data you have, or build a baseline with your team.
+            Inshira uses industrial AI to bring your factory records and your operators’ experience together. Find recurring losses, test a change and check what it saved.
           </p>
           <p className="text-base font-semibold text-ink">
-            Improve operational efficiency. Cut waste. Boost profits.
+            Start with one line and the records you already keep.
           </p>
           <div className="flex flex-wrap items-center gap-4 pt-1">
             <a
@@ -216,9 +216,9 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         </div>
         <div className="space-y-3 border-t border-line pt-6 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
           <p className="font-mono text-xs font-semibold text-muted">On the shop floor</p>
-          <h2 className="font-display text-2xl font-bold text-ink">Give your team a clearer view of the shift</h2>
+          <h2 className="font-display text-2xl font-bold text-ink">Keep what works across shifts</h2>
           <p className="text-base leading-relaxed text-muted">
-            Use AI to connect what operators see with what the records show. Spot where extra labour hours go, which machines or workstations sit idle, and where work piles up between teams. Staff check the findings and choose what to change.
+            When a setter finds a faster way to prepare a job, record what changed, why it worked and when to use it. The next shift can try it and check whether the improvement holds.
           </p>
         </div>
       </section>

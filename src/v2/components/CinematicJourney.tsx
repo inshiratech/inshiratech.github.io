@@ -31,7 +31,7 @@ const STAGES: JourneyStage[] = [
     summary: 'Test a change on your line. Compare similar jobs to see what improved.',
     inputs: 'Comparable before-and-after runs matched for product, staffing level, and batch size.',
     outcome: 'Side-by-side comparison separating time freed from avoided overtime, scrap, or extra orders filled.',
-    decisionGate: 'Verify whether the improvement held on the shop floor before committing further.',
+    decisionGate: 'Agree who owns the trial, the baseline, target and review date. Check the result with operations and finance.',
     horizon: 'Works alongside core systems · Production keeps running',
   },
   {
@@ -40,8 +40,8 @@ const STAGES: JourneyStage[] = [
     title: 'Annual subscription',
     summary: 'Track the result over time and find the next problem worth fixing.',
     inputs: 'Ongoing operational records across shifts, product mixes, and seasonal demand changes.',
-    outcome: 'Continuous visibility so gains do not drift back and the next highest-value bottleneck surfaces clearly.',
-    decisionGate: 'Move methodically from one proven improvement to the next across your lines.',
+    outcome: 'A record of what worked, where it applies and when to check again. Compare shifts to spot recurring delays.',
+    decisionGate: 'Keep, adapt or retire the change. Choose the next loss to investigate.',
     horizon: 'Sustained improvement · Built for SME shift teams',
   },
 ];
@@ -79,7 +79,7 @@ export default function CinematicJourney({ onNavigate }: { onNavigate?: (path: s
           </h2>
         </div>
         <p className="max-w-md text-sm text-muted">
-          Progress from an initial sample review to a measured line trial and ongoing improvement—without replacing your planning or control systems.
+          We agree diagnostic and pilot fees before work starts. For ongoing improvement, the annual site licence and a performance fee on agreed, verified gains are priced separately.
         </p>
       </div>
 
