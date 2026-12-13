@@ -1,4 +1,4 @@
-import TextileTraceability from '../components/TextileTraceability';
+import FactoryCases from '../components/FactoryCases';
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -118,7 +118,7 @@ export default function IndustriesPage({ onNavigate }: IndustriesPageProps) {
           See diagnostic patterns
         </a>
       </div>
-      {current.id === 'textile-engineering' && <TextileTraceability expanded />}
+      <FactoryCases sector={current.id} />
     </article>
   );
 }

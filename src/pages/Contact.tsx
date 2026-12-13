@@ -7,7 +7,10 @@ export default function ContactPage() {
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [headcount, setHeadcount] = useState('51-200');
-  const [bottleneck, setBottleneck] = useState(() => new URLSearchParams(window.location.search).get('focus') === 'traceability' ? 'traceability' : 'unsure');
+  const [bottleneck, setBottleneck] = useState(() => {
+    const focus = new URLSearchParams(window.location.search).get('focus') || '';
+    return ['changeover', 'queues', 'scrap', 'traceability'].includes(focus) ? focus : 'unsure';
+  });
   const [records, setRecords] = useState('');
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
 
