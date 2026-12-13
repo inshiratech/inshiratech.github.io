@@ -14,13 +14,6 @@ const PRIMARY_LINKS = [
   { label: 'About', href: '/about/' },
 ];
 
-const MOBILE_EXTRAS = [
-  { label: 'Case Studies', href: '/case-studies/' },
-  { label: 'Plant Managers', href: '/solutions/plant-managers/' },
-  { label: 'CI Engineers', href: '/solutions/ci-engineers/' },
-  { label: 'Operations Directors', href: '/solutions/operations-directors/' },
-];
-
 export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -106,10 +99,10 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="border-t border-line bg-paper px-4 py-4 lg:hidden"
+          className="max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain border-t border-line bg-paper px-4 py-4 lg:hidden"
         >
           <ul className="space-y-1">
-            {[...PRIMARY_LINKS, ...MOBILE_EXTRAS].map((link) => {
+            {PRIMARY_LINKS.map((link) => {
               const active = isActive(link.href);
               return (
                 <li key={link.href}>
@@ -128,7 +121,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 </li>
               );
             })}
-            <li className="pt-2">
+            <li className="pt-2 sm:hidden">
               <a
                 href="/contact/"
                 onClick={(e) => handleLinkClick(e, '/contact/')}
