@@ -1,4 +1,4 @@
-import TextileTraceability from '../components/TextileTraceability';
+import FactoryCases from '../components/FactoryCases';
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import CaseEvidence from '../components/CaseEvidence';
@@ -37,8 +37,8 @@ export default function CaseStudiesPage({ onNavigate }: CaseStudiesPageProps) {
         </a>
       </header>
 
+      <FactoryCases />
       <CaseEvidence />
-      <TextileTraceability expanded />
 
       <section className="space-y-6">
         <div className="space-y-2">

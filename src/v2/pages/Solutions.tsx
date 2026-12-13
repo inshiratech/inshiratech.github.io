@@ -1,6 +1,6 @@
 import ShifMethod from '../components/ShifMethod';
 import JobReviewWalkthrough from '../components/JobReviewWalkthrough';
-import TextileTraceability from '../components/TextileTraceability';
+import FactoryCases from '../components/FactoryCases';
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -79,7 +79,7 @@ export default function SolutionsPage({ onNavigate }: SolutionsPageProps) {
       </section>
 
       <ShifMethod />
-      <TextileTraceability />
+      <FactoryCases />
 
       <JobReviewWalkthrough />
 

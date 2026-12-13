@@ -1,9 +1,8 @@
 import JobReviewWalkthrough from '../components/JobReviewWalkthrough';
-import TextileTraceability from '../components/TextileTraceability';
+import FactoryCases from '../components/FactoryCases';
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import DimensionalFactorySequence from '../components/DimensionalFactorySequence';
-import FactoryScenarioExplorer from '../components/FactoryScenarioExplorer';
 import EfficiencyEstimate from '../components/EfficiencyEstimate';
 
 interface PlatformPageProps {
@@ -87,19 +86,7 @@ export default function PlatformPage({ onNavigate }: PlatformPageProps) {
         <a className="mt-4 inline-block font-semibold text-forest underline" href="/solutions/">Explore the six stages of continuous improvement</a>
       </div>
 
-      {/* Actionable Changeover, Startup Waste & Inspection Explorer + Calculator */}
-      <section className="space-y-6">
-        <div className="space-y-2">
-          <p className="font-mono text-xs font-semibold text-forest">
-            Interactive line scenarios
-          </p>
-          <h2 className="font-display text-2xl font-bold text-ink sm:text-4xl">
-            Explore changeovers, waste, inspection delays and traceability
-          </h2>
-        </div>
-        <FactoryScenarioExplorer />
-        <TextileTraceability />
-      </section>
+      <FactoryCases />
 
       <EfficiencyEstimate />
 
