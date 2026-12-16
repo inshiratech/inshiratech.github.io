@@ -7,6 +7,8 @@ const enquiry = 'mailto:info@inshira.co.uk?subject=Advanced%20manufacturing%20en
 const examples = [
   {
     maturity: 'Low',
+    backgroundSize: '300%',
+    backgroundPosition: '1% 50%',
     startingPoint: 'Paper records',
     record: 'Job 184 · Mill 2',
     events: [
@@ -21,6 +23,8 @@ const examples = [
   },
   {
     maturity: 'Mid',
+    backgroundSize: '320%',
+    backgroundPosition: '49% 55%',
     startingPoint: 'Connected data',
     record: 'Batch B42 · Extrusion line 1',
     events: [
@@ -35,6 +39,8 @@ const examples = [
   },
   {
     maturity: 'High',
+    backgroundSize: '286%',
+    backgroundPosition: '100% 55%',
     startingPoint: 'Connected decisions',
     record: 'Order 716 · Schedule revision 4',
     events: [
@@ -64,51 +70,6 @@ const deliveryStages = [
   },
 ];
 
-function ChangeoverPreview() {
-  const [minutes, setMinutes] = useState(6);
-  const weeklyChanges = 20;
-  const changeoverMinutes = 18;
-  const total = minutes * weeklyChanges;
-  const hours = Math.floor(total / 60);
-  const remainder = total % 60;
-  const capacity = [
-    hours > 0 && `${hours} ${hours === 1 ? 'hour' : 'hours'}`,
-    (remainder > 0 || total === 0) && `${remainder} min`,
-  ].filter(Boolean).join(' ');
-
-  return (
-    <section aria-labelledby="preview-title" className="rounded-3xl bg-[#103e32] p-5 text-white sm:p-8">
-      <p className="font-mono text-sm text-[#a3f3ca]">Example · {weeklyChanges} changeovers at {changeoverMinutes} min each</p>
-      <h2 id="preview-title" className="mt-3 font-display text-2xl font-bold">
-        How much time could your line free up?
-      </h2>
-      <div className="my-6 grid grid-cols-10 gap-1.5" aria-hidden="true">
-        {Array.from({ length: weeklyChanges }, (_, index) => (
-          <div key={index} className="flex h-10 items-end overflow-hidden rounded bg-[#2d5c50]">
-            <div className="w-full bg-[#86efac] motion-safe:transition-[height]" style={{ height: minutes / changeoverMinutes * 100 + '%' }} />
-          </div>
-        ))}
-      </div>
-      <label htmlFor="minutes" className="flex justify-between gap-2 text-sm">
-        Minutes saved per changeover <strong>{minutes} min</strong>
-      </label>
-      <input
-        id="minutes"
-        type="range"
-        min="0"
-        max={changeoverMinutes}
-        value={minutes}
-        onChange={(event) => setMinutes(event.currentTarget.valueAsNumber)}
-        className="h-10 w-full cursor-pointer accent-[#86efac]"
-      />
-      <output htmlFor="minutes" className="block border-t border-white/25 pt-4">
-        <strong className="font-display text-4xl tracking-tight text-[#a3f3ca]">{capacity}</strong>
-        <span className="mt-1 block text-sm">of capacity freed per week at {weeklyChanges} changeovers</span>
-      </output>
-    </section>
-  );
-}
-
 function MaturityExplorer() {
   const [selected, setSelected] = useState(examples[0]);
   const reduceMotion = useReducedMotion();
@@ -119,7 +80,7 @@ function MaturityExplorer() {
         Where is your factory on its digital journey?
       </h2>
       <p className="text-muted">Choose a maturity level to see what your team could track and trace.</p>
-      <div role="group" aria-label="Digital maturity" className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-mint p-1.5">
+      <div role="group" aria-label="Digital maturity" className="grid grid-cols-3 gap-2 sm:gap-5">
         {examples.map((example) => (
           <button
             type="button"
@@ -127,10 +88,21 @@ function MaturityExplorer() {
             aria-pressed={selected === example}
             aria-controls="factory-example"
             onClick={() => setSelected(example)}
-            className="cursor-pointer rounded-xl px-1 py-3 text-lg font-bold text-forest transition-colors hover:bg-white/60 aria-pressed:bg-forest aria-pressed:text-white"
+            className="group flex cursor-pointer flex-col items-center overflow-hidden rounded-2xl border border-line bg-[#fcf8f0] text-forest transition-colors hover:border-forest aria-pressed:border-forest aria-pressed:ring-2 aria-pressed:ring-forest"
           >
-            {example.maturity}
-            <span className="mt-1 hidden text-base font-normal sm:block">{example.startingPoint}</span>
+            <span
+              aria-hidden="true"
+              className="my-2 aspect-[5/6] w-[88%] max-w-[210px] bg-no-repeat motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
+              style={{
+                backgroundImage: 'url(/manufacturing/scenarios.webp)',
+                backgroundSize: example.backgroundSize,
+                backgroundPosition: example.backgroundPosition,
+              }}
+            />
+            <span className="w-full grow py-3 text-lg font-bold group-aria-pressed:bg-forest group-aria-pressed:text-white sm:text-xl">
+              {example.maturity}
+              <span className="hidden text-base font-normal sm:block">{example.startingPoint}</span>
+            </span>
           </button>
         ))}
       </div>
@@ -198,7 +170,14 @@ export default function AdvancedManufacturingPage() {
             Explore the three factory scenarios
           </a>
         </div>
-        <ChangeoverPreview />
+        <img
+          src="/manufacturing/digital-twin.webp"
+          alt="An engineer reviewing a machining cell with a digital twin overlaid on the production line"
+          width={1200}
+          height={800}
+          fetchPriority="high"
+          className="w-full rounded-3xl object-cover lg:h-full"
+        />
       </header>
 
       <MaturityExplorer />
