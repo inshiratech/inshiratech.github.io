@@ -1,24 +1,47 @@
+import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 
 const enquiry = 'mailto:info@inshira.co.uk?subject=Advanced%20manufacturing%20enquiry';
 
 const examples = [
   {
-    maturity: 'Low digital maturity',
+    maturity: 'Low',
+    startingPoint: 'Paper records',
+    record: 'Job 184 · Mill 2',
+    events: [
+      ['08:10', 'Machine stops for changeover'],
+      ['08:14', 'Operator logs missing fixture'],
+      ['08:28', 'Production resumes after 18 minutes'],
+    ],
     technology: 'Smart machine monitoring',
     question: 'Where are we losing production time?',
     detail: 'A machine shop records stoppages on paper. Start with one legacy machine, capture its running and idle signals, and let operators tag the reason for each stop. Use the pattern to test whether staging tools earlier cuts waiting time.',
     measure: 'Minutes lost per changeover',
   },
   {
-    maturity: 'Mid digital maturity',
+    maturity: 'Mid',
+    startingPoint: 'Connected data',
+    record: 'Batch B42 · Extrusion line 1',
+    events: [
+      ['10:20', 'AI flags a risk of thickness drift'],
+      ['10:24', 'Operator records a sample outside tolerance'],
+      ['10:31', 'Quality team links the hold to batch B42 and material lot L7'],
+    ],
     technology: 'AI-driven quality control',
     question: 'Can we spot defects before we scrap a full run?',
     detail: 'An extrusion line already logs temperature, pressure and inspection results. Train an AI model on past runs to flag when thickness may drift out of tolerance. Operators check a sample and decide whether to adjust the process.',
     measure: 'Kilograms of scrap per tonne produced',
   },
   {
-    maturity: 'High digital maturity',
+    maturity: 'High',
+    startingPoint: 'Connected decisions',
+    record: 'Order 716 · Schedule revision 4',
+    events: [
+      ['14:05', 'Cell 3 goes offline'],
+      ['14:06', 'Digital twin predicts 20 minutes of overtime on Cell 5'],
+      ['14:10', 'Shift lead approves overtime and the system records the revised route'],
+    ],
     technology: 'Self-healing production schedules',
     question: 'Can the schedule recover when a machine goes offline?',
     detail: 'A digital twin tests ways to move queued jobs to available machines. The AI can reassign work within agreed limits. If recovery requires overtime or a later delivery, the shift lead decides.',
@@ -41,6 +64,72 @@ const deliveryStages = [
   },
 ];
 
+function MaturityExplorer() {
+  const [selected, setSelected] = useState(examples[0]);
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <section aria-labelledby="examples" className="space-y-5">
+      <h2 id="examples" className="font-display text-2xl font-bold text-ink sm:text-3xl">
+        Where is your factory on its digital journey?
+      </h2>
+      <p className="text-muted">Choose a maturity level to see what your team could track and trace.</p>
+      <div role="group" aria-label="Digital maturity" className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-mint p-1.5">
+        {examples.map((example) => (
+          <button
+            type="button"
+            key={example.maturity}
+            aria-pressed={selected === example}
+            aria-controls="factory-example"
+            onClick={() => setSelected(example)}
+            className="cursor-pointer rounded-xl px-1 py-3 font-semibold text-forest transition-colors hover:bg-white/60 aria-pressed:bg-forest aria-pressed:text-white"
+          >
+            {example.maturity}
+            <span className="mt-1 hidden text-sm font-normal sm:block">{example.startingPoint}</span>
+          </button>
+        ))}
+      </div>
+      <div id="factory-example" aria-live="polite" aria-atomic="true">
+        <motion.div
+          key={selected.maturity}
+          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.24 }}
+          className="grid gap-6 rounded-3xl border border-line bg-white/50 p-4 sm:p-7 lg:grid-cols-2 lg:gap-10"
+        >
+          <div className="space-y-4 self-center">
+            <p className="text-sm font-semibold text-forest">{selected.technology}</p>
+            <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{selected.question}</h3>
+            <p className="leading-relaxed text-muted">{selected.detail}</p>
+            <p className="border-t border-line pt-4 text-sm text-muted">
+              <strong className="block text-ink">What to measure</strong>{selected.measure}
+            </p>
+          </div>
+          <div className="rounded-2xl bg-[#103e32] p-5 text-white sm:p-7">
+            <p className="font-mono text-xs text-[#a3f3ca]">Illustrative trace</p>
+            <h4 className="mt-2 text-lg font-bold">{selected.record}</h4>
+            <ol className="mt-5">
+              {selected.events.map(([time, event], index) => (
+                <motion.li
+                  key={time}
+                  initial={reduceMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: index * 0.1 }}
+                  className="relative ml-1 border-l border-[#70b59c] pb-5 pl-5 last:border-transparent last:pb-0"
+                >
+                  <span aria-hidden="true" className="absolute -left-[5px] top-1 h-[9px] w-[9px] rounded-full bg-[#80edb2]" />
+                  <time className="block font-mono text-xs text-[#a3f3ca]">{time}</time>
+                  <p className="mt-1 text-sm leading-relaxed">{event}</p>
+                </motion.li>
+              ))}
+            </ol>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 export default function AdvancedManufacturingPage() {
   return (
     <article className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:space-y-16 sm:px-6 lg:px-8">
@@ -61,23 +150,7 @@ export default function AdvancedManufacturingPage() {
         </a>
       </header>
 
-      <section aria-labelledby="examples" className="space-y-6">
-        <h2 id="examples" className="font-display text-2xl font-bold text-ink sm:text-3xl">
-          Where is your factory on its digital journey?
-        </h2>
-        <p className="max-w-3xl leading-relaxed text-muted">These three example projects show how the next step depends on the data and systems you already have.</p>
-        <div className="grid gap-6 lg:grid-cols-3">
-          {examples.map(({ maturity, technology, question, detail, measure }) => (
-            <div key={technology} className="space-y-3 border-t border-line pt-5">
-              <p className="font-mono text-sm text-muted">{maturity}</p>
-              <h3 className="font-display text-xl font-bold text-forest">{technology}</h3>
-              <p className="font-semibold text-ink">{question}</p>
-              <p className="leading-relaxed text-muted">{detail}</p>
-              <p className="text-sm text-muted"><strong>What to track</strong><br />{measure}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <MaturityExplorer />
 
       <section aria-labelledby="recovery" className="space-y-5 rounded-3xl border border-line bg-mint p-6 sm:p-10">
         <p className="font-mono text-sm text-forest">High digital maturity · Industry 5.0</p>
