@@ -19,10 +19,10 @@ const examples = [
   },
   {
     maturity: 'High digital maturity',
-    technology: 'Digital twins and Industry 5.0',
-    question: 'Can we take a rush order without overloading the team?',
-    detail: 'A connected factory feeds live machine status, job queues and staffing into a digital twin. Planners simulate alternative schedules and compare delivery dates, energy use and overtime. Shift leads review the workload and choose a plan the team can deliver.',
-    measure: 'On-time deliveries, overtime hours and energy per part',
+    technology: 'Self-healing production schedules',
+    question: 'Can the schedule recover when a machine goes offline?',
+    detail: 'A digital twin tests ways to move queued jobs to available machines. The AI can reassign work within agreed limits. If recovery requires overtime or a later delivery, the shift lead decides.',
+    measure: 'Time to recover, missed deliveries and overtime hours',
   },
 ];
 
@@ -77,6 +77,27 @@ export default function AdvancedManufacturingPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="recovery" className="space-y-5 rounded-3xl border border-line bg-mint p-6 sm:p-10">
+        <p className="font-mono text-sm text-forest">High digital maturity · Industry 5.0</p>
+        <h2 id="recovery" className="font-display text-2xl font-bold text-ink sm:text-3xl">
+          How a self-healing schedule works
+        </h2>
+        <dl className="grid gap-6 lg:grid-cols-3">
+          <div>
+            <dt className="font-bold text-forest">Harness engineering</dt>
+            <dd className="mt-2 leading-relaxed text-muted">Give the AI access to live job queues and approved machines. Replay past outages in the digital twin to check that it respects tooling, staffing and quality requirements.</dd>
+          </div>
+          <div>
+            <dt className="font-bold text-forest">Closed-loop engineering</dt>
+            <dd className="mt-2 leading-relaxed text-muted">When a machine stops, simulate alternative schedules. After a change, compare actual job starts with the revised plan and flag any new delay.</dd>
+          </div>
+          <div>
+            <dt className="font-bold text-forest">Self-healing workflows</dt>
+            <dd className="mt-2 leading-relaxed text-muted">If the backup machine is still busy, try another approved route. If none meets the agreed limits, pause automatic changes and show the shift lead the trade-offs.</dd>
+          </div>
+        </dl>
       </section>
 
       <section aria-labelledby="transformation-delivery" className="space-y-6">
