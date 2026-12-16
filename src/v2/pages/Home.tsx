@@ -87,6 +87,9 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               Explore the platform
             </a>
           </div>
+          <p className="max-w-xl border-l-2 border-forest pl-4 text-sm leading-relaxed text-muted">
+            <strong className="text-ink">We keep people in the loop.</strong> We use AI to strengthen your team’s skills and give them more control over production. Replacing your workforce is never the goal.
+          </p>
         </div>
 
         <div className="v2-hero-visual"><FactoryScenarioExplorer compact /></div>

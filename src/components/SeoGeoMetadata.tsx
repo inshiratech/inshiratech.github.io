@@ -71,6 +71,10 @@ const PAGE_META: Record<PageId, { title: string; description: string }> = {
     title: BASE_TITLE,
     description: BASE_DESCRIPTION,
   },
+  'advanced-manufacturing': {
+    title: 'Advanced Manufacturing | Digital Transformation | Inshira',
+    description: 'Plan and deliver your next factory transformation with Inshira, from connecting existing production data to rolling out proven workflow improvements.',
+  },
   platform: {
     title: 'How Inshira Works | Operational Intelligence',
     description:

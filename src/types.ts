@@ -1,6 +1,7 @@
 export type PageId =
   | 'home'
   | 'platform'
+  | 'advanced-manufacturing'
   | 'solutions'
   | 'solutions/plant-managers'
   | 'solutions/ci-engineers'

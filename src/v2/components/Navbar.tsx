@@ -9,6 +9,7 @@ interface NavbarProps {
 const PRIMARY_LINKS = [
   { label: 'Platform', href: '/platform/' },
   { label: 'Solutions', href: '/solutions/' },
+  { label: 'Advanced Manufacturing', href: '/advanced-manufacturing/' },
   { label: 'Industries', href: '/industries/' },
   { label: 'Knowledge Hub', href: '/resources/' },
   { label: 'About', href: '/about/' },
@@ -46,7 +47,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
           <span className="max-w-xs text-xs font-medium leading-snug text-[#bce2d1]">Making industrial AI practical for manufacturers</span>
         </a>
 
-        {/* Zone 2: 5 clean single-line navigation links */}
+        {/* Zone 2: Primary navigation links */}
         <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-4 xl:gap-7">
           {PRIMARY_LINKS.map((link) => {
             const active = isActive(link.href);
