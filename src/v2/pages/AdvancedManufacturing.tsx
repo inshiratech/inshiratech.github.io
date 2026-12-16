@@ -84,6 +84,9 @@ export default function AdvancedManufacturingPage() {
         <h2 id="recovery" className="font-display text-2xl font-bold text-ink sm:text-3xl">
           How a self-healing schedule works
         </h2>
+        <p className="max-w-3xl text-lg leading-relaxed text-ink">
+          We keep people in the loop. We use AI to strengthen your team’s skills and give them more control over production. Replacing your workforce is never the goal.
+        </p>
         <dl className="grid gap-6 lg:grid-cols-3">
           <div>
             <dt className="font-bold text-forest">Harness engineering</dt>
