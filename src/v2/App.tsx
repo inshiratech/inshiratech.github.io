@@ -6,6 +6,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/Home';
 import PlatformPage from './pages/Platform';
+import AdvancedManufacturingPage from './pages/AdvancedManufacturing';
 import SolutionsPage from './pages/Solutions';
 import RolePage, { RoleSlug } from './pages/Role';
 import IndustriesPage from './pages/Industries';
@@ -26,6 +27,7 @@ export default function App() {
 
   const renderPage = () => {
     if (path === '/platform/') return <PlatformPage onNavigate={navigate} />;
+    if (path === '/advanced-manufacturing/') return <AdvancedManufacturingPage />;
     if (path === '/solutions/') return <SolutionsPage onNavigate={navigate} />;
     if (
       path === '/solutions/plant-managers/' ||
