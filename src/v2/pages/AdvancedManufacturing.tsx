@@ -1,8 +1,9 @@
+import { factoryQuestions } from '../../manufacturingSearch.js';
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 
-const enquiry = 'mailto:info@inshira.co.uk?subject=Advanced%20manufacturing%20enquiry';
+const enquiry = '/contact/?focus=digital-transformation';
 
 const examples = [
   {
@@ -218,6 +219,22 @@ export default function AdvancedManufacturingPage() {
             </li>
           ))}
         </ol>
+      </section>
+      <section aria-labelledby="factory-questions" className="space-y-5">
+        <h2 id="factory-questions" className="font-display text-2xl font-bold sm:text-3xl">
+          Planning your digital transformation
+        </h2>
+        <dl className="grid gap-6 md:grid-cols-2">
+          {factoryQuestions.map(({ question, answer }) => (
+            <div key={question} className="border-t border-line pt-4">
+              <dt className="text-lg font-bold text-forest">{question}</dt>
+              <dd className="mt-2 leading-relaxed text-muted">{answer}</dd>
+            </div>
+          ))}
+        </dl>
+        <a href={enquiry} className="inline-flex items-center gap-2 font-bold text-forest underline underline-offset-4">
+          Talk to us about your factory <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
       </section>
     </article>
   );
