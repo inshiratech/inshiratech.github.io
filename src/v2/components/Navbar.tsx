@@ -10,7 +10,7 @@ const PRIMARY_LINKS = [
   { label: 'Platform', href: '/platform/' },
   { label: 'Solutions', href: '/solutions/' },
   { label: 'Smart Factory', href: '/advanced-manufacturing/' },
-  { label: 'Labs', href: '/projects/' },
+  { label: 'Future Labs', href: '/projects/' },
   { label: 'Industries', href: '/industries/' },
   { label: 'Knowledge Hub', href: '/resources/' },
   { label: 'About', href: '/about/' },

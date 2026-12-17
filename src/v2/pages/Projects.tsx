@@ -94,7 +94,7 @@ export default function Projects() {
     <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-16">
       <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
         <div>
-          <p className="font-mono text-sm uppercase tracking-widest text-forest">Inshira Labs · In development</p>
+          <p className="font-mono text-sm uppercase tracking-widest text-forest">Inshira Future Labs · In development</p>
           <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">What’s costing your factory money today?</h1>
           <p className="mt-5 max-w-lg text-lg leading-8 text-muted">A missing roll of fabric. A machine waiting for parts. A spike in electricity use. Explore small AI tools designed to help your team spot the gap and decide what to check next.</p>
         </div>
