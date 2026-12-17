@@ -43,9 +43,9 @@ const groups = [
 export default function Projects() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
-      <p className="font-mono text-sm uppercase tracking-widest text-forest">Projects in progress</p>
-      <h1 className="mt-5 max-w-4xl font-display text-4xl font-bold tracking-tight sm:text-6xl">Small AI tools for everyday factory problems</h1>
-      <p className="mt-6 max-w-3xl text-lg leading-8 text-muted">We’re exploring tools that tackle one problem at a time. Start with one line, one product and the records you already keep. These are proposed projects, still open to input from manufacturers.</p>
+      <p className="font-mono text-sm uppercase tracking-widest text-forest">Inshira Labs · In development</p>
+      <h1 className="mt-5 max-w-4xl font-display text-4xl font-bold tracking-tight sm:text-6xl">What’s costing your factory money today?</h1>
+      <p className="mt-6 max-w-3xl text-lg leading-8 text-muted">We’re developing small AI tools that tackle one problem at a time. Start with one line, one product and the records you already keep. These are proposed projects, still open to input from manufacturers.</p>
       <section className="my-12 rounded-3xl bg-ink p-6 text-white sm:p-9">
         <h2 className="font-display text-2xl font-semibold">What could a first trial look like?</h2>
         <p className="mt-2 text-mint">Two illustrative examples with sample figures.</p>
