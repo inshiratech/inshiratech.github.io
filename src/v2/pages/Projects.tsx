@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { ArrowUpRight, ScanEye, Timer, Scissors, PackageCheck, Map, Wrench, PauseCircle, Zap, Fuel, Boxes, CalendarClock, TrendingUp, Truck, ShieldCheck, Users, ClipboardCheck, Leaf, MessageCircle, ScanText, Sunrise, Bell, Scale, FolderCheck, Activity, Route, Landmark, FileCheck, Plus } from 'lucide-react';
+
 const groups = [
   ['Production floor', [
     ['Hidden Loss Finder', 'Where does margin disappear?', 'Trace one product through the factory and rank the three largest losses by estimated cost.', 'Three to six months of production, stores and dispatch records.'],
@@ -25,7 +28,7 @@ const groups = [
     ['Carbon Report for Buyers', 'What emissions can we attribute to an order?', 'Draft an energy and emissions estimate with assumptions for review.', 'Utility bills, fuel use, production volumes and relevant emissions factors.'],
   ]],
   ['Office and customer service', [
-    ['Bangla WhatsApp Assistant', 'Is the team answering the same questions all day?', 'Draft Bangla and English replies about stock, prices and orders, passing exceptions to staff.', 'Common questions, approved answers and product information.'],
+    ['WhatsApp Assistant', 'Is the team answering the same questions all day?', 'Draft replies in supported languages, including Bangla and English about stock, prices and orders, passing exceptions to staff.', 'Common questions, approved answers and product information.'],
     ['Paperwork Reader', 'How much time goes into retyping invoices?', 'Extract fields from scans into a spreadsheet and mark uncertain entries for checking.', 'Sample documents and the target spreadsheet format.'],
     ['Owner’s Morning Briefing', 'What needs attention before the first meeting?', 'Summarise yesterday’s output, delays and exceptions in one short briefing.', 'Daily production, stock and sales summaries.'],
   ]],
@@ -40,51 +43,113 @@ const groups = [
   ]],
 ] as const;
 
+const previews = [
+  [Map, '3 loss points', 'Ranked by estimated cost'],
+  [ScanEye, '4 seals flagged', 'Check before packing'],
+  [Timer, '12 min wait', 'Assembly is waiting for cutting'],
+  [Scissors, '60 m unaccounted for', 'Check returns and offcuts'],
+  [PackageCheck, '420 cartons', 'Counted in the last hour'],
+  [Wrench, '2 checks due', 'Inspect presses 3 and 7 first'],
+  [PauseCircle, '38 min idle', 'Most stops involved missing stock'],
+  [Zap, '200 extra kWh', 'Compared with a similar shift'],
+  [Fuel, '0.8 litres per unit', 'Above the usual 0.6 litres'],
+  [Boxes, '5 days of stock', 'Supplier lead time is 7 days'],
+  [CalendarClock, '3 batches', 'Expire within 14 days'],
+  [TrendingUp, '850 units', 'Estimated orders next month'],
+  [Truck, '2 trips combined', 'One route serves both deliveries'],
+  [ShieldCheck, '1 clip to review', 'Check eye protection in zone B'],
+  [Users, '6 hours short', 'Review staffing for Friday'],
+  [ClipboardCheck, '8 of 10 files', 'Two inspection logs still needed'],
+  [Leaf, '1.2 kg CO₂e', 'Estimated emissions per unit'],
+  [MessageCircle, 'Reply ready', 'Order 162 is due on Thursday'],
+  [ScanText, '11 of 12 fields', 'Confirm the invoice date'],
+  [Sunrise, '2 late orders', 'Review before the morning meeting'],
+  [Bell, '3 reminders', 'Review payment dates before contact'],
+  [Scale, '2 groups compared', 'Check for differences in error rates'],
+  [FolderCheck, '1 file incomplete', 'A signed form is missing'],
+  [Activity, '2 alerts', 'Review transfers above the usual range'],
+  [Route, '5 meetings', 'Grouped into one field visit'],
+  [Landmark, 'Friday peak', 'Check cash availability before noon'],
+  [FileCheck, '1 discrepancy', 'Branch totals differ from the summary'],
+] as const;
+
+const examples = [
+  ['Material', 'Material Waste Tracker', 'Fabric issued', '1,000 m', 'Recorded at cutting', '940 m', '60 m', 'Check returned rolls and offcuts before treating the gap as waste.', 94],
+  ['Time', 'Idle Machine Tracker', 'Scheduled run', '480 min', 'Time running', '400 min', '80 min', 'Match stops with shift notes to separate planned breaks from delays.', 83.33],
+  ['Energy', 'Electricity Bill Cutter', 'This shift', '800 kWh', 'Typical shift at equal output', '600 kWh', '200 kWh', 'Check which machines kept drawing power during breaks.', 75],
+] as const;
+
+const categories = ['Production', 'Machines & energy', 'Stock & delivery', 'Safety & reporting', 'Office', 'Finance'];
+const projects = groups.flatMap(([, items], category) =>
+  items.map(([name, question, result, inputs]) => ({ name, question, result, inputs, category }))
+).map((item, i) => ({ ...item, preview: previews[i] }));
+
 export default function Projects() {
+  const [example, select] = useState(0);
+  const [filter, setFilter] = useState(0);
+  const [, tool, first, total, second, actual, gap, action, percent] = examples[example];
+  const visible = projects.filter(item => item.category === filter);
+
   return (
-    <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
-      <p className="font-mono text-sm uppercase tracking-widest text-forest">Inshira Labs · In development</p>
-      <h1 className="mt-5 max-w-4xl font-display text-4xl font-bold tracking-tight sm:text-6xl">What’s costing your factory money today?</h1>
-      <p className="mt-6 max-w-3xl text-lg leading-8 text-muted">We’re developing small AI tools that tackle one problem at a time. Start with one line, one product and the records you already keep. These are proposed projects, still open to input from manufacturers.</p>
-      <section className="my-12 rounded-3xl bg-ink p-6 text-white sm:p-9">
-        <h2 className="font-display text-2xl font-semibold">What could a first trial look like?</h2>
-        <p className="mt-2 text-mint">Two illustrative examples with sample figures.</p>
-        <div className="mt-7 grid gap-7 md:grid-cols-2">
-          <article className="border-t border-white/30 pt-5">
-            <h3>Bangladesh · Garment cutting</h3>
-            <p className="my-3 font-display text-3xl font-semibold text-[#9aefbc]">৳12,000 to trace</p>
-            <p>Of 1,000 metres issued, the cutting sheets account for 940. At ৳200 per metre, the first task is to check the remaining 60 against returns, offcuts and work in progress.</p>
-          </article>
-          <article className="border-t border-white/30 pt-5">
-            <h3>Vietnam · Packaging</h3>
-            <p className="my-3 font-display text-3xl font-semibold text-[#9aefbc]">₫500,000 to investigate</p>
-            <p>Two shifts pack the same number of cartons. One uses 200 extra kWh at ₫2,500 per kWh. Compare meter readings with machine stops to see what kept running during breaks.</p>
-          </article>
+    <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-16">
+      <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <p className="font-mono text-sm uppercase tracking-widest text-forest">Inshira Labs · In development</p>
+          <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">What’s costing your factory money today?</h1>
+          <p className="mt-5 max-w-lg text-lg leading-8 text-muted">A missing roll of fabric. A machine waiting for parts. A spike in electricity use. Explore small AI tools designed to help your team spot the gap and decide what to check next.</p>
         </div>
-      </section>
-      <h2 className="font-display text-3xl font-bold">Where are you losing time or money?</h2>
-      <p className="mt-3 text-muted">Choose a question to see what the tool would do and what a trial would need.</p>
-      {groups.map(([category, items], index) => (
-        <section key={category} className="mt-10 grid gap-4 lg:grid-cols-[1fr_2.4fr]">
-          <h3 className="font-display text-xl font-semibold text-forest">{category}</h3>
-          <div>
-            {index === 5 && <p className="mb-4 text-muted">Separate concepts for financial institutions. Any trial would use de-identified samples and human review.</p>}
-            {items.map(([name, question, output, inputs]) => (
-              <details key={name} className="group border-t border-line open:rounded-xl open:bg-mint">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 hover:text-forest">
-                  <span><span className="block text-sm text-forest">{name}</span><span className="text-lg font-semibold">{question}</span></span>
-                  <span aria-hidden="true" className="text-2xl group-open:rotate-45">+</span>
-                </summary>
-                <div className="space-y-3 px-4 pb-5 leading-7"><p>{output}</p><p><strong>Starting data</strong> · {inputs}</p></div>
-              </details>
+        <div className="rounded-3xl bg-[#103e34] p-5 text-white shadow-lg sm:p-8">
+          <div className="mb-6 flex gap-1 rounded-full bg-black/25 p-1">
+            {examples.map(([label], i) => (
+              <button key={label} type="button" aria-pressed={example === i} onClick={() => select(i)}
+                className="min-h-11 flex-1 cursor-pointer rounded-full text-sm font-semibold hover:underline aria-pressed:bg-[#a3f3ca] aria-pressed:text-ink">{label}</button>
             ))}
           </div>
-        </section>
-      ))}
-      <section className="mt-14 rounded-3xl bg-mint p-7 sm:p-10">
-        <h2 className="font-display text-3xl font-bold">Which tool would you try first?</h2>
-        <p className="my-4 max-w-2xl">Tell us the project name, your country and the problem you want to solve. A short description is enough. Please keep private records out of the form.</p>
-        <a href="/contact/" className="inline-block rounded-full bg-forest px-6 py-3 font-semibold text-white hover:bg-ink">Discuss a project ↗</a>
+          <div aria-live="polite">
+            <p className="text-sm text-[#a3f3ca]">{tool} · Sample data</p>
+            <p className="my-4 font-display text-3xl font-bold sm:text-4xl">{gap} difference</p>
+            <div className="flex justify-between gap-3 text-sm"><span>{first}</span><strong>{total}</strong></div>
+            <div className="my-2 h-3 rounded-full bg-[#a3f3ca]" />
+            <div className="mt-4 flex justify-between gap-3 text-sm"><span>{second}</span><strong className="shrink-0">{actual}</strong></div>
+            <div className="my-2 h-3 overflow-hidden rounded-full bg-[#ffca83]"><div className="h-full bg-[#a3f3ca] motion-safe:transition-all" style={{ width: percent + '%' }} /></div>
+            <p className="mt-6 border-t border-white/25 pt-4 leading-6">{action}</p>
+          </div>
+        </div>
+      </section>
+      <section className="mt-14">
+        <h2 className="font-display text-3xl font-bold">Explore the tools</h2>
+        <p className="mt-2 text-muted">Choose an area to see sample outputs. Open a card to see how a trial would work.</p>
+        <div className="my-6 flex flex-wrap gap-2">
+          {categories.map((name, i) => <button key={name} type="button" aria-pressed={filter === i} onClick={() => setFilter(i)}
+            className="min-h-11 cursor-pointer rounded-full border border-line px-4 text-sm font-semibold hover:border-forest aria-pressed:bg-forest aria-pressed:text-white">{name}</button>)}
+        </div>
+        <p className="sr-only" aria-live="polite">{visible.length} tools in {categories[filter]}</p>
+        {filter === 5 && <p className="mb-5 text-muted">Banking and microfinance concepts would use de-identified samples and human review.</p>}
+        <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {visible.map(({ name, question, result, inputs, preview: [Icon, value, caption] }, i) => (
+            <details key={name} className="group overflow-hidden rounded-3xl border border-line bg-white shadow-sm hover:border-forest">
+              <summary className="block cursor-pointer list-none p-4 focus-visible:outline-offset-[-4px]">
+                <div className={'rounded-2xl p-5 ' + ['bg-mint', 'bg-[#e5edf6]', 'bg-[#f9efd9]'][i % 3]}>
+                  <div className="flex items-center justify-between"><Icon size={32} strokeWidth={1.6} aria-hidden="true" /><span className="font-mono text-xs uppercase tracking-wider">Example</span></div>
+                  <p className="mt-6 font-display text-xl font-bold">{value}</p>
+                  <p className="mt-1 min-h-10 text-sm text-muted">{caption}</p>
+                </div>
+                <div className="px-2 pt-5 pb-2">
+                  <p className="font-display text-xl font-bold">{name}</p>
+                  <p className="mt-2 min-h-12 text-muted">{question}</p>
+                  <span className="mt-4 flex items-center justify-between font-semibold text-forest">
+                    <span className="group-open:hidden">How it works</span><span className="hidden group-open:inline">Close details</span>
+                    <Plus aria-hidden="true" className="group-open:rotate-45" />
+                  </span>
+                </div>
+              </summary>
+              <div className="mx-6 space-y-3 border-t border-line pt-4 pb-6 leading-6">
+                <p>{result}</p><p><strong>What you’d need</strong><br />{inputs}</p>
+                <a className="inline-flex items-center gap-2 font-semibold text-forest underline" href="/contact/">Discuss a trial <ArrowUpRight size={17} /></a>
+              </div>
+            </details>
+          ))}
+        </div>
       </section>
     </div>
   );

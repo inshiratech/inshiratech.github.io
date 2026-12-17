@@ -9,7 +9,7 @@ interface NavbarProps {
 const PRIMARY_LINKS = [
   { label: 'Platform', href: '/platform/' },
   { label: 'Solutions', href: '/solutions/' },
-  { label: 'Advanced Manufacturing', href: '/advanced-manufacturing/' },
+  { label: 'Smart Factory', href: '/advanced-manufacturing/' },
   { label: 'Labs', href: '/projects/' },
   { label: 'Industries', href: '/industries/' },
   { label: 'Knowledge Hub', href: '/resources/' },
