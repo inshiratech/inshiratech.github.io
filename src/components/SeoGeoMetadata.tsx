@@ -71,6 +71,7 @@ const PAGE_META: Record<PageId, { title: string; description: string }> = {
     title: BASE_TITLE,
     description: BASE_DESCRIPTION,
   },
+  projects: { title: 'Projects in progress | Industrial AI tools | Inshira', description: 'Explore small AI projects for production, energy and stock control, with examples for manufacturers in Bangladesh and Vietnam.' },
   'advanced-manufacturing': {
     title: 'Advanced Manufacturing | Digital Transformation | Inshira',
     description: 'Plan and deliver your next factory transformation with Inshira, from connecting existing production data to rolling out proven workflow improvements.',
