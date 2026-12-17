@@ -97,7 +97,7 @@ const emit = ({ path, title, description, image, type }) => {
     <h1>${escapeAttr(title).replaceAll('<', '&lt;')}</h1>
     <p>${escapeAttr(description).replaceAll('<', '&lt;')}</p>
     ${questions}
-    <nav><a href="/">Inshira</a> · <a href="/platform/">Platform</a> · <a href="/advanced-manufacturing/">Advanced Manufacturing</a> · <a href="/resources/">Knowledge Hub</a> · <a href="/contact/">Contact</a></nav>
+    <nav><a href="/">Inshira</a> · <a href="/platform/">Platform</a> · <a href="/advanced-manufacturing/">Advanced Manufacturing</a> · <a href="/projects/">Labs</a> · <a href="/resources/">Knowledge Hub</a> · <a href="/contact/">Contact</a></nav>
     <p><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
   </noscript>`;
   let html = shell.replace(/(<div id="root">[\s\S]*?)<noscript>[\s\S]*?<\/noscript>/, (_, start) => start + summary);
@@ -162,6 +162,7 @@ const SITEMAP_META = {
   'solutions/ci-engineers': { lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.7' },
   'solutions/operations-directors': { lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.7' },
   '':             { lastmod: '2026-08-05', changefreq: 'weekly',  priority: '1.0' },
+  projects: { lastmod: '2026-12-17', changefreq: 'monthly', priority: '0.7' },
   'advanced-manufacturing': { lastmod: '2026-12-16', changefreq: 'monthly', priority: '0.8' },
   'platform':     { lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.9' },
   'solutions':    { lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.9' },

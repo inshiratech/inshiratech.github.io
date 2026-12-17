@@ -10,6 +10,7 @@ const PRIMARY_LINKS = [
   { label: 'Platform', href: '/platform/' },
   { label: 'Solutions', href: '/solutions/' },
   { label: 'Advanced Manufacturing', href: '/advanced-manufacturing/' },
+  { label: 'Labs', href: '/projects/' },
   { label: 'Industries', href: '/industries/' },
   { label: 'Knowledge Hub', href: '/resources/' },
   { label: 'About', href: '/about/' },
@@ -48,7 +49,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
         </a>
 
         {/* Zone 2: Primary navigation links */}
-        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-4 xl:gap-7">
+        <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-4">
           {PRIMARY_LINKS.map((link) => {
             const active = isActive(link.href);
             return (
@@ -88,7 +89,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-mint text-muted hover:border-line hover:text-ink lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-mint text-muted hover:border-line hover:text-ink xl:hidden"
           >
             {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
@@ -100,7 +101,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain border-t border-line bg-paper px-4 py-4 lg:hidden"
+          className="max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain border-t border-line bg-paper px-4 py-4 xl:hidden"
         >
           <ul className="space-y-1">
             {PRIMARY_LINKS.map((link) => {

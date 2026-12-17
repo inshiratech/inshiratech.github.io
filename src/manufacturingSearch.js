@@ -29,6 +29,10 @@ export const transformationService = {
 };
 
 export const manufacturingPages = {
+  projects: {
+    title: 'Inshira Labs | Industrial AI tools in development',
+    description: 'Explore small AI projects for production, energy and stock control, with examples for manufacturers in Bangladesh and Vietnam.',
+  },
   'solutions/plant-managers': {
     title: 'Production Downtime and Shift Planning | Inshira',
     description: 'See how plant managers can use shift notes and job records to find recurring delays and test a change on the next shift.',
