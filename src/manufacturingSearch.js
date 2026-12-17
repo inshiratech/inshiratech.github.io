@@ -31,7 +31,7 @@ export const transformationService = {
 export const manufacturingPages = {
   projects: {
     title: 'Inshira Future Labs | Industrial AI tools in development',
-    description: 'Explore industrial AI tools in development with interactive examples of material losses, machine downtime and energy use.',
+    description: 'Explore industrial AI tools in development for material waste, downtime, energy use, batch traceability and Digital Product Passports (DPP).',
   },
   'solutions/plant-managers': {
     title: 'Production Downtime and Shift Planning | Inshira',

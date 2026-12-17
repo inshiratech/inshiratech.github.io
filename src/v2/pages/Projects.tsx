@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, ScanEye, Timer, Scissors, PackageCheck, Map, Wrench, PauseCircle, Zap, Fuel, Boxes, CalendarClock, TrendingUp, Truck, ShieldCheck, Users, ClipboardCheck, Leaf, MessageCircle, ScanText, Sunrise, Bell, Scale, FolderCheck, Activity, Route, Landmark, FileCheck, Plus } from 'lucide-react';
+import { ArrowUpRight, ScanEye, Timer, Scissors, PackageCheck, Map, Wrench, PauseCircle, Zap, Fuel, Boxes, CalendarClock, TrendingUp, Truck, ShieldCheck, Users, ClipboardCheck, Leaf, MessageCircle, ScanText, Sunrise, Fingerprint, GitBranch, Layers, FileCheck, History, QrCode, PackageSearch, Plus } from 'lucide-react';
 
 const groups = [
   ['Production floor', [
@@ -32,14 +32,14 @@ const groups = [
     ['Paperwork Reader', 'How much time goes into retyping invoices?', 'Extract fields from scans into a spreadsheet and mark uncertain entries for checking.', 'Sample documents and the target spreadsheet format.'],
     ['Owner’s Morning Briefing', 'What needs attention before the first meeting?', 'Summarise yesterday’s output, delays and exceptions in one short briefing.', 'Daily production, stock and sales summaries.'],
   ]],
-  ['Banking and microfinance', [
-    ['Repayment Early Warning', 'Where might a reminder help?', 'Highlight repayment patterns for staff review before outreach.', 'De-identified repayment schedules and payment history.'],
-    ['Small Borrower Score', 'How consistent are application reviews?', 'Test a proposed score on historical cases and check for uneven error rates. Staff retain lending decisions.', 'De-identified application and repayment samples.'],
-    ['Loan File Checker', 'Which documents are missing?', 'Compare each file with a checklist and flag gaps for staff.', 'A checklist and redacted sample files.'],
-    ['Unusual Transaction Alert', 'Which transactions warrant a closer look?', 'Group unusual activity for review and show which rule triggered each flag.', 'De-identified transaction samples and review rules.'],
-    ['Collection Route Planner', 'Can field officers spend less time travelling?', 'Group nearby meetings into daily routes.', 'Group locations, meeting schedules and officer availability.'],
-    ['Branch Cash Planner', 'Where could cash run short?', 'Estimate daily cash needs by branch and ATM.', 'Daily withdrawals and deposits by location.'],
-    ['Regulator Report Assistant', 'Which figures still need checking?', 'Prepare draft tables and flag missing or inconsistent figures for sign-off.', 'Report templates and sample source tables.'],
+  ['Traceability & DPP', [
+    ['Digital Product Passport Builder', 'What can we show a buyer about this product?', 'Bring product identity, material composition and supporting records into a draft passport. Mark any claims that still need evidence.', 'Product specifications, a bill of materials and supplier declarations.'],
+    ['Batch Trace Explorer', 'Which material lot went into this shipment?', 'Follow a finished order back through production batches to the original supplier lot. Flag any missing links.', 'Goods receipts, lot numbers, work orders and dispatch records.'],
+    ['Material Composition Check', 'Does the label match what went into the product?', 'Compare the declared material mix with component weights and supplier specifications. Show differences for review.', 'Component weights, material specifications and label artwork.'],
+    ['Supplier Evidence Tracker', 'Which supplier claims still need proof?', 'Link declarations and certificates to the lots they cover. Flag missing documents and dates that need checking.', 'Supplier records, certificates, material lot IDs and receipt dates.'],
+    ['Product History', 'What changed after the first inspection?', 'Build a timeline of inspections, repairs and approvals so a team can see which version was released.', 'Serial or batch IDs, inspection logs, repair notes and sign-offs.'],
+    ['QR Passport Preview', 'What would a customer see after scanning the label?', 'Preview the product details linked to a QR code and check that internal notes stay out of the customer view.', 'Product identifiers, label links and approved public fields.'],
+    ['Recall Scope Finder', 'Which orders contain a suspect component?', 'Trace a flagged lot forward to finished goods, stock locations and shipments. Highlight incomplete links for investigation.', 'Component lot IDs, assembly records, inventory and dispatch logs.'],
   ]],
 ] as const;
 
@@ -64,13 +64,13 @@ const previews = [
   [MessageCircle, 'Reply ready', 'Order 162 is due on Thursday'],
   [ScanText, '11 of 12 fields', 'Confirm the invoice date'],
   [Sunrise, '2 late orders', 'Review before the morning meeting'],
-  [Bell, '3 reminders', 'Review payment dates before contact'],
-  [Scale, '2 groups compared', 'Check for differences in error rates'],
-  [FolderCheck, '1 file incomplete', 'A signed form is missing'],
-  [Activity, '2 alerts', 'Review transfers above the usual range'],
-  [Route, '5 meetings', 'Grouped into one field visit'],
-  [Landmark, 'Friday peak', 'Check cash availability before noon'],
-  [FileCheck, '1 discrepancy', 'Branch totals differ from the summary'],
+  [Fingerprint, 'Draft passport', 'One material claim needs evidence'],
+  [GitBranch, 'Lot C-104', 'Linked to 3 production batches'],
+  [Layers, '80% cotton · 20% linen', 'Matches the proposed label'],
+  [FileCheck, '1 document missing', 'Request the declaration for lot C-104'],
+  [History, '2 inspections', 'Seam repair approved at the second check'],
+  [QrCode, 'Customer view', 'Fibre mix and care instructions'],
+  [PackageSearch, '4 orders to check', 'One shipment still needs a lot reference'],
 ] as const;
 
 const examples = [
@@ -79,7 +79,7 @@ const examples = [
   ['Energy', 'Electricity Bill Cutter', 'This shift', '800 kWh', 'Typical shift at equal output', '600 kWh', '200 kWh', 'Check which machines kept drawing power during breaks.', 75],
 ] as const;
 
-const categories = ['Production', 'Machines & energy', 'Stock & delivery', 'Safety & reporting', 'Office', 'Finance'];
+const categories = ['Production', 'Machines & energy', 'Stock & delivery', 'Safety & reporting', 'Office', 'Traceability & DPP'];
 const projects = groups.flatMap(([, items], category) =>
   items.map(([name, question, result, inputs]) => ({ name, question, result, inputs, category }))
 ).map((item, i) => ({ ...item, preview: previews[i] }));
@@ -124,7 +124,23 @@ export default function Projects() {
             className="min-h-11 cursor-pointer rounded-full border border-line px-4 text-sm font-semibold hover:border-forest aria-pressed:bg-forest aria-pressed:text-white">{name}</button>)}
         </div>
         <p className="sr-only" aria-live="polite">{visible.length} tools in {categories[filter]}</p>
-        {filter === 5 && <p className="mb-5 text-muted">Banking and microfinance concepts would use de-identified samples and human review.</p>}
+        {filter === 5 && (
+          <div className="mb-6 grid gap-5 rounded-3xl bg-ink p-6 text-white md:grid-cols-2 sm:p-8">
+            <div>
+              <p className="text-sm font-semibold text-[#a3f3ca]">Sample Digital Product Passport (DPP)</p>
+              <h3 className="mt-2 font-display text-2xl font-bold">Can you trace this shirt back to the fabric?</h3>
+              <p className="mt-3 text-mint">The batch records link this shirt to its fabric lot. The supplier’s declaration is still missing, so the team can trace the fabric but can’t yet verify its origin.</p>
+            </div>
+            <dl className="divide-y divide-white/20 rounded-2xl bg-white/10 px-5 text-sm">
+              {[['Product', 'Woven shirt · S-218'], ['Production batch', 'B-042'], ['Fabric lot', 'C-104'], ['Declared blend', '80% cotton · 20% linen'], ['Origin evidence', 'Awaiting declaration']].map(([field, value]) => (
+                <div key={field} className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-3">
+                  <dt className="text-mint">{field}</dt>
+                  <dd className="font-semibold last:break-words">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
         <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map(({ name, question, result, inputs, preview: [Icon, value, caption] }, i) => (
             <details key={name} className="group overflow-hidden rounded-3xl border border-line bg-white shadow-sm hover:border-forest">
