@@ -9,8 +9,10 @@ export default function ContactPage() {
   const [headcount, setHeadcount] = useState('51-200');
   const [bottleneck, setBottleneck] = useState(() => {
     const focus = new URLSearchParams(window.location.search).get('focus') || '';
-    return ['changeover', 'queues', 'scrap', 'traceability'].includes(focus) ? focus : 'unsure';
+    return ['changeover', 'queues', 'scrap', 'traceability', 'digital-transformation'].includes(focus) ? focus : 'unsure';
   });
+  const transformation = bottleneck === 'digital-transformation';
+  const requestType = transformation ? 'Digital transformation enquiry' : 'Diagnostic request';
   const [records, setRecords] = useState('');
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
 
@@ -54,7 +56,7 @@ export default function ContactPage() {
           interest: bottleneck,
           ...(records.trim() && { availableRecords: records.trim() }),
           preferredSlot: selectedSlot,
-          _subject: `Diagnostic request, ${company}`,
+          _subject: `${requestType}, ${company}`,
         }),
       });
 
@@ -75,10 +77,12 @@ export default function ContactPage() {
       {/* Header */}
       <section id="contact-header" className="inshira-hero inshira-hero-art space-y-4">
         <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight max-w-3xl">
-          Book a diagnostic
+          {transformation ? 'Discuss your digital transformation' : 'Book a diagnostic'}
         </h1>
         <p className="font-sans text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
-          The first call is to discuss one recurring problem. We’ll agree the scope and fee before any paid diagnostic begins.
+          {transformation
+            ? 'Tell us what you want to change, which systems you use and where your team needs support.'
+            : 'The first call is to discuss one recurring problem. We’ll agree the scope and fee before any paid diagnostic begins.'}
         </p>
       </section>
 
@@ -123,7 +127,7 @@ export default function ContactPage() {
           </div>
 
           {/* Right Side: Interactive Booking Form (7 cols) */}
-          <div className="lg:col-span-7 bg-slate-900/30 border border-slate-800 rounded-2xl p-6 sm:p-8">
+          <div className="order-first lg:order-none lg:col-span-7 bg-slate-900/30 border border-slate-800 rounded-2xl p-6 sm:p-8">
             {formSubmitted ? (
               <div id="booking-confirmation-box" className="text-center py-12 space-y-6">
                 <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto">
@@ -132,7 +136,7 @@ export default function ContactPage() {
                 
                 <div className="space-y-2">
                   <span className="font-mono text-xs font-bold text-emerald-400 uppercase tracking-widest">Request received</span>
-                  <h4 className="font-display text-lg sm:text-2xl font-bold text-white tracking-tight">Thank you for your diagnostic request</h4>
+                  <h4 className="font-display text-lg sm:text-2xl font-bold text-white tracking-tight">Thank you for your {requestType.toLowerCase()}</h4>
                   <p className="font-sans text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
                     Thank you, {name}. We have received your request and will confirm{' '}
                     <strong className="font-semibold text-white">{email}</strong> for:
@@ -163,7 +167,7 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-1">
                   <span className="font-mono text-[12px] text-teal-400 uppercase tracking-wider font-bold block">Inshira Scheduler</span>
-                  <h3 className="font-display text-base font-bold text-white uppercase tracking-wider">Diagnostic request</h3>
+                  <h3 className="font-display text-base font-bold text-white uppercase tracking-wider">{requestType}</h3>
                   <p className="font-sans text-xs text-slate-400 leading-relaxed">
                     Choose a preferred time. We’ll confirm by email.
                   </p>
@@ -222,13 +226,14 @@ export default function ContactPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-bottleneck" className="font-sans text-[12px] text-slate-300 font-semibold block">What would you most like to improve?</label>
+                  <label htmlFor="contact-bottleneck" className="font-sans text-[12px] text-slate-300 font-semibold block">What would you like to discuss?</label>
                   <select id="contact-bottleneck"
                     value={bottleneck}
                     onChange={(e) => setBottleneck(e.target.value)}
                     className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 font-sans text-xs text-white focus:outline-none focus:border-teal-500"
                   >
                     <option value="unsure">Unsure where to start</option>
+                    <option value="digital-transformation">Digital transformation</option>
                     <option value="changeover">Changeover and setup time</option>
                     <option value="queues">Job queues and late orders</option>
                     <option value="scrap">Scrap and rework</option>
