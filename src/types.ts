@@ -1,5 +1,6 @@
 export type PageId =
   | 'home'
+  | 'projects'
   | 'platform'
   | 'advanced-manufacturing'
   | 'solutions'
