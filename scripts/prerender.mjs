@@ -97,7 +97,7 @@ const emit = ({ path, title, description, image, type }) => {
     <h1>${escapeAttr(title).replaceAll('<', '&lt;')}</h1>
     <p>${escapeAttr(description).replaceAll('<', '&lt;')}</p>
     ${questions}
-    <nav><a href="/">Inshira</a> · <a href="/platform/">Platform</a> · <a href="/advanced-manufacturing/">Advanced Manufacturing</a> · <a href="/projects/">Labs</a> · <a href="/resources/">Knowledge Hub</a> · <a href="/contact/">Contact</a></nav>
+    <nav><a href="/">Inshira</a> · <a href="/platform/">Platform</a> · <a href="/advanced-manufacturing/">Smart Factory</a> · <a href="/projects/">Labs</a> · <a href="/resources/">Knowledge Hub</a> · <a href="/contact/">Contact</a></nav>
     <p><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
   </noscript>`;
   let html = shell.replace(/(<div id="root">[\s\S]*?)<noscript>[\s\S]*?<\/noscript>/, (_, start) => start + summary);
