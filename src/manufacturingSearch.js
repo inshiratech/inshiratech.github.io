@@ -31,7 +31,7 @@ export const transformationService = {
 export const manufacturingPages = {
   projects: {
     title: 'Inshira Labs | Industrial AI tools in development',
-    description: 'Explore small AI projects for production, energy and stock control, with examples for manufacturers in Bangladesh and Vietnam.',
+    description: 'Explore industrial AI tools in development with interactive examples of material losses, machine downtime and energy use.',
   },
   'solutions/plant-managers': {
     title: 'Production Downtime and Shift Planning | Inshira',
