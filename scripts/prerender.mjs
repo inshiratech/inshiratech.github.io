@@ -19,7 +19,7 @@ import { join } from 'node:path';
 const DIST = 'dist';
 const ORIGIN = 'https://www.inshira.co.uk';
 
-const ROUTES = Object.entries(manufacturingPages).map(([path, meta]) => ({ path, ...meta }));
+const ROUTES = Object.entries(manufacturingPages).filter(([path]) => path !== 'industries').map(([path, meta]) => ({ path, ...meta }));
 
 const shell = readFileSync(join(DIST, 'index.html'), 'utf8');
 
@@ -131,6 +131,16 @@ for (const route of ROUTES) {
   count++;
 }
 
+// Preserve existing bookmarks without indexing a second copy of Solutions.
+mkdirSync(join(DIST, 'industries'), { recursive: true });
+writeFileSync(join(DIST, 'industries', 'index.html'), `<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Solutions by industry | Inshira</title>
+<link rel="canonical" href="${ORIGIN}/solutions/">
+<script>location.replace('/solutions/' + location.search + '#industries')</script>
+<noscript><meta http-equiv="refresh" content="0;url=/solutions/#industries"></noscript>
+</head><body><a href="/solutions/#industries">Solutions by industry</a></body></html>`);
+
 let articleCount = 0;
 for (const article of ARTICLES) {
   emit({
@@ -166,7 +176,6 @@ const SITEMAP_META = {
   'advanced-manufacturing': { lastmod: '2026-12-16', changefreq: 'monthly', priority: '0.8' },
   'platform':     { lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.9' },
   'solutions':    { lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.9' },
-  'industries':   { lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.8' },
   'case-studies': { lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.8' },
   'resources':    { lastmod: '2026-08-05', changefreq: 'weekly',  priority: '0.9' },
   'about':        { lastmod: '2026-08-05', changefreq: 'monthly', priority: '0.7' },

@@ -11,7 +11,6 @@ const PRIMARY_LINKS = [
   { label: 'Solutions', href: '/solutions/' },
   { label: 'Smart Factory', href: '/advanced-manufacturing/' },
   { label: 'Future Labs', href: '/projects/' },
-  { label: 'Industries', href: '/industries/' },
   { label: 'Knowledge Hub', href: '/resources/' },
   { label: 'About', href: '/about/' },
 ];
