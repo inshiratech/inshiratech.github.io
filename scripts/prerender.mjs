@@ -22,7 +22,7 @@ const ROUTES = [
   { path: 'solutions/plant-managers', title: 'Plant managers | Inshira Technologies', description: 'What can we change next shift?' },
   { path: 'solutions/ci-engineers', title: 'CI engineers | Inshira Technologies', description: 'Did the change actually help?' },
   { path: 'solutions/operations-directors', title: 'Operations directors | Inshira Technologies', description: 'Which improvement is worth funding?' },
-  { path: 'projects', title: 'Projects in progress | Industrial AI tools | Inshira', description: 'Explore small AI projects for production, energy and stock control, with examples for manufacturers in Bangladesh and Vietnam.' },
+  { path: 'projects', title: 'Inshira Labs | Industrial AI tools in development', description: 'Explore small AI projects for production, energy and stock control, with examples for manufacturers in Bangladesh and Vietnam.' },
   { path: 'advanced-manufacturing', title: 'Advanced Manufacturing | Digital Transformation | Inshira', description: 'Plan and deliver your next factory transformation with Inshira, from connecting existing production data to rolling out proven workflow improvements.' },
   { path: 'platform',     title: 'How Inshira Works | Operational Intelligence',        description: 'See how job records and shift notes help your team choose and test a change.' },
   { path: 'solutions',    title: 'Factory Problems | Inshira',  description: 'Find a starting point for recurring delays, wasted material and late orders.' },
