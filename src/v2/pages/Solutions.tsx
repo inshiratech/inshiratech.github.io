@@ -1,6 +1,6 @@
 import ShifMethod from '../components/ShifMethod';
 import JobReviewWalkthrough from '../components/JobReviewWalkthrough';
-import FactoryCases from '../components/FactoryCases';
+import IndustryExamples from './Industries';
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -53,6 +53,7 @@ export default function SolutionsPage({ onNavigate }: SolutionsPageProps) {
         <p className="max-w-3xl text-lg leading-relaxed text-muted">
           Start with a problem your team already sees regularly. Choose one line, one recurring bottleneck, and use the records you already keep.
         </p>
+        <a href="#industries" className="inline-flex min-h-11 items-center font-semibold text-forest underline underline-offset-4">See examples by industry ↓</a>
       </header>
 
       <section aria-labelledby="how-inshira-helps" className="space-y-5 rounded-3xl border border-line bg-mint p-6 sm:p-10">
@@ -79,7 +80,7 @@ export default function SolutionsPage({ onNavigate }: SolutionsPageProps) {
       </section>
 
       <ShifMethod />
-      <FactoryCases />
+      <IndustryExamples />
 
       <JobReviewWalkthrough />
 
@@ -178,12 +179,8 @@ export default function SolutionsPage({ onNavigate }: SolutionsPageProps) {
       </section>
 
       <div className="flex flex-wrap gap-6 border-t border-line pt-8">
-        <a
-          href="/industries/"
-          onClick={(e) => go(e, '/industries/')}
-          className="inline-flex items-center gap-2 text-base font-semibold text-forest hover:underline"
-        >
-          See examples by industry
+        <a href="/case-studies/" onClick={(e) => go(e, '/case-studies/')} className="inline-flex items-center gap-2 text-base font-semibold text-forest hover:underline">
+          See case studies
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
         <a

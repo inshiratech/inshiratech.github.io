@@ -10,6 +10,15 @@ export function useRouter() {
   const [path, setPath] = useState<string>(() => normalizePath(window.location.pathname));
 
   useEffect(() => {
+    if (path === '/industries/') {
+      window.history.replaceState({}, '', '/solutions/' + window.location.search + '#industries');
+      setPath('/solutions/');
+    } else if (path === '/solutions/' && window.location.hash === '#industries') {
+      document.getElementById('industries')?.scrollIntoView();
+    }
+  }, [path]);
+
+  useEffect(() => {
     const onPopState = () => {
       setPath(normalizePath(window.location.pathname));
     };
@@ -22,7 +31,8 @@ export function useRouter() {
       window.open(to, '_blank', 'noopener,noreferrer');
       return;
     }
-    const [targetPath, hash] = to.split('#');
+    const destination = /^\/industries\/?(#.*)?$/.test(to) ? '/solutions/#industries' : to;
+    const [targetPath, hash] = destination.split('#');
     const normalized = normalizePath(targetPath || '/');
     const finalUrl = hash ? `${normalized}#${hash}` : normalized;
 

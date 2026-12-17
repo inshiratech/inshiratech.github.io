@@ -10,7 +10,6 @@ import PlatformPage from './pages/Platform';
 import AdvancedManufacturingPage from './pages/AdvancedManufacturing';
 import SolutionsPage from './pages/Solutions';
 import RolePage, { RoleSlug } from './pages/Role';
-import IndustriesPage from './pages/Industries';
 import CaseStudiesPage from './pages/CaseStudies';
 import KnowledgeHubPage from './pages/KnowledgeHub';
 import AboutPage from './pages/About';
@@ -39,7 +38,6 @@ export default function App() {
       const role = path.slice(1, -1) as RoleSlug;
       return <RolePage role={role} onNavigate={navigate} />;
     }
-    if (path === '/industries/') return <IndustriesPage onNavigate={navigate} />;
     if (path === '/case-studies/') return <CaseStudiesPage onNavigate={navigate} />;
     if (path === '/resources/' || articleSlug) {
       return <KnowledgeHubPage activeSlug={articleSlug} onNavigate={navigate} />;
