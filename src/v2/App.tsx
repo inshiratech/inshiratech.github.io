@@ -4,6 +4,7 @@ import { MotionConfig } from 'motion/react';
 import { useRouter } from './lib/router';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import Projects from './pages/Projects';
 import HomePage from './pages/Home';
 import PlatformPage from './pages/Platform';
 import AdvancedManufacturingPage from './pages/AdvancedManufacturing';
@@ -26,6 +27,7 @@ export default function App() {
   const pageId = (articleSlug ? 'resources' : path.replace(/^\/|\/$/g, '') || 'home') as PageId;
 
   const renderPage = () => {
+    if (path === '/projects/') return <Projects />;
     if (path === '/platform/') return <PlatformPage onNavigate={navigate} />;
     if (path === '/advanced-manufacturing/') return <AdvancedManufacturingPage />;
     if (path === '/solutions/') return <SolutionsPage onNavigate={navigate} />;
