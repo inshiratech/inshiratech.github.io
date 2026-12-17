@@ -30,7 +30,7 @@ export const transformationService = {
 
 export const manufacturingPages = {
   projects: {
-    title: 'Inshira Labs | Industrial AI tools in development',
+    title: 'Inshira Future Labs | Industrial AI tools in development',
     description: 'Explore industrial AI tools in development with interactive examples of material losses, machine downtime and energy use.',
   },
   'solutions/plant-managers': {
