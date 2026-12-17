@@ -10,27 +10,16 @@
    200, so each route is a genuinely indexable URL that also carries its own
    title, description and canonical in the static HTML — before React runs.
 
-   Keep ROUTES in sync with PAGE_META in src/components/SeoGeoMetadata.tsx.
+   Page metadata is shared with the React app.
    ========================================================================== */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { manufacturingPages, factoryQuestions, transformationService } from '../src/manufacturingSearch.js';
 import { join } from 'node:path';
 
 const DIST = 'dist';
 const ORIGIN = 'https://www.inshira.co.uk';
 
-const ROUTES = [
-  { path: 'solutions/plant-managers', title: 'Plant managers | Inshira Technologies', description: 'What can we change next shift?' },
-  { path: 'solutions/ci-engineers', title: 'CI engineers | Inshira Technologies', description: 'Did the change actually help?' },
-  { path: 'solutions/operations-directors', title: 'Operations directors | Inshira Technologies', description: 'Which improvement is worth funding?' },
-  { path: 'advanced-manufacturing', title: 'Advanced Manufacturing | Digital Transformation | Inshira', description: 'Plan and deliver your next factory transformation with Inshira, from connecting existing production data to rolling out proven workflow improvements.' },
-  { path: 'platform',     title: 'How Inshira Works | Operational Intelligence',        description: 'See how job records and shift notes help your team choose and test a change.' },
-  { path: 'solutions',    title: 'Factory Problems | Inshira',  description: 'Find a starting point for recurring delays, wasted material and late orders.' },
-  { path: 'industries',   title: 'Manufacturing Industry Examples | Inshira',                 description: 'See where to look for lost time in machining, plastics and assembly.' },
-  { path: 'case-studies', title: 'Manufacturing Case Studies | Inshira',   description: 'See how a production review identified a possible gain at a UK electrical manufacturer.' },
-  { path: 'resources',    title: 'Knowledge Hub | Guides, Articles and FAQs | Inshira',      description: 'Educational resources on operational intelligence, reducing downtime, and cutting material scrap in SME manufacturing.' },
-  { path: 'about',        title: 'About Inshira | Our People, Research and Mission',         description: 'Inshira Technologies is a UK specialist AI platform for manufacturing diagnostics, built by industrial engineers with aerospace, automotive and defence delivery experience.' },
-  { path: 'contact',      title: 'Request a Diagnostic | Contact Inshira',                   description: 'Tell us about your process and we will show you what to fix. Book an operational diagnostic session with the Inshira team.' },
-];
+const ROUTES = Object.entries(manufacturingPages).map(([path, meta]) => ({ path, ...meta }));
 
 const shell = readFileSync(join(DIST, 'index.html'), 'utf8');
 
@@ -100,7 +89,21 @@ const canonicalUrl = (path) => {
 
 const emit = ({ path, title, description, image, type }) => {
   const url = canonicalUrl(path);
-  let html = shell;
+  const advanced = path === 'advanced-manufacturing';
+  const questions = advanced
+    ? factoryQuestions.map(({ question, answer }) => `<h2>${question}</h2><p>${answer}</p>`).join('')
+    : '';
+  const summary = `<noscript>
+    <h1>${escapeAttr(title).replaceAll('<', '&lt;')}</h1>
+    <p>${escapeAttr(description).replaceAll('<', '&lt;')}</p>
+    ${questions}
+    <nav><a href="/">Inshira</a> · <a href="/platform/">Platform</a> · <a href="/advanced-manufacturing/">Advanced Manufacturing</a> · <a href="/resources/">Knowledge Hub</a> · <a href="/contact/">Contact</a></nav>
+    <p><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+  </noscript>`;
+  let html = shell.replace(/(<div id="root">[\s\S]*?)<noscript>[\s\S]*?<\/noscript>/, (_, start) => start + summary);
+  if (advanced) {
+    html = html.replace('</head>', `<script id="transformation-service" type="application/ld+json">${JSON.stringify(transformationService)}</script></head>`);
+  }
 
   html = swapTag(html, /<title>[\s\S]*?<\/title>/, `<title>${title}</title>`);
   html = swapTag(html, /(<meta name="description" content=")[^"]*(")/, `$1${escapeAttr(description)}$2`);

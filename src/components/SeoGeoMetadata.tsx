@@ -1,3 +1,4 @@
+import { manufacturingPages, transformationService } from '../manufacturingSearch.js';
 import { useEffect } from 'react';
 import { PageId } from '../types';
 import { BLOG_POSTS } from '../data';
@@ -71,48 +72,7 @@ const PAGE_META: Record<PageId, { title: string; description: string }> = {
     title: BASE_TITLE,
     description: BASE_DESCRIPTION,
   },
-  'advanced-manufacturing': {
-    title: 'Advanced Manufacturing | Digital Transformation | Inshira',
-    description: 'Plan and deliver your next factory transformation with Inshira, from connecting existing production data to rolling out proven workflow improvements.',
-  },
-  platform: {
-    title: 'How Inshira Works | Operational Intelligence',
-    description:
-      'See how job records and shift notes help your team choose and test a change.',
-  },
-  'solutions/plant-managers': { title: 'Plant managers | Inshira Technologies', description: 'What can we change next shift?' },
-  'solutions/ci-engineers': { title: 'CI engineers | Inshira Technologies', description: 'Did the change actually help?' },
-  'solutions/operations-directors': { title: 'Operations directors | Inshira Technologies', description: 'Which improvement is worth funding?' },
-  solutions: {
-    title: 'Factory Problems | Inshira',
-    description:
-      'Find a starting point for recurring delays, wasted material and late orders.',
-  },
-  industries: {
-    title: 'Manufacturing Industry Examples | Inshira',
-    description:
-      'See where to look for lost time in machining, plastics and assembly.',
-  },
-  'case-studies': {
-    title: 'Manufacturing Case Studies | Inshira',
-    description:
-      'See how a production review identified a possible gain at a UK electrical manufacturer.',
-  },
-  resources: {
-    title: 'Knowledge Hub | Guides, Articles and FAQs | Inshira',
-    description:
-      'Educational resources on operational intelligence, reducing downtime, and cutting material scrap in SME manufacturing.',
-  },
-  about: {
-    title: 'About Inshira | Our People, Research and Mission',
-    description:
-      'Inshira Technologies is a UK specialist AI platform for manufacturing diagnostics, built on peer-reviewed engineering research and led by Dr Mohammad Harris.',
-  },
-  contact: {
-    title: 'Request a Diagnostic | Contact Inshira',
-    description:
-      'Tell us about your process and we will show you what to fix. Book an operational diagnostic session with the Inshira team.',
-  },
+  ...manufacturingPages,
   privacy: {
     title: 'Privacy Policy | Inshira Technologies',
     description: 'Privacy Policy for Inshira Technologies Ltd.',
@@ -213,7 +173,7 @@ export default function SeoGeoMetadata({ pageId, subTopic }: SeoProps) {
           priceCurrency: 'GBP',
           availability: 'https://schema.org/InStock',
         },
-        description,
+        description: BASE_DESCRIPTION,
       },
       {
         '@context': 'https://schema.org',
@@ -357,6 +317,9 @@ export default function SeoGeoMetadata({ pageId, subTopic }: SeoProps) {
         })),
       });
     }
+
+    document.getElementById('transformation-service')?.remove();
+    if (pageId === 'advanced-manufacturing') schemas.push(transformationService);
 
     const script = document.createElement('script');
     script.id = 'inshira-page-jsonld';
