@@ -1,7 +1,7 @@
 import JobReviewWalkthrough from '../components/JobReviewWalkthrough';
 import FactoryCases from '../components/FactoryCases';
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ClipboardList, Clock3, PoundSterling, Wrench } from 'lucide-react';
 import DimensionalFactorySequence from '../components/DimensionalFactorySequence';
 import EfficiencyEstimate from '../components/EfficiencyEstimate';
 
@@ -38,23 +38,38 @@ export default function PlatformPage({ onNavigate }: PlatformPageProps) {
         </a>
       </header>
 
-      <section aria-labelledby="how-inshira-helps" className="space-y-5 rounded-3xl border border-line bg-mint p-6 sm:p-10">
-        <h2 id="how-inshira-helps" className="font-display text-2xl font-bold text-ink sm:text-3xl">How Inshira helps on the line</h2>
-        <p className="max-w-3xl text-base leading-relaxed text-muted">Two bespoke orders are marked in progress, but one crew is waiting for a shared assembly jig. Here’s how Inshira helps the team work out what happened.</p>
-        <dl className="grid gap-5 md:grid-cols-3">
-          <div className="space-y-2 border-t border-line pt-4">
-            <dt className="font-semibold text-forest">Find where time went</dt>
-            <dd className="text-sm leading-relaxed text-muted">Put job cards, jig handovers and actual assembly starts on one timeline. Flag where two orders were booked onto the same jig.</dd>
+      <section aria-labelledby="how-inshira-helps" className="rounded-3xl border border-[#376354] bg-[#102e27] p-5 text-[#f3fff9] shadow-lg sm:p-8 lg:p-10">
+        <div className="grid items-center gap-5 lg:grid-cols-2 lg:gap-10">
+          <h2 id="how-inshira-helps" className="font-display text-2xl font-bold tracking-tight sm:text-3xl">How Inshira helps on the line</h2>
+          <div className="flex min-w-0 items-start gap-3 rounded-2xl border border-[#50786b] bg-[#1b4136] p-4">
+            <Clock3 size={20} className="mt-0.5 shrink-0 text-[#a3f3ca]" aria-hidden="true" />
+            <p className="text-sm leading-relaxed text-[#e2f6ec]">Two bespoke orders show as in progress. On the floor, one crew is waiting for a shared assembly jig.</p>
           </div>
-          <div className="space-y-2 border-t border-line pt-4">
-            <dt className="font-semibold text-forest">Choose a change with the shift team</dt>
-            <dd className="text-sm leading-relaxed text-muted">Check the overlap with the assembly team. Trial reserving the jig by job and staging the parts before handover.</dd>
-          </div>
-          <div className="space-y-2 border-t border-line pt-4">
-            <dt className="font-semibold text-forest">Check what changed in pounds</dt>
-            <dd className="text-sm leading-relaxed text-muted">Compare similar shifts before and after. Count fewer paid overtime hours at the actual rate. Report assembly time freed separately.</dd>
-          </div>
-        </dl>
+        </div>
+
+        <ol className="mt-6 grid gap-3 md:grid-cols-3 lg:gap-4">
+          <li className="min-w-0 rounded-2xl bg-[#f7fcf8] p-5 text-ink">
+            <span className="mb-4 inline-flex rounded-xl bg-mint-raised p-2.5 text-forest">
+              <ClipboardList size={22} aria-hidden="true" />
+            </span>
+            <h3 className="font-display text-base font-bold">Spot the double booking</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">Line up job cards, jig handovers and actual start times to see where the two orders overlapped.</p>
+          </li>
+          <li className="min-w-0 rounded-2xl bg-[#f7fcf8] p-5 text-ink">
+            <span className="mb-4 inline-flex rounded-xl bg-mint-raised p-2.5 text-forest">
+              <Wrench size={22} aria-hidden="true" />
+            </span>
+            <h3 className="font-display text-base font-bold">Trial a fix with the shift team</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">Confirm the clash with the crew. Reserve the jig by job and have parts ready before handover.</p>
+          </li>
+          <li className="min-w-0 rounded-2xl bg-[#dcf1e4] p-5 text-ink">
+            <span className="mb-4 inline-flex rounded-xl bg-[#c3e5d2] p-2.5 text-forest">
+              <PoundSterling size={22} aria-hidden="true" />
+            </span>
+            <h3 className="font-display text-base font-bold">Measure the impact</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">Compare similar shifts before and after. Value avoided overtime at the actual rate and report assembly time freed separately.</p>
+          </li>
+        </ol>
       </section>
 
       {/* From records to a trial */}
