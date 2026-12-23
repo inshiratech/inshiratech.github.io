@@ -95,6 +95,25 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         <div className="v2-hero-visual"><FactoryScenarioExplorer compact /></div>
       </header>
 
+      <section aria-labelledby="good-units-heading" className="grid items-center gap-6 rounded-3xl border border-line bg-mint p-5 sm:p-8 lg:grid-cols-2">
+        <div>
+          <h2 id="good-units-heading" className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">105 produced. 80 good to ship.</h2>
+          <p className="mt-3 max-w-xl leading-relaxed text-muted">In this example, 25 units couldn’t ship as produced. Inshira connects the records you already keep with what operators see on the floor, so you can find out what held those units back and decide what to fix first.</p>
+          <a href="/contact/" onClick={(e) => go(e, '/contact/')} className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-forest underline underline-offset-4">
+            Book a diagnostic <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+        <figure>
+          <div className="flex h-3 overflow-hidden rounded-full bg-[#9bb4a8]" aria-hidden="true">
+            <div className="basis-[76.19%] bg-forest" />
+          </div>
+          <figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-sm font-semibold text-ink">
+            <span>80 good to ship</span>
+            <span>25 held back</span>
+          </figcaption>
+        </figure>
+      </section>
+
       {/* Cinematic Interactive Journey: Diagnostic -> Paid pilot -> Annual subscription */}
       <CinematicJourney onNavigate={onNavigate} />
 
