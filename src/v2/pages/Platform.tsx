@@ -106,6 +106,23 @@ export default function PlatformPage({ onNavigate }: PlatformPageProps) {
         </div>
       </section>
 
+      <section aria-labelledby="diagnostic-checks" className="rounded-3xl border border-line bg-mint p-5 sm:p-8">
+        <h2 id="diagnostic-checks" className="font-display text-2xl font-bold text-ink sm:text-3xl">Understand what’s holding production back before you automate</h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-muted">If a line makes 105 units and only 80 can ship, the diagnostic looks at what held the other 25 back. Inshira’s industrial AI is guided by the people who run the line.</p>
+        <ul className="mt-5 grid gap-3 md:grid-cols-3">
+          {[
+            ['Count what can ship', 'Compare total output with good units and estimate the cost of rework.'],
+            ['Find where time goes', 'Match job records and shift notes with what operators saw to see where short delays add up.'],
+            ['Identify what limits output', 'Find the step holding back good units and agree what to test first.'],
+          ].map(([title, detail]) => (
+            <li key={title} className="rounded-xl border border-line bg-paper p-4">
+              <h3 className="font-semibold text-forest">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{detail}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* From records to a trial */}
       <section className="space-y-6">
         <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
