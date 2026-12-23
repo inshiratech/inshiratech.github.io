@@ -50,6 +50,18 @@ export const DIAGNOSTIC_PATTERNS: DiagnosticPattern[] = [
 
 export const FAQS: FAQItem[] = [
   {
+    question: "What is Inshira, and who is it for?",
+    answer: "Inshira is an industrial AI product for SME manufacturers, typically with 50 to 500 employees. It helps teams use existing factory records and operator knowledge to understand where they lose good units, time and capacity."
+  },
+  {
+    question: "What do we need for a diagnostic?",
+    answer: "Start with a sample of the records you already keep, such as job cards, shift notes, good-unit counts and rework logs. The people who run the line help put those records in context so we can see which step is limiting output."
+  },
+  {
+    question: "What happens after the diagnostic?",
+    answer: "The diagnostic identifies one practical change worth testing. A paid pilot tests it on comparable jobs. An annual subscription supports ongoing monitoring and further improvements."
+  },
+  {
     question: "Is Inshira a standard Business Intelligence (BI) tool like PowerBI?",
     answer: "No. Traditional BI tools are retrospective—they require you to build queries and manually interpret charts after the shift has ended. Inshira connects your existing job records and shift notes to isolate which stage is causing delays or waste, and why, so teams know what to test first."
   },
