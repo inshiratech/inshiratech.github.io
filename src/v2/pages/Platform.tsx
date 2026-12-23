@@ -1,15 +1,42 @@
 import JobReviewWalkthrough from '../components/JobReviewWalkthrough';
 import FactoryCases from '../components/FactoryCases';
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight, ClipboardList, Clock3, PoundSterling, Wrench } from 'lucide-react';
 import DimensionalFactorySequence from '../components/DimensionalFactorySequence';
 import EfficiencyEstimate from '../components/EfficiencyEstimate';
+
+const LINE_STEPS = [
+  {
+    label: 'Spot the clash',
+    icon: ClipboardList,
+    title: 'Two jobs, one assembly jig',
+    detail: 'Inshira lines up job cards, jig handovers and actual start times so the crew can see where work stopped.',
+    evidence: [['Job A', 'Using the jig'], ['Job B', 'Waiting for the same jig']],
+  },
+  {
+    label: 'Trial a fix',
+    icon: Wrench,
+    title: 'Give each job a jig slot',
+    detail: 'The shift team confirms the clash, reserves the jig by job and stages parts before handover.',
+    evidence: [['Job A', 'First jig slot'], ['Job B', 'Parts staged for the next slot']],
+  },
+  {
+    label: 'Measure impact',
+    icon: PoundSterling,
+    title: 'Check what the trial saved',
+    detail: 'Compare similar shifts. Count paid overtime avoided at the actual rate and track assembly time freed separately.',
+    evidence: [['Illustrative overtime avoided', '4 hours × £30 per hour'], ['Illustrative labour saving', '£120 across the shifts compared']],
+  },
+];
 
 interface PlatformPageProps {
   onNavigate: (path: string) => void;
 }
 
 export default function PlatformPage({ onNavigate }: PlatformPageProps) {
+  const [activeLineStep, setActiveLineStep] = useState(0);
+  const lineStep = LINE_STEPS[activeLineStep];
+
   const go = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -47,29 +74,36 @@ export default function PlatformPage({ onNavigate }: PlatformPageProps) {
           </div>
         </div>
 
-        <ol className="mt-6 grid gap-3 md:grid-cols-3 lg:gap-4">
-          <li className="min-w-0 rounded-2xl bg-[#f7fcf8] p-5 text-ink">
-            <span className="mb-4 inline-flex rounded-xl bg-mint-raised p-2.5 text-forest">
-              <ClipboardList size={22} aria-hidden="true" />
-            </span>
-            <h3 className="font-display text-base font-bold">Spot the double booking</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">Line up job cards, jig handovers and actual start times to see where the two orders overlapped.</p>
-          </li>
-          <li className="min-w-0 rounded-2xl bg-[#f7fcf8] p-5 text-ink">
-            <span className="mb-4 inline-flex rounded-xl bg-mint-raised p-2.5 text-forest">
-              <Wrench size={22} aria-hidden="true" />
-            </span>
-            <h3 className="font-display text-base font-bold">Trial a fix with the shift team</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">Confirm the clash with the crew. Reserve the jig by job and have parts ready before handover.</p>
-          </li>
-          <li className="min-w-0 rounded-2xl bg-[#dcf1e4] p-5 text-ink">
-            <span className="mb-4 inline-flex rounded-xl bg-[#c3e5d2] p-2.5 text-forest">
-              <PoundSterling size={22} aria-hidden="true" />
-            </span>
-            <h3 className="font-display text-base font-bold">Measure the impact</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">Compare similar shifts before and after. Value avoided overtime at the actual rate and report assembly time freed separately.</p>
-          </li>
-        </ol>
+        <div role="group" aria-label="Explore the shared-jig example" className="mt-6 grid gap-2 sm:grid-cols-3">
+          {LINE_STEPS.map(({ label, icon: Icon }, index) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={activeLineStep === index}
+              aria-controls="shared-jig-step"
+              onClick={() => setActiveLineStep(index)}
+              className="flex min-h-12 items-center gap-3 rounded-xl border border-[#50786b] px-4 py-2.5 text-left text-sm font-semibold text-[#e2f6ec] hover:bg-[#245144] focus-visible:outline-[#a3f3ca] aria-pressed:border-[#c3e5d2] aria-pressed:bg-[#dcf1e4] aria-pressed:text-ink"
+            >
+              <Icon size={20} className="shrink-0" aria-hidden="true" />
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div id="shared-jig-step" aria-live="polite" aria-atomic="true" className="mt-3 grid items-center gap-5 rounded-2xl bg-[#f7fcf8] p-4 text-ink sm:p-6 lg:grid-cols-2">
+          <div>
+            <h3 className="font-display text-xl font-bold">{lineStep.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{lineStep.detail}</p>
+          </div>
+          <dl className="grid gap-2 sm:grid-cols-2">
+            {lineStep.evidence.map(([label, value]) => (
+              <div key={label} className="rounded-xl border border-line bg-mint p-3">
+                <dt className="text-xs font-semibold text-forest">{label}</dt>
+                <dd className="mt-1 text-sm font-bold text-ink">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
       {/* From records to a trial */}
