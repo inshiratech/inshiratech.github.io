@@ -15,7 +15,7 @@ export default function PlatformPage() {
       <figure className="overflow-hidden rounded-3xl border border-teal-500/40 bg-slate-900">
         <figcaption className="flex flex-wrap justify-between gap-2 border-b border-teal-500/30 bg-teal-950 px-6 py-4">
           <span className="font-semibold">Inshira Technologies · Job review</span>
-          <span className="text-sm text-teal-200">Illustrative example, not a customer result</span>
+          <span className="text-sm text-teal-200">Walkthrough</span>
         </figcaption>
         <dl className="grid gap-6 p-6 sm:grid-cols-3 sm:p-8">
           <div><dt className="text-sm text-teal-200">Where work waits</dt><dd className="mt-2 font-semibold">Between jobs</dd><dd>Setup is still underway after the last good part leaves the line.</dd></div>
