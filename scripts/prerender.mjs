@@ -192,7 +192,9 @@ const urlEntry = (path, meta) =>
 
 const sitemapUrls = [
   urlEntry('', SITEMAP_META['']),
-  urlEntry('news-media', {lastmod: '2026-10-17', changefreq: 'monthly', priority: '0.7'}),
+  urlEntry('news-media', {lastmod: '2026-12-30', changefreq: 'monthly', priority: '0.7'}),
+  urlEntry('news-media/cliform-chapter-1', {lastmod: '2026-12-30', changefreq: 'yearly', priority: '0.6'}),
+  urlEntry('news-media/cliform-chapter-2', {lastmod: '2026-12-30', changefreq: 'yearly', priority: '0.6'}),
   ...ROUTES.map((r) => urlEntry(r.path, SITEMAP_META[r.path])),
   ...ARTICLES.map((a) =>
     urlEntry(`resources/${a.slug}`, {
