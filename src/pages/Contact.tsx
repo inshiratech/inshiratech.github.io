@@ -6,7 +6,7 @@ export default function ContactPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
-  const [headcount, setHeadcount] = useState('51-200');
+  const [headcount, setHeadcount] = useState('');
   const [bottleneck, setBottleneck] = useState(() => {
     const focus = new URLSearchParams(window.location.search).get('focus') || '';
     return ['changeover', 'queues', 'scrap', 'traceability', 'digital-transformation'].includes(focus) ? focus : 'unsure';
@@ -17,12 +17,12 @@ export default function ContactPage() {
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
 
   const timeSlots = [
-    'Monday, 10:00 AM (BST)',
-    'Monday, 2:30 PM (BST)',
-    'Tuesday, 11:00 AM (BST)',
-    'Tuesday, 4:00 PM (BST)',
-    'Wednesday, 9:30 AM (BST)',
-    'Thursday, 1:00 PM (BST)'
+    'Monday, 10:00 AM (UK time)',
+    'Monday, 2:30 PM (UK time)',
+    'Tuesday, 11:00 AM (UK time)',
+    'Tuesday, 4:00 PM (UK time)',
+    'Wednesday, 9:30 AM (UK time)',
+    'Thursday, 1:00 PM (UK time)'
   ];
 
   const [submitting, setSubmitting] = useState(false);
@@ -36,8 +36,8 @@ export default function ContactPage() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
-    if (!name || !email || !company || !selectedSlot) {
-      setSubmitError('Please fill out all required fields and select a call time.');
+    if (!name.trim() || !email.trim() || !company.trim()) {
+      setSubmitError('Please enter your name, email and company.');
       return;
     }
 
@@ -55,7 +55,7 @@ export default function ContactPage() {
           headcount,
           interest: bottleneck,
           ...(records.trim() && { availableRecords: records.trim() }),
-          preferredSlot: selectedSlot,
+          preferredSlot: selectedSlot || 'Arrange by email',
           _subject: `${requestType}, ${company}`,
         }),
       });
@@ -84,6 +84,7 @@ export default function ContactPage() {
             ? 'Tell us what you want to change, which systems you use and where your team needs support.'
             : 'The first call is to discuss one recurring problem. We’ll agree the scope and fee before any paid diagnostic begins.'}
         </p>
+        <a className="inline-block font-semibold underline" href="mailto:info@inshira.co.uk">Prefer email? Contact info@inshira.co.uk</a>
       </section>
 
       {/* Main Layout */}
@@ -138,11 +139,11 @@ export default function ContactPage() {
                   <span className="font-mono text-xs font-bold text-emerald-400 uppercase tracking-widest">Request received</span>
                   <h4 className="font-display text-lg sm:text-2xl font-bold text-white tracking-tight">Thank you for your {requestType.toLowerCase()}</h4>
                   <p className="font-sans text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
-                    Thank you, {name}. We have received your request and will confirm{' '}
-                    <strong className="font-semibold text-white">{email}</strong> for:
+                    We’ll follow up at{' '}
+                    <strong className="font-semibold text-white">{email}</strong>.
                   </p>
                   <p className="font-mono text-xs text-teal-400 bg-slate-950 px-4 py-2 rounded-lg border border-slate-850 inline-block mt-3">
-                    {selectedSlot}
+                    {selectedSlot ? `Preferred time: ${selectedSlot}` : 'We’ll arrange a time by email.'}
                   </p>
                 </div>
 
@@ -157,10 +158,13 @@ export default function ContactPage() {
                     setEmail('');
                     setCompany('');
                     setSelectedSlot(null);
+                    setHeadcount('');
+                    setRecords('');
+                    setBottleneck('unsure');
                   }}
                   className="px-5 py-2.5 bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 font-sans text-xs rounded-xl transition-colors"
                 >
-                  Schedule Another Slot
+                  Send another enquiry
                 </button>
               </div>
             ) : (
@@ -169,7 +173,7 @@ export default function ContactPage() {
                   <span className="font-mono text-[12px] text-teal-400 uppercase tracking-wider font-bold block">Inshira Scheduler</span>
                   <h3 className="font-display text-base font-bold text-white uppercase tracking-wider">{requestType}</h3>
                   <p className="font-sans text-xs text-slate-400 leading-relaxed">
-                    Choose a preferred time. We’ll confirm by email.
+                    Only your name, email and company are required. We’ll follow up by email.
                   </p>
                 </div>
 
@@ -187,7 +191,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-email" className="font-sans text-[12px] text-slate-300 font-semibold block">Corporate Email *</label>
+                    <label htmlFor="contact-email" className="font-sans text-[12px] text-slate-300 font-semibold block">Work email *</label>
                     <input id="contact-email"
                       type="email"
                       required
@@ -199,7 +203,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-company" className="font-sans text-[12px] text-slate-300 font-semibold block">Manufacturing SME Company *</label>
+                    <label htmlFor="contact-company" className="font-sans text-[12px] text-slate-300 font-semibold block">Company *</label>
                     <input id="contact-company"
                       type="text"
                       required
@@ -211,16 +215,18 @@ export default function ContactPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-headcount" className="font-sans text-[12px] text-slate-300 font-semibold block">SME Employee Count</label>
+                    <label htmlFor="contact-headcount" className="font-sans text-[12px] text-slate-300 font-semibold block">Company size (optional)</label>
                     <select id="contact-headcount"
                       value={headcount}
                       onChange={(e) => setHeadcount(e.target.value)}
                       className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 font-sans text-xs text-white focus:outline-none focus:border-teal-500"
                     >
+                      <option value="">Select a range</option>
+                      <option value="1-19">1–19 employees</option>
                       <option value="20-50">20 - 50 employees</option>
                       <option value="51-200">51 - 200 employees</option>
                       <option value="201-500">201 - 500 employees</option>
-                      <option value="500+">500+ employees</option>
+                      <option value="501+">501+ employees</option>
                     </select>
                   </div>
                 </div>
@@ -234,6 +240,7 @@ export default function ContactPage() {
                   >
                     <option value="unsure">Unsure where to start</option>
                     <option value="digital-transformation">Digital transformation</option>
+                    <option value="multi-site">Improving operations across sites</option>
                     <option value="changeover">Changeover and setup time</option>
                     <option value="queues">Job queues and late orders</option>
                     <option value="scrap">Scrap and rework</option>
@@ -253,7 +260,7 @@ export default function ContactPage() {
                 {/* Slot Selector */}
                 <div className="space-y-2">
                   <label className="font-sans text-[12px] text-slate-300 font-semibold block">
-                    Preferred call time *
+                    Preferred call time (optional)
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {timeSlots.map((slot) => (
@@ -261,7 +268,8 @@ export default function ContactPage() {
                         key={slot}
                         type="button"
                         id={`btn-time-slot-${slot.replace(/[^a-zA-Z0-9]/g, '')}`}
-                        onClick={() => setSelectedSlot(slot)}
+                        onClick={() => setSelectedSlot(selectedSlot === slot ? null : slot)}
+                        aria-pressed={selectedSlot === slot}
                         className={`p-2.5 rounded-lg border text-left font-sans text-xs transition-colors flex items-center justify-between ${
                           selectedSlot === slot
                             ? 'bg-teal-500/10 border-teal-500 text-teal-400 font-semibold'
@@ -289,7 +297,7 @@ export default function ContactPage() {
                   disabled={submitting}
                   className="w-full py-3 rounded-xl bg-teal-500 hover:bg-teal-400 disabled:opacity-60 disabled:cursor-not-allowed text-slate-950 font-sans text-xs font-bold tracking-wide transition-all shadow-lg shadow-teal-500/10 flex items-center justify-center gap-2"
                 >
-                  {submitting ? 'Sending…' : 'Request a scoping call'}
+                  {submitting ? 'Sending…' : 'Request a call'}
                   {!submitting && <ArrowRight className="w-4 h-4 stroke-[2.5]" />}
                 </button>
               </form>

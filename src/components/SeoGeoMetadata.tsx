@@ -64,8 +64,8 @@ const SITE_KEYWORDS =
     ? document.querySelector('meta[name="keywords"]')?.getAttribute('content') ?? ''
     : '';
 
-const BASE_TITLE = 'Operational Intelligence for SME Manufacturers | Inshira';
-const BASE_DESCRIPTION = 'Find where your factory loses time and money using records you already keep. Keep your core systems and start without new sensors.';
+const BASE_TITLE = 'Industrial AI for Manufacturers | Inshira';
+const BASE_DESCRIPTION = 'Inshira combines industrial AI with frontline knowledge to help manufacturers find lost time, cut waste and improve output using existing factory records.';
 
 const PAGE_META: Record<PageId, { title: string; description: string }> = {
   home: {
@@ -305,7 +305,7 @@ export default function SeoGeoMetadata({ pageId, subTopic }: SeoProps) {
         // GEO targeting — who and where this content is written for.
         audience: {
           '@type': 'BusinessAudience',
-          audienceType: 'SME manufacturers',
+          audienceType: 'Manufacturers',
           geographicArea: article.areaServed.map((code) => ({
             '@type': 'Country',
             name: code,

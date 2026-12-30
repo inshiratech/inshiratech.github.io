@@ -71,7 +71,7 @@ export default function Footer({ setCurrentPage }: FooterProps) {
             </div>
             
             <p className="font-sans text-[13px] text-slate-400 leading-relaxed">
-              Operational intelligence for SME manufacturers. Find lost time and money using the factory records you already keep.
+              Industrial AI for manufacturers. Find lost time and money using the factory records you already keep.
             </p>
 
             <address className="space-y-1 text-sm not-italic text-slate-200">
