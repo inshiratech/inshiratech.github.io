@@ -59,7 +59,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
       <header className="v2-landing-hero grid items-center gap-8 rounded-[2rem] border border-line bg-gradient-to-br from-paper to-mint-raised p-6 sm:p-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:p-12">
         <div className="space-y-6">
           <p className="font-mono text-sm font-semibold text-forest">
-            Operational Intelligence for SME Manufacturers
+            Industrial AI for SME manufacturers
           </p>
           <h1 className="font-display text-[clamp(2.5rem,5.2vw,4.75rem)] font-extrabold leading-[1.02] tracking-[-0.06em] text-ink">
             Find where your factory loses time and money.
@@ -87,6 +87,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               Explore the platform
             </a>
           </div>
+          <a href="mailto:info@inshira.co.uk" className="inline-flex min-h-11 items-center text-sm font-semibold text-forest underline underline-offset-4">Email us a question</a>
           <p className="max-w-xl border-l-2 border-forest pl-4 text-sm leading-relaxed text-muted">
             <strong className="text-ink">We keep people in the loop.</strong> We use AI to strengthen your team’s skills and give them more control over production. Replacing your workforce is never the goal.
           </p>
@@ -233,7 +234,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           <p className="font-mono text-xs font-semibold text-forest">Your starting point</p>
           <h2 className="font-display text-2xl font-bold text-ink">Start with what you have</h2>
           <p className="text-base leading-relaxed text-muted">
-            Use exports from your ERP or MES, spreadsheets or paper shift notes. If you have no usable records, start by walking one line with your team and recording a few typical jobs. You can begin without new sensors.
+            Use exports from your ERP or MES, spreadsheets or paper shift notes. If you have no usable records, start by walking one line with your team and recording a few typical jobs. You can begin without new sensors. If you manage several sites, test one change at one site before rolling it out.
           </p>
         </div>
         <div className="space-y-3 border-t border-line pt-6 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">

@@ -24,7 +24,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               Inshira Technologies
             </a>
             <p className="max-w-sm text-sm leading-relaxed text-slate-400">
-              Operational intelligence for SME manufacturers. Start with the records you already keep, keep your core systems, and begin without new sensors.
+              Making Industrial AI practical for manufacturers. Start with the records you already keep, keep your core systems, and begin without new sensors.
             </p>
             <div className="space-y-1 text-xs text-slate-400">
               <p>71-75 Shelton Street, London, WC2H 9JQ, UK</p>
@@ -73,7 +73,7 @@ export default function Footer({ onNavigate }: FooterProps) {
 
         <div className="mt-12 flex flex-col justify-between gap-4 border-t border-slate-800/80 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Inshira Technologies Ltd. Registered in England & Wales.</p>
-          <p>Read-only operational intelligence · Built for UK & European SME manufacturers</p>
+          <p>Read-only operational intelligence · Focused on SME manufacturers</p>
         </div>
       </div>
     </footer>

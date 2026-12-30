@@ -44,7 +44,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
           className="min-w-0 flex flex-col gap-1 text-ink transition-colors hover:text-forest"
         >
           <span className="font-display text-lg font-extrabold leading-tight tracking-tight">Inshira Technologies</span>
-          <span className="max-w-xs text-xs font-medium leading-snug text-[#bce2d1]">Making industrial AI practical for manufacturers</span>
+          <span className="max-w-xs text-xs font-medium leading-snug text-[#bce2d1]">Making Industrial AI practical for manufacturers</span>
         </a>
 
         {/* Zone 2: Primary navigation links */}

@@ -9,7 +9,7 @@ export default function HomePage() {
   return <article className="mx-auto max-w-7xl space-y-12 pb-12 sm:space-y-20">
     <header className="grid items-center gap-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#faf9f4] to-[#dcebe1] border border-[#b7cdc0] p-6 text-[#102c28] sm:p-12 lg:grid-cols-[1.2fr_1fr]">
       <div className="space-y-6">
-        <p className="font-semibold text-[#226353]">Industrial AI for manufacturers</p>
+        <p className="font-semibold text-[#226353]">Industrial AI for SME manufacturers</p>
         <h1 className="font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl">Find where your factory loses time and money.</h1>
         <p className="max-w-xl text-lg leading-relaxed">Inshira combines factory records with your operators’ experience to show what to fix first. Start without new sensors or changes to your core systems.</p>
         <p className="font-semibold">Improve operational efficiency. Cut waste. Boost profits.</p>
