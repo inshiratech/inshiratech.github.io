@@ -12,7 +12,6 @@ const PRIMARY_LINKS = [
   { label: 'Smart Factory', href: '/advanced-manufacturing/' },
   { label: 'Future Labs', href: '/projects/' },
   { label: 'Knowledge Hub', href: '/resources/' },
-  { label: 'News & Media', href: '/news-media/' },
   { label: 'About', href: '/about/' },
 ];
 
@@ -25,8 +24,6 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    // The newsroom is served as standalone HTML outside the React router.
-    if (href === '/news-media/') return;
     e.preventDefault();
     setMobileOpen(false);
     onNavigate(href);
