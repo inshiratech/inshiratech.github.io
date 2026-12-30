@@ -3,6 +3,24 @@ import { ArrowLeft, ArrowUpRight, ChevronDown, ExternalLink, Search } from 'luci
 import { BLOG_POSTS, FAQS } from '../data/inshiraData';
 import { BlogPost } from '../types';
 
+const releaseCategory = 'Events & Press Releases';
+const releases = [
+  {
+    chapter: 2,
+    title: 'Making Invisible Impacts Visible',
+    venue: 'Barclays Innovation Hub',
+    date: '16 November 2026',
+    photo: '/news-media/cliform-chapter-2/group-photo.jpg',
+  },
+  {
+    chapter: 1,
+    title: 'Building Climate Solutions That Industry Wants',
+    venue: 'NatWest Accelerator',
+    date: '27 July 2026',
+    photo: '/news-media/cliform-chapter-1/group-photo.jpg?v=2',
+  },
+];
+
 interface KnowledgeHubProps {
   activeSlug?: string | null;
   onNavigate: (path: string) => void;
@@ -181,9 +199,15 @@ export default function KnowledgeHubPage({ activeSlug, onNavigate }: KnowledgeHu
   );
 
   const categories = useMemo(
-    () => ['All', ...Array.from(new Set(BLOG_POSTS.map((p) => p.category)))],
+    () => ['All', releaseCategory, ...Array.from(new Set(BLOG_POSTS.map((p) => p.category)))],
     []
   );
+
+  const matchingReleases = releases.filter(({ chapter, title, date, venue }) => {
+    if (selectedCategory !== 'All' && selectedCategory !== releaseCategory) return false;
+    const description = `Climate Intelligence Forum CLIFORM Chapter ${chapter} ${title} ${venue} ${date} London Dr Mohammad Harris News & Media ${releaseCategory}`;
+    return description.toLowerCase().includes(searchQuery.trim().toLowerCase());
+  });
 
   const filteredPosts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -276,13 +300,13 @@ export default function KnowledgeHubPage({ activeSlug, onNavigate }: KnowledgeHu
     <article className="mx-auto max-w-7xl space-y-16 px-4 py-10 sm:px-6 lg:px-8">
       <header className="space-y-5 border-b border-line pb-10">
         <p className="font-mono text-xs font-semibold text-forest">
-          Knowledge Hub · Engineering Guides
+          Knowledge Hub
         </p>
         <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-6xl">
-          Practical guides for factory teams
+          Factory guides and industry events
         </h1>
         <p className="max-w-3xl text-lg leading-relaxed text-muted">
-          Technical blueprints on legacy PLC and ERP integration, waste-to-energy economics, operational intelligence, and reducing unplanned downtime.
+          Explore practical guides for factory teams and catch up on Inshira’s Climate Intelligence Forum.
         </p>
       </header>
 
@@ -315,25 +339,58 @@ export default function KnowledgeHubPage({ activeSlug, onNavigate }: KnowledgeHu
               className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
             />
             <label htmlFor="hub-search" className="sr-only">
-              Search Knowledge Hub guides
+              Search guides and press releases
             </label>
             <input
               id="hub-search"
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search guides..."
+              placeholder="Search guides and events…"
               className="min-h-[42px] w-full rounded-xl border border-line bg-mint pl-10 pr-4 text-sm text-ink placeholder-slate-400 focus:border-[#22C55E] focus:outline-none"
             />
           </div>
         </div>
 
+        {matchingReleases.length > 0 && (
+          <section aria-labelledby="hub-events" className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 id="hub-events" className="font-display text-2xl font-bold text-ink">
+                {releaseCategory}
+              </h2>
+              <a href="/news-media/" className="inline-flex items-center gap-1 text-sm font-semibold text-forest hover:underline">
+                All News &amp; Media <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+            <div className="grid gap-5 md:grid-cols-2">
+              {matchingReleases.map(({ chapter, title, venue, date, photo }) => (
+                <a
+                  key={chapter}
+                  href={`/news-media/cliform-chapter-${chapter}/`}
+                  className="group flex flex-col gap-4 rounded-2xl border border-line bg-white/50 p-4 transition-colors hover:border-forest sm:flex-row sm:items-center"
+                >
+                  <img src={photo} alt="" className="w-full rounded-xl sm:w-36 lg:w-44" />
+                  <div className="space-y-2">
+                    <p className="text-xs font-semibold text-forest">CLIFORM · Chapter {chapter}</p>
+                    <h3 className="font-display text-lg font-bold leading-snug text-ink group-hover:text-forest">{title}</h3>
+                    <p className="text-sm text-muted">{venue} · {date}</p>
+                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-forest group-hover:underline">
+                      Read press release <ArrowUpRight size={15} aria-hidden="true" />
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Articles Grid */}
-        {filteredPosts.length === 0 ? (
+        {filteredPosts.length === 0 && matchingReleases.length === 0 && (
           <div className="rounded-2xl border border-line bg-mint p-10 text-center">
-            <p className="text-sm text-muted">No guides match your filter. Try clearing the search box.</p>
+            <p className="text-sm text-muted">No results found. Try another search or category.</p>
           </div>
-        ) : (
+        )}
+        {filteredPosts.length > 0 && (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredPosts.map((post) => {
               const liveUrl = `https://www.inshira.co.uk/resources/${post.slug}/`;
